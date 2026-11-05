@@ -3,14 +3,14 @@ package com.divinelink.core.testing.network
 import com.divinelink.core.datastore.auth.SavedState
 import com.divinelink.core.datastore.auth.SavedStateStorage
 import com.divinelink.core.fixtures.core.commons.PreviewBuildConfigProvider
-import com.divinelink.core.network.client.JellyseerrRestClient
+import com.divinelink.core.network.client.SeerrClient
 import com.divinelink.core.network.client.get
 import com.divinelink.core.network.client.post
 import com.divinelink.core.testing.storage.TestSavedStateStorage
 
-class TestJellyseerrClient {
+class TestSeerrClient {
 
-  lateinit var client: JellyseerrRestClient
+  lateinit var client: SeerrClient
   var storage: SavedStateStorage = TestSavedStateStorage()
 
   suspend fun withAccount(account: SavedState.JellyseerrCredentials) = apply {
@@ -21,7 +21,7 @@ class TestJellyseerrClient {
     url: String,
     json: String,
   ) {
-    client = JellyseerrRestClient(
+    client = SeerrClient(
       engine = mockEngine(json),
       savedStateStorage = storage,
       config = PreviewBuildConfigProvider(),
@@ -34,7 +34,7 @@ class TestJellyseerrClient {
     url: String,
     json: String,
   ) {
-    client = JellyseerrRestClient(
+    client = SeerrClient(
       engine = mockEngine(json),
       savedStateStorage = storage,
       config = PreviewBuildConfigProvider(),

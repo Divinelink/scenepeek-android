@@ -20,9 +20,9 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 
-class JellyseerrRestClientTest {
+class SeerrRestClientTest {
 
-  private lateinit var client: JellyseerrRestClient
+  private lateinit var client: SeerrClient
   private lateinit var engine: HttpClientEngine
   private lateinit var config: BuildConfigProvider
 
@@ -71,7 +71,7 @@ class JellyseerrRestClientTest {
         }
       }
 
-      client = JellyseerrRestClient(
+      client = SeerrClient(
         engine = engine,
         config = config,
         savedStateStorage = TestSavedStateStorage().apply {
@@ -119,7 +119,7 @@ class JellyseerrRestClientTest {
       }
     }
 
-    client = JellyseerrRestClient(
+    client = SeerrClient(
       engine = engine,
       config = config,
       savedStateStorage = TestSavedStateStorage().apply {
@@ -147,7 +147,7 @@ class JellyseerrRestClientTest {
       )
     }
 
-    client = JellyseerrRestClient(
+    client = SeerrClient(
       engine = engine,
       config = config,
       savedStateStorage = TestSavedStateStorage().apply {
@@ -172,7 +172,7 @@ class JellyseerrRestClientTest {
       )
     }
 
-    client = JellyseerrRestClient(
+    client = SeerrClient(
       engine = engine,
       config = config,
       savedStateStorage = TestSavedStateStorage(),

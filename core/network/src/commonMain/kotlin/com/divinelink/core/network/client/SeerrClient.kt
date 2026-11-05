@@ -22,7 +22,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.Url
 import io.ktor.http.contentType
 
-class JellyseerrRestClient(
+class SeerrClient(
   engine: HttpClientEngine,
   config: BuildConfigProvider,
   permissionProvider: PermissionProvider,

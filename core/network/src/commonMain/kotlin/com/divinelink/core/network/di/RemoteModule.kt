@@ -7,7 +7,7 @@ import com.divinelink.core.network.app.ProdAppInfoService
 import com.divinelink.core.network.awards.AwardsService
 import com.divinelink.core.network.awards.ProdAwardsService
 import com.divinelink.core.network.client.AuthTMDbClient
-import com.divinelink.core.network.client.JellyseerrRestClient
+import com.divinelink.core.network.client.SeerrClient
 import com.divinelink.core.network.client.OMDbClient
 import com.divinelink.core.network.client.PersistentCookieStorage
 import com.divinelink.core.network.client.RestClient
@@ -42,7 +42,7 @@ val remoteModule = module {
   singleOf(::RestClient) { bind<RestClient>() }
   singleOf(::AuthTMDbClient) { bind<AuthTMDbClient>() }
   singleOf(::TMDbClient) { bind<TMDbClient>() }
-  singleOf(::JellyseerrRestClient) { bind<JellyseerrRestClient>() }
+  singleOf(::SeerrClient) { bind<SeerrClient>() }
   singleOf(::OMDbClient) { bind<OMDbClient>() }
   singleOf(::TraktClient) { bind<TraktClient>() }
   singleOf(::ProdAccountService) { bind<AccountService>() }
