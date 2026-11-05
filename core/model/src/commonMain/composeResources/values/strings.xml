@@ -325,4 +325,5 @@
     <string name="country_uruguay">Uruguay</string>
     <string name="country_bolivia">Bolivia</string>
     <string name="country_new_zealand">New Zealand</string>
+    <string name="needs_local_access_to_sync_with_seerr">ScenePeek needs local network access to sync with your seerr server. Without this permission, the app won't be able to connect.</string>
 </resources>
