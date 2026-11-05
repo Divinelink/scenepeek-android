@@ -12,7 +12,9 @@ import org.koin.dsl.module
 
 actual val sharedDataModule = module {
   singleOf(::ConnectivityManagerNetworkMonitor) { bind<NetworkMonitor>() }
-  singleOf(::AndroidNetworkPermissionManager) { bind<PermissionProvider>() }
-  singleOf(::AndroidNetworkPermissionManager) { bind<NetworkPermissionManager>() }
+  singleOf(::AndroidNetworkPermissionManager) {
+    bind<PermissionProvider>()
+    bind<NetworkPermissionManager>()
+  }
   singleOf(::InstallSourceDetector)
 }

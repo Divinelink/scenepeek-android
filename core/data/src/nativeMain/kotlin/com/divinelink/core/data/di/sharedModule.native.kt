@@ -11,7 +11,9 @@ import org.koin.dsl.module
 
 actual val sharedDataModule = module {
   singleOf(::IosConnectivityNetworkManager) { bind<NetworkMonitor>() }
-  singleOf(::NativeNetworkPermissionManager) { bind<PermissionProvider>() }
-  singleOf(::NativeNetworkPermissionManager) { bind<NetworkPermissionManager>() }
+  singleOf(::NativeNetworkPermissionManager) {
+    bind<PermissionProvider>()
+    bind<NetworkPermissionManager>()
+  }
   singleOf(::InstallSourceDetector)
 }

@@ -13,7 +13,9 @@ val LocalNetworkPermissionPlugin = createClientPlugin("LocalNetworkPermission") 
         provider.acquireLocalNetworkAccessPermission()
 
         if (!provider.hasLocalNetworkAccessPermission) {
-          throw LocalNetworkAccessException("Requires Local Network Access Permission")
+          throw LocalNetworkAccessException(
+            "Nearby Devices permission required for local network access.",
+          )
         }
       }
     }
