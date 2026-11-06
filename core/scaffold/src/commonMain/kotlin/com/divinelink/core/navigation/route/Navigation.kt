@@ -274,4 +274,7 @@ sealed interface Navigation : NavKey {
       val type: MediaType,
     ) : SubmitRatingRoute
   }
+
+  @Serializable
+  data object LocalNetworkAccessRoute : Navigation
 }

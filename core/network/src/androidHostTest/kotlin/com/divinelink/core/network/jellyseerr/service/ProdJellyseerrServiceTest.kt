@@ -23,7 +23,7 @@ import com.divinelink.core.testing.factories.json.jellyseerr.server.radarr.Radar
 import com.divinelink.core.testing.factories.json.jellyseerr.server.radarr.RadarrInstanceResponseJson
 import com.divinelink.core.testing.factories.json.jellyseerr.server.sonarr.SonarrInstanceDetailsResponseJson
 import com.divinelink.core.testing.factories.json.jellyseerr.server.sonarr.SonarrInstanceResponseJson
-import com.divinelink.core.testing.network.TestJellyseerrClient
+import com.divinelink.core.testing.network.TestSeerrClient
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.runTest
@@ -33,11 +33,11 @@ import kotlin.test.Test
 class ProdJellyseerrServiceTest {
 
   private lateinit var service: ProdSeerrService
-  private lateinit var restClient: TestJellyseerrClient
+  private lateinit var restClient: TestSeerrClient
 
   @BeforeTest
   fun setup() {
-    restClient = TestJellyseerrClient()
+    restClient = TestSeerrClient()
   }
 
   @Test

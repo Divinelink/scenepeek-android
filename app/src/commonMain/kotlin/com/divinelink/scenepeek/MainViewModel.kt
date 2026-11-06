@@ -6,6 +6,7 @@ import com.divinelink.core.commons.DeepLinkUri
 import com.divinelink.core.commons.provider.ClockProvider
 import com.divinelink.core.data.app.AppInfoRepository
 import com.divinelink.core.data.network.NetworkMonitor
+import com.divinelink.core.data.network.NetworkPermissionManager
 import com.divinelink.core.data.opendata.OpenDataRepository
 import com.divinelink.core.data.preferences.PreferencesRepository
 import com.divinelink.core.data.track.TrackRepository
@@ -51,6 +52,7 @@ class MainViewModel(
   val localeManager: LocaleManager,
   val backupManager: BackupManager,
   val clock: ClockProvider,
+  networkPermissionManager: NetworkPermissionManager,
 ) : ViewModel() {
 
   private val _uiState: MutableStateFlow<MainUiState> = MutableStateFlow(MainUiState.Completed)
@@ -89,6 +91,15 @@ class MainViewModel(
       .onEach { backupInfo ->
         if (backupInfo.eligibleForAutoBackups(clock)) {
           backupInfo.pathBackup?.let { path -> handleAutomaticBackup(path) }
+        }
+      }
+      .launchIn(viewModelScope)
+
+    networkPermissionManager
+      .isLocalNetworkAccessRequired
+      .onEach { askPermission ->
+        if (askPermission) {
+          updateUiEvent(MainUiEvent.Navigate(Navigation.LocalNetworkAccessRoute))
         }
       }
       .launchIn(viewModelScope)

@@ -93,6 +93,7 @@
     <string name="tv_pg">May contain material that parents could find unsuitable for younger children.</string>
     <string name="tv_14">Some material is unsuitable for children under 14.</string>
     <string name="tv_ma">Mature audiences only. Intended for viewers 17 and up.</string>
+    <string name="needs_local_access_to_sync_with_seerr">ScenePeek needs local network access to sync with your Seerr server. Without this permission, the app won't be able to connect.</string>
     <!-- Language Names -->
   <string name="language_english">English</string>
     <string name="language_spanish">Spanish</string>

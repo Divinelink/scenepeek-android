@@ -6,19 +6,26 @@ import com.divinelink.core.datastore.auth.selectedJellyseerrCredentials
 import com.divinelink.core.datastore.auth.selectedJellyseerrHostAddress
 import com.divinelink.core.model.exception.AppException
 import com.divinelink.core.model.jellyseerr.SeerrAuthMethod
+import com.divinelink.core.network.client.permission.LocalNetworkPermissionPlugin
+import com.divinelink.core.network.client.permission.PermissionProviderKey
 import com.divinelink.core.network.jellyseerr.model.JellyseerrLoginRequestBodyApi
+import com.divinelink.core.network.provider.PermissionProvider
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpRequestRetry
 import io.ktor.client.plugins.cookies.HttpCookies
+import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.statement.HttpReceivePipeline
 import io.ktor.client.statement.request
+import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.Url
+import io.ktor.http.contentType
 
-class JellyseerrRestClient(
+class SeerrClient(
   engine: HttpClientEngine,
   config: BuildConfigProvider,
+  permissionProvider: PermissionProvider,
   private val savedStateStorage: SavedStateStorage,
 ) {
 
@@ -44,6 +51,13 @@ class JellyseerrRestClient(
             else -> false
           }
         }
+      }
+
+      install(LocalNetworkPermissionPlugin)
+
+      defaultRequest {
+        contentType(ContentType.Application.Json)
+        attributes.put(PermissionProviderKey, permissionProvider)
       }
     }
     .apply {

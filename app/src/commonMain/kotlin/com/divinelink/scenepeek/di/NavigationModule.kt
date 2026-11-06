@@ -53,6 +53,7 @@ import com.divinelink.feature.settings.app.backup.BackupScreen
 import com.divinelink.feature.settings.app.details.DetailPreferencesSettingsScreen
 import com.divinelink.feature.settings.app.links.LinkHandlingSettingsScreen
 import com.divinelink.feature.settings.app.updates.AppUpdatesScreen
+import com.divinelink.feature.settings.permission.localnetwork.ui.LocalNetworkAccessScreen
 import com.divinelink.feature.tmdb.auth.TMDBAuthScreen
 import com.divinelink.feature.updater.ui.UpdaterScreen
 import com.divinelink.feature.user.data.UserDataScreen
@@ -428,6 +429,13 @@ val navigationModule = module {
   navigation<Navigation.BackupAndRestoreSettingsRoute> {
     val navigator = get<Navigator>()
     LocalNavAnimatedContentScope.current.BackupScreen(
+      onNavigate = navigator::navigate,
+    )
+  }
+
+  navigation<Navigation.LocalNetworkAccessRoute> {
+    val navigator = get<Navigator>()
+    LocalNavAnimatedContentScope.current.LocalNetworkAccessScreen(
       onNavigate = navigator::navigate,
     )
   }

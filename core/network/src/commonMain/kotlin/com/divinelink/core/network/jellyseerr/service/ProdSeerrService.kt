@@ -4,8 +4,8 @@ import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
 import com.divinelink.core.model.jellyseerr.request.RequestStatusUpdate
-import com.divinelink.core.network.client.JellyseerrRestClient
-import com.divinelink.core.network.client.JellyseerrRestClient.Companion.AUTH_ENDPOINT
+import com.divinelink.core.network.client.SeerrClient
+import com.divinelink.core.network.client.SeerrClient.Companion.AUTH_ENDPOINT
 import com.divinelink.core.network.jellyseerr.model.JellyseerrEditRequestMediaBodyApi
 import com.divinelink.core.network.jellyseerr.model.JellyseerrLoginRequestBodyApi
 import com.divinelink.core.network.jellyseerr.model.JellyseerrProfileResponse
@@ -23,7 +23,7 @@ import com.divinelink.core.network.jellyseerr.model.tv.JellyseerrTvDetailsRespon
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
-class ProdSeerrService(private val restClient: JellyseerrRestClient) : SeerrService {
+class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun signIn(login: SeerrLoginData): Result<Unit> = runCatching {
     val url = "${login.address.normalized}${AUTH_ENDPOINT}/${login.credentials.endpoint}"
