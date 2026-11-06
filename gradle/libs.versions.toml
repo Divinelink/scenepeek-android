@@ -1,5 +1,5 @@
 [versions]
-version-name = "0.41.0"
+version-name = "0.42.0-beta1"
 version-code = "68"
 
 compile-sdk = "37"
