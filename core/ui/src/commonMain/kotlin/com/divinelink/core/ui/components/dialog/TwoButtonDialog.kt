@@ -1,6 +1,7 @@
 package com.divinelink.core.ui.components.dialog
 
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,11 +41,17 @@ fun TwoButtonDialog(
       null
     } else {
       {
-        Text(text = state.title.getString())
+        Text(
+          text = state.title.getString(),
+          style = MaterialTheme.typography.titleMedium,
+        )
       }
     },
     text = {
-      Text(text = state.message.getString())
+      Text(
+        text = state.message.getString(),
+        style = MaterialTheme.typography.bodyMedium,
+      )
     },
   )
 }

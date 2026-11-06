@@ -2,7 +2,9 @@ package com.divinelink.feature.settings.permission.localnetwork.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -16,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import com.divinelink.core.designsystem.component.ScenePeekLazyColumn
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.model.resources.Res
@@ -34,13 +37,14 @@ fun LocalNetworkAccessContent(
   action: (LocalNetworkAccessAction) -> Unit,
 ) {
   ScenePeekLazyColumn(
-    verticalArrangement = Arrangement.spacedBy(MaterialTheme.dimensions.keyline_16),
+    verticalArrangement = Arrangement.spacedBy(MaterialTheme.dimensions.keyline_8),
     horizontalAlignment = Alignment.CenterHorizontally,
     contentPadding = PaddingValues(
       top = MaterialTheme.dimensions.keyline_64,
     ),
   ) {
     item {
+      Spacer(modifier = Modifier.height(height = MaterialTheme.dimensions.keyline_32))
       Icon(
         modifier = Modifier.size(MaterialTheme.dimensions.keyline_56),
         imageVector = Icons.Default.NetworkLocked,
@@ -52,6 +56,7 @@ fun LocalNetworkAccessContent(
       Text(
         modifier = Modifier
           .fillMaxWidth()
+          .padding(top = MaterialTheme.dimensions.keyline_8)
           .padding(horizontal = MaterialTheme.dimensions.keyline_16),
         text = stringResource(UiString.access_your_local_network),
         textAlign = TextAlign.Center,
@@ -63,6 +68,7 @@ fun LocalNetworkAccessContent(
       Text(
         modifier = Modifier
           .fillMaxWidth()
+          .padding(top = MaterialTheme.dimensions.keyline_8)
           .padding(horizontal = MaterialTheme.dimensions.keyline_16),
         text = stringResource(Res.string.needs_local_access_to_sync_with_seerr),
         textAlign = TextAlign.Center,
@@ -74,6 +80,7 @@ fun LocalNetworkAccessContent(
       Button(
         modifier = Modifier
           .fillMaxWidth()
+          .padding(top = MaterialTheme.dimensions.keyline_16)
           .padding(horizontal = MaterialTheme.dimensions.keyline_16),
         onClick = { action(LocalNetworkAccessAction.AskLocalNetworkPermission) },
       ) {

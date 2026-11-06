@@ -24,6 +24,7 @@ class LocalNetworkAccessViewModel(
     when (action) {
       LocalNetworkAccessAction.AskLocalNetworkPermission -> handleAskLocalNetworkPermission()
       LocalNetworkAccessAction.DismissPermission -> handleDismissPermission()
+      is LocalNetworkAccessAction.Resumed -> handleResumed(action)
     }
   }
 
@@ -35,5 +36,12 @@ class LocalNetworkAccessViewModel(
     permissionManager.clearIsLocalNetworkAccessRequired()
     delay(100.milliseconds)
     _navigateUp.send(Unit)
+  }
+
+  private fun handleResumed(action: LocalNetworkAccessAction.Resumed) = viewModelScope.launch {
+    if (action.hasLocalNetworkAccessPermission) {
+      permissionManager.clearIsLocalNetworkAccessRequired()
+      _navigateUp.send(Unit)
+    }
   }
 }
