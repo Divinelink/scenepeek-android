@@ -25,6 +25,7 @@ class TestSeerrClient {
       engine = mockEngine(json),
       savedStateStorage = storage,
       config = PreviewBuildConfigProvider(),
+      permissionProvider = TestPermissionProvider(),
     )
 
     client.client.get<T>(url = url)
@@ -38,6 +39,7 @@ class TestSeerrClient {
       engine = mockEngine(json),
       savedStateStorage = storage,
       config = PreviewBuildConfigProvider(),
+      permissionProvider = TestPermissionProvider(),
     )
 
     client.client.post<Unit, T>(url = url, body = Unit)

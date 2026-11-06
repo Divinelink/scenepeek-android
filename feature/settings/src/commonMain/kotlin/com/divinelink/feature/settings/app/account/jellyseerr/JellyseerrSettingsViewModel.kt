@@ -27,6 +27,7 @@ import com.divinelink.feature.settings.resources.Res
 import com.divinelink.feature.settings.resources.feature_settings_could_not_connect
 import com.divinelink.feature.settings.resources.feature_settings_csrf_enabled
 import com.divinelink.feature.settings.resources.feature_settings_invalid_credentials
+import com.divinelink.feature.settings.resources.needs_local_network_access_permission
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -124,6 +125,9 @@ class JellyseerrSettingsViewModel(
                 )
                 is AppException.SocketTimeout -> UIText.ResourceText(
                   Res.string.feature_settings_could_not_connect,
+                )
+                is AppException.MissingLocalNetworkAccess -> UIText.ResourceText(
+                  Res.string.needs_local_network_access_permission,
                 )
                 else -> error.message?.let { message ->
                   UIText.StringText(message)

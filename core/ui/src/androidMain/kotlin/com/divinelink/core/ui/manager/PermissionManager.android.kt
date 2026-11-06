@@ -60,10 +60,9 @@ private class AndroidPermissionsManager(private val context: Context) : Permissi
     }
   }
 
-  override fun checkPermission(permission: Permission): Boolean =
-    permission.toAndroid().all {
-      ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
-    }
+  override fun checkPermission(permission: Permission): Boolean = permission.toAndroid().all {
+    ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
+  }
 
   override fun shouldShowRequestPermissionRationale(permission: Permission): Boolean {
     val activity = context.findActivity() ?: return false

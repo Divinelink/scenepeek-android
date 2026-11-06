@@ -10,7 +10,7 @@ sealed class AppException(message: String? = null) : Exception(message) {
   class UnreachableHost(message: String? = null) : AppException(message)
   class Ssl(message: String? = null) : AppException(message)
   class Serialization(message: String? = null) : AppException(message)
-  //  class UnknownHost : Data()
+  class MissingLocalNetworkAccess(message: String) : AppException(message)
 
   // Local Errors
   class DiskFull : AppException()

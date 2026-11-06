@@ -37,9 +37,7 @@ interface PermissionsManager {
   }
 
   @Composable
-  fun getPermissionsLauncher(
-    onResult: (Map<Permission, Boolean>) -> Unit,
-  ): PermissionsLauncher
+  fun getPermissionsLauncher(onResult: (Map<Permission, Boolean>) -> Unit): PermissionsLauncher
 
   fun checkPermission(permission: Permission): Boolean
 

@@ -2,6 +2,7 @@ package com.divinelink.core.network.client.permission
 
 import io.ktor.http.Url
 
+@Suppress("ReturnCount")
 fun Url.isLocalAddress(): Boolean {
   val host = this.host.lowercase()
 

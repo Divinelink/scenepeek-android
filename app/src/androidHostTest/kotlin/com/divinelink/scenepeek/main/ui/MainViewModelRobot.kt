@@ -4,6 +4,7 @@ import com.divinelink.core.domain.jellyseerr.JellyseerrProfileResult
 import com.divinelink.core.fixtures.core.commons.PreviewClockProvider
 import com.divinelink.core.fixtures.core.data.network.TestNetworkMonitor
 import com.divinelink.core.fixtures.data.app.TestAppInfoRepository
+import com.divinelink.core.fixtures.data.network.TestNetworkPermissionManager
 import com.divinelink.core.fixtures.data.opendata.TestOpenDataRepository
 import com.divinelink.core.fixtures.data.preferences.TestPreferencesRepository
 import com.divinelink.core.fixtures.manager.TestOnboardingManager
@@ -50,6 +51,7 @@ class MainViewModelRobot {
       trackRepository = trackRepository.mock,
       backupManager = testBackupManager,
       clock = PreviewClockProvider(),
+      networkPermissionManager = TestNetworkPermissionManager(),
     )
   }
 

@@ -18,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.divinelink.core.designsystem.component.ScenePeekLazyColumn
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.model.resources.Res
@@ -33,9 +32,7 @@ import com.divinelink.feature.settings.permission.localnetwork.LocalNetworkAcces
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun LocalNetworkAccessContent(
-  action: (LocalNetworkAccessAction) -> Unit,
-) {
+fun LocalNetworkAccessContent(action: (LocalNetworkAccessAction) -> Unit) {
   ScenePeekLazyColumn(
     verticalArrangement = Arrangement.spacedBy(MaterialTheme.dimensions.keyline_8),
     horizontalAlignment = Alignment.CenterHorizontally,

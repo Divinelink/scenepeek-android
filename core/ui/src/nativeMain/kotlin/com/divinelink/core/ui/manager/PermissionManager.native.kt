@@ -75,18 +75,17 @@ private class IosPermissionsManager : PermissionsManager {
     Permission.LocalNetwork -> true
   }
 
-  private suspend fun requestNotifications(): Boolean =
-    suspendCancellableCoroutine { cont ->
-      val options = UNAuthorizationOptionAlert or
-        UNAuthorizationOptionBadge or
-        UNAuthorizationOptionSound
+  private suspend fun requestNotifications(): Boolean = suspendCancellableCoroutine { cont ->
+    val options = UNAuthorizationOptionAlert or
+      UNAuthorizationOptionBadge or
+      UNAuthorizationOptionSound
 
-      UNUserNotificationCenter.currentNotificationCenter()
-        .requestAuthorizationWithOptions(options) { granted, _ ->
-          notificationsGranted = granted
-          cont.resume(granted)
-        }
-    }
+    UNUserNotificationCenter.currentNotificationCenter()
+      .requestAuthorizationWithOptions(options) { granted, _ ->
+        notificationsGranted = granted
+        cont.resume(granted)
+      }
+  }
 
   private fun refreshNotificationStatus() {
     UNUserNotificationCenter.currentNotificationCenter()

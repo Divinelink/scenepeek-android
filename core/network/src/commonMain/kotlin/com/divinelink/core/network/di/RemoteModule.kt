@@ -7,10 +7,10 @@ import com.divinelink.core.network.app.ProdAppInfoService
 import com.divinelink.core.network.awards.AwardsService
 import com.divinelink.core.network.awards.ProdAwardsService
 import com.divinelink.core.network.client.AuthTMDbClient
-import com.divinelink.core.network.client.SeerrClient
 import com.divinelink.core.network.client.OMDbClient
 import com.divinelink.core.network.client.PersistentCookieStorage
 import com.divinelink.core.network.client.RestClient
+import com.divinelink.core.network.client.SeerrClient
 import com.divinelink.core.network.client.TMDbClient
 import com.divinelink.core.network.client.TraktClient
 import com.divinelink.core.network.client.ktorClient
