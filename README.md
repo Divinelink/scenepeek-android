@@ -69,6 +69,12 @@ We are continuously working on improving and expanding these features to enhance
 experience. Features marked as "Work in Progress" are actively being developed and will be available
 in future updates.
 
+## Permissions
+
+- On **Android 17 (API 37)** and later, accessing your Seerr server via a private IP address 
+(such as http://192.168.x.x) requires the **Nearby devices** permission. 
+Without this permission, sign-in and other features will not work properly.
+
 ## Getting Started
 
 Welcome! The application uses an MVVM architecture which you can read
