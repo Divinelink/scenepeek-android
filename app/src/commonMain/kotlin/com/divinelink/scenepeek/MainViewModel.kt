@@ -97,7 +97,11 @@ class MainViewModel(
 
     networkPermissionManager
       .isLocalNetworkAccessRequired
-      .onEach { updateUiEvent(MainUiEvent.Navigate(Navigation.LocalNetworkAccessRoute)) }
+      .onEach { askPermission ->
+        if (askPermission) {
+          updateUiEvent(MainUiEvent.Navigate(Navigation.LocalNetworkAccessRoute))
+        }
+      }
       .launchIn(viewModelScope)
   }
 
