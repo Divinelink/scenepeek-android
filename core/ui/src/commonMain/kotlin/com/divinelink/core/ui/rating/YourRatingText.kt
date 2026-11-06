@@ -43,7 +43,7 @@ fun YourRatingText(
 
     Text(
       modifier = Modifier.testTag(TestTags.Details.YOUR_RATING.format(accountRating)),
-      text = accountRating.toString(),
+      text = accountRating.formatRoundedNumber(),
       color = color,
       style = MaterialTheme.typography.titleMedium,
       textAlign = TextAlign.Center,
