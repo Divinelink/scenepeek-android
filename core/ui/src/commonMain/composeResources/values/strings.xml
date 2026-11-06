@@ -233,4 +233,7 @@
   <string name="watched">Watched</string>
   <string name="watched_at">Watched at %1$s</string>
   <string name="show_episode_details_content_description">Show episode details for %1$s</string>
+  <string name="access_your_local_network">Access your local network</string>
+  <string name="enable_local_network_access">Enable local network access</string>
+  <string name="ask_again_later">Ask again later</string>
 </resources>

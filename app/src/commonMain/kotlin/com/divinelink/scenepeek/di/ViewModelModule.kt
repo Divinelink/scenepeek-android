@@ -40,6 +40,7 @@ import com.divinelink.feature.settings.app.appearance.AppearanceSettingsViewMode
 import com.divinelink.feature.settings.app.backup.BackupViewModel
 import com.divinelink.feature.settings.app.details.DetailsPreferencesViewModel
 import com.divinelink.feature.settings.app.updates.AppUpdatesViewModel
+import com.divinelink.feature.settings.permission.localnetwork.LocalNetworkAccessViewModel
 import com.divinelink.feature.tmdb.auth.TMDBAuthViewModel
 import com.divinelink.feature.updater.UpdaterViewModel
 import com.divinelink.feature.user.data.UserDataViewModel
@@ -89,6 +90,7 @@ val appViewModelModule = module {
   viewModelOf(::DetailsSectionViewModel)
   viewModelOf(::TabsScreenViewModel)
   viewModelOf(::WatchHistoryViewModel)
+  viewModelOf(::LocalNetworkAccessViewModel)
 
   // Components
   viewModelOf(::SwitchViewButtonViewModel)

@@ -28,7 +28,6 @@ import com.divinelink.core.navigation.route.Navigation.DetailsRoute
 import com.divinelink.core.navigation.route.Navigation.PersonRoute
 import com.divinelink.core.ui.MainUiEvent
 import com.divinelink.core.ui.MainUiState
-import io.github.aakira.napier.Napier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -98,7 +97,7 @@ class MainViewModel(
 
     networkPermissionManager
       .isLocalNetworkAccessRequired
-      .onEach { Napier.d { "Needs nearby devices permission" } }
+      .onEach { updateUiEvent(MainUiEvent.Navigate(Navigation.LocalNetworkAccessRoute)) }
       .launchIn(viewModelScope)
   }
 
