@@ -44,7 +44,7 @@ class SubmitRatingUseCaseTest {
       SubmitRatingParameters(
         id = 0,
         mediaType = MediaType.MOVIE,
-        rating = 5,
+        rating = 5.0f,
       ),
     )
 
@@ -70,7 +70,7 @@ class SubmitRatingUseCaseTest {
       SubmitRatingParameters(
         id = 0,
         mediaType = MediaType.MOVIE,
-        rating = 5,
+        rating = 5.0f,
       ),
     )
 
@@ -96,7 +96,7 @@ class SubmitRatingUseCaseTest {
       SubmitRatingParameters(
         id = 0,
         mediaType = MediaType.TV,
-        rating = 5,
+        rating = 5.0f,
       ),
     )
 
@@ -118,7 +118,7 @@ class SubmitRatingUseCaseTest {
       SubmitRatingParameters(
         id = 0,
         mediaType = MediaType.UNKNOWN,
-        rating = 5,
+        rating = 5.0f,
       ),
     )
 

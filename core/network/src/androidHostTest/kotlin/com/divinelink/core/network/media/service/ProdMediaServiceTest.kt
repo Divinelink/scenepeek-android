@@ -120,7 +120,7 @@ class ProdMediaServiceTest {
       AddRatingRequestApi.Movie(
         movieId = 574475,
         sessionId = "9b256",
-        rating = 8,
+        rating = 8.0f,
       ),
     )
 
@@ -153,7 +153,7 @@ class ProdMediaServiceTest {
       AddRatingRequestApi.Movie(
         movieId = 574475,
         sessionId = "9b256",
-        rating = 8,
+        rating = 8.0f,
       ),
     )
 

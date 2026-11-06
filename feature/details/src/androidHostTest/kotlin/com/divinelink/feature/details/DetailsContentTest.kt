@@ -429,7 +429,7 @@ class DetailsContentTest : ComposeTest() {
       .assertExists()
 
     onAllNodesWithTag(
-      testTag = TestTags.Details.YOUR_RATING.format("8"),
+      testTag = TestTags.Details.YOUR_RATING.format("8.0"),
       useUnmergedTree = true,
     )
       .onLast()
