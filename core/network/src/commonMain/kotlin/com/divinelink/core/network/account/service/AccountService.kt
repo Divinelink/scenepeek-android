@@ -54,7 +54,7 @@ interface AccountService {
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<TMDBResponse>
 
   suspend fun clearEpisodeRating(

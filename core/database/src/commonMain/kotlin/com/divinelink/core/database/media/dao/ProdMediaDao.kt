@@ -376,13 +376,13 @@ class ProdMediaDao(
         ),
       )
 
-      episode.accountRating?.toLong()?.let { rating ->
+      episode.accountRating?.let { rating ->
         database.episodeRatingEntityQueries.insertEpisodeRating(
           EpisodeRatingEntity(
             number = episode.number.toLong(),
             showId = episode.showId,
             season = episode.seasonNumber.toLong(),
-            rating = rating,
+            rating = rating.toDouble(),
           ),
         )
       }
@@ -418,7 +418,7 @@ class ProdMediaDao(
         episode,
         accountRating,
       ) { episode, rating ->
-        episode.map(rating?.toInt())
+        episode.map(rating?.toFloat())
       }
     }
 
@@ -451,7 +451,7 @@ class ProdMediaDao(
           episode.map(
             accountRating = ratings.find {
               it.number == episode.episodeNumber
-            }?.rating?.toInt(),
+            }?.rating?.toFloat(),
           )
         }
       }
@@ -513,14 +513,14 @@ class ProdMediaDao(
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ) = database.transaction {
     database.episodeRatingEntityQueries.insertEpisodeRating(
       EpisodeRatingEntity(
         number = number.toLong(),
         showId = showId,
         season = season.toLong(),
-        rating = rating.toLong(),
+        rating = rating.toDouble(),
       ),
     )
   }

@@ -133,7 +133,7 @@ interface MediaRepository {
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<Unit>
 
   fun clearAllEpisodeRatings(): Result<Unit>

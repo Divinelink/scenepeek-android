@@ -25,7 +25,7 @@ sealed class MediaItem {
     abstract val voteCount: Int
     abstract val overview: String
     abstract val popularity: Double
-    abstract val accountRating: Int?
+    abstract val accountRating: Float?
 
     @Serializable
     data class TV(
@@ -39,7 +39,7 @@ sealed class MediaItem {
       override val overview: String,
       override val popularity: Double,
       override val saved: Boolean?,
-      override val accountRating: Int? = null,
+      override val accountRating: Float? = null,
     ) : Media(
       mediaType = MediaType.TV,
     )
@@ -56,7 +56,7 @@ sealed class MediaItem {
       override val overview: String,
       override val popularity: Double,
       override val saved: Boolean?,
-      override val accountRating: Int? = null,
+      override val accountRating: Float? = null,
     ) : Media(
       mediaType = MediaType.MOVIE,
     )

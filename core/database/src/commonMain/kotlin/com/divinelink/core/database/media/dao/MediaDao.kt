@@ -120,7 +120,7 @@ interface MediaDao {
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   )
 
   fun deleteEpisodeRating(

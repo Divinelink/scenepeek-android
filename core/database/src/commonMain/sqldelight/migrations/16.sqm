@@ -1,0 +1,14 @@
+CREATE TABLE EpisodeRatingEntity_new (
+  number INTEGER NOT NULL,
+  showId INTEGER NOT NULL,
+  season INTEGER NOT NULL,
+  rating REAL NOT NULL,
+  UNIQUE(number, showId, season)
+);
+
+INSERT INTO EpisodeRatingEntity_new (number, showId, season, rating)
+SELECT number, showId, season, CAST(rating AS REAL) FROM EpisodeRatingEntity;
+
+DROP TABLE EpisodeRatingEntity;
+
+ALTER TABLE EpisodeRatingEntity_new RENAME TO EpisodeRatingEntity;

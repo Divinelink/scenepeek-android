@@ -53,7 +53,7 @@ interface AccountRepository {
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<Unit>
 
   suspend fun deleteEpisodeRating(

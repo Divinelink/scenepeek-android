@@ -7,7 +7,7 @@ import com.divinelink.core.network.media.model.details.toHourMinuteFormat
 import com.divinelink.core.network.media.model.details.toPerson
 import kotlinx.datetime.LocalDate
 
-fun EpisodeResponse.map(accountRating: Int?) = Episode(
+fun EpisodeResponse.map(accountRating: Float?) = Episode(
   id = id,
   name = name,
   airDate = LocalDate.parseOrNull(airDate),

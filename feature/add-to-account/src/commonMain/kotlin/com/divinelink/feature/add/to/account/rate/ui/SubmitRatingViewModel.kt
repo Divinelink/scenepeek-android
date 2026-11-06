@@ -130,13 +130,13 @@ class SubmitRatingViewModel(
       when (val route = _uiState.value.route) {
         is Navigation.SubmitRatingRoute.Episode -> handleSubmitEpisodeRating(
           route = route,
-          rating = action.rating.toInt(),
+          rating = action.rating,
         )
         is Navigation.SubmitRatingRoute.Media -> submitRatingUseCase(
           SubmitRatingParameters(
             id = route.mediaId,
             mediaType = route.type,
-            rating = action.rating.toInt(),
+            rating = action.rating,
           ),
         ).fold(
           onSuccess = { handleSubmitSuccess(route.title, action.rating) },
@@ -163,7 +163,7 @@ class SubmitRatingViewModel(
 
   suspend fun handleSubmitEpisodeRating(
     route: Navigation.SubmitRatingRoute.Episode,
-    rating: Int,
+    rating: Float,
   ) {
     accountRepository.submitEpisodeRating(
       showId = route.mediaId,
@@ -172,7 +172,7 @@ class SubmitRatingViewModel(
       rating = rating,
     ).fold(
       onSuccess = {
-        handleSubmitSuccess(route.title, rating.toFloat())
+        handleSubmitSuccess(route.title, rating)
 
         mediaRepository.insertEpisodeRating(
           showId = route.mediaId,

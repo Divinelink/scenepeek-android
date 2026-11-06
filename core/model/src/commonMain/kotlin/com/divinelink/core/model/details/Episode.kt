@@ -19,5 +19,5 @@ data class Episode(
   val voteCount: Int?,
   val crew: List<MediaItem.Person>,
   val guestStars: List<MediaItem.Person>,
-  val accountRating: Int?,
+  val accountRating: Float?,
 )
