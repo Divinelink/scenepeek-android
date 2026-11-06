@@ -198,7 +198,7 @@ class ProdAccountRepository(
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<Unit> = remote.submitEpisodeRating(
     showId = showId,
     season = season,

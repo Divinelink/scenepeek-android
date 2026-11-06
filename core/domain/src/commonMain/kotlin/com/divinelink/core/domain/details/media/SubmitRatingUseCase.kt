@@ -12,7 +12,7 @@ import com.divinelink.core.network.media.model.rating.AddRatingRequestApi
 data class SubmitRatingParameters(
   val id: Long,
   val mediaType: MediaType,
-  val rating: Int,
+  val rating: Float,
 )
 
 open class SubmitRatingUseCase(

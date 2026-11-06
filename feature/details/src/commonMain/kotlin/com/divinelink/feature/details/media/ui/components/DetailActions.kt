@@ -31,7 +31,7 @@ fun DetailActions(
     RatingButton(
       modifier = Modifier.weight(3f),
       onClick = onAddRateClick,
-      accountRating = uiState.userDetails.beautifiedRating,
+      accountRating = uiState.userDetails.beautifiedRating?.toFloat(),
       isLoading = uiState.accountDataState[AccountDataSection.Rating] == true,
     )
 

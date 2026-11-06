@@ -30,7 +30,6 @@ import com.divinelink.feature.add.to.account.resources.add_rating_description
 import com.divinelink.feature.add.to.account.resources.clear_my_rating
 import com.divinelink.feature.add.to.account.resources.submit_rating_button
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 @Composable
 fun RateDialogContent(
@@ -38,7 +37,7 @@ fun RateDialogContent(
   value: Float,
   mediaTitle: String,
   canClearRate: Boolean,
-  onSubmitRate: (Int) -> Unit,
+  onSubmitRate: (Float) -> Unit,
   onClearRate: () -> Unit,
 ) {
   var rating by remember { mutableFloatStateOf(value) }
@@ -62,7 +61,7 @@ fun RateDialogContent(
         .fillMaxWidth()
         .padding(bottom = MaterialTheme.dimensions.keyline_24),
       text = stringResource(UiString.core_ui_your_rating),
-      rating = rating.roundToInt(),
+      rating = rating,
     )
 
     RateSlider(
@@ -87,7 +86,7 @@ fun RateDialogContent(
     Button(
       modifier = Modifier.fillMaxWidth(),
       enabled = rating > 0,
-      onClick = { onSubmitRate(rating.roundToInt()) },
+      onClick = { onSubmitRate(rating) },
     ) {
       Text(
         text = stringResource(Res.string.submit_rating_button),

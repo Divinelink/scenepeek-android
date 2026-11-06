@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import com.divinelink.core.commons.extensions.formatRoundedNumber
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.ui.TestTags
 import com.divinelink.core.ui.UiString
@@ -22,7 +23,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun YourRatingText(
   modifier: Modifier = Modifier,
-  accountRating: Int,
+  accountRating: Float,
 ) {
   val color = accountRating.toDouble().getColorRating()
 
@@ -42,7 +43,7 @@ fun YourRatingText(
 
     Text(
       modifier = Modifier.testTag(TestTags.Details.YOUR_RATING.format(accountRating)),
-      text = accountRating.toString(),
+      text = accountRating.formatRoundedNumber(),
       color = color,
       style = MaterialTheme.typography.titleMedium,
       textAlign = TextAlign.Center,

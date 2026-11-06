@@ -568,7 +568,7 @@ class DetailsScreenTest : ComposeTest() {
     onNodeWithText(submitRatingText).assertIsDisplayed().performClick()
 
     onNodeWithTag(
-      TestTags.Details.YOUR_RATING.format("10"),
+      TestTags.Details.YOUR_RATING.format("9.5"),
       useUnmergedTree = true,
     ).assertIsDisplayed()
   }

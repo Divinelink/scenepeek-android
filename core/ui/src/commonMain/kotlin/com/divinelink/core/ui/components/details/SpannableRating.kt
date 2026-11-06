@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import com.divinelink.core.commons.extensions.formatRoundedNumber
 import com.divinelink.core.designsystem.theme.AppTheme
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.ui.Previews
@@ -23,12 +25,12 @@ import com.divinelink.core.ui.extension.getColorRating
 fun SpannableRating(
   modifier: Modifier = Modifier,
   text: String,
-  rating: Int,
+  rating: Float,
 ) {
   val color = rating.toDouble().getColorRating()
 
   Row(
-    modifier = modifier,
+    modifier = modifier.fillMaxWidth(),
     horizontalArrangement = Arrangement.Center,
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -44,7 +46,7 @@ fun SpannableRating(
 
     Text(
       modifier = Modifier.testTag(TestTags.Details.YOUR_RATING),
-      text = rating.toString(),
+      text = rating.formatRoundedNumber(),
       color = color,
       style = MaterialTheme.typography.headlineMedium,
       textAlign = TextAlign.Center,
@@ -62,19 +64,19 @@ fun SpannableRatingPreview() {
       ) {
         SpannableRating(
           text = "Your rating",
-          rating = 0,
+          rating = 0f,
         )
         SpannableRating(
           text = "Your rating",
-          rating = 1,
+          rating = 1.0f,
         )
         SpannableRating(
           text = "Your rating",
-          rating = 5,
+          rating = 5.0f,
         )
         SpannableRating(
           text = "Your rating",
-          rating = 8,
+          rating = 8.0f,
         )
       }
     }

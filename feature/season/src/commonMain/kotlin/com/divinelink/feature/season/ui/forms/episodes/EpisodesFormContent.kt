@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import com.divinelink.core.commons.extensions.formatRoundedNumber
 import com.divinelink.core.designsystem.component.ScenePeekLazyColumn
 import com.divinelink.core.designsystem.theme.LocalBottomNavigationPadding
 import com.divinelink.core.designsystem.theme.dimensions
@@ -115,7 +116,7 @@ fun EpisodeItem(
       ) {
         Text(
           modifier = Modifier.padding(end = MaterialTheme.dimensions.keyline_8),
-          text = episode.accountRating?.toString() ?: "",
+          text = episode.accountRating?.formatRoundedNumber() ?: "",
           color = episode.accountRating?.toDouble().getColorRating(),
         )
       }

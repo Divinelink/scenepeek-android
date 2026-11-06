@@ -5,7 +5,7 @@ import com.divinelink.core.database.season.EpisodeEntity
 import com.divinelink.core.model.details.Episode
 import kotlinx.datetime.LocalDate
 
-fun EpisodeEntity.map(accountRating: Int?) = Episode(
+fun EpisodeEntity.map(accountRating: Float?) = Episode(
   id = id.toInt(),
   name = name,
   airDate = LocalDate.parseOrNull(airDate),

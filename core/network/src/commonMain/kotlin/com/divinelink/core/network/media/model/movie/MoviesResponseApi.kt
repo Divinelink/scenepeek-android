@@ -55,5 +55,5 @@ fun MovieResponseApi.toMovie() = MediaItem.Media.Movie(
   overview = this.overview,
   saved = false,
   popularity = popularity ?: 0.0,
-  accountRating = rating?.toInt(),
+  accountRating = rating?.toFloat(),
 )

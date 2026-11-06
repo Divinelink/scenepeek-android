@@ -30,14 +30,14 @@ fun SeasonDetailsResponse.map(): SeasonDetails = SeasonDetails(
   guestStars = aggregateGuestStars(episodes),
 )
 
-private fun EpisodeAccountStatesResponse?.map(episodeId: Int): Int? {
+private fun EpisodeAccountStatesResponse?.map(episodeId: Int): Float? {
   val episodeRating = this
     ?.results
     ?.find { ratingResponse -> ratingResponse.id == episodeId }
 
   return when (episodeRating?.rated) {
     RateResponseApi.False -> null
-    is RateResponseApi.Value -> episodeRating.rated.value.toInt()
+    is RateResponseApi.Value -> episodeRating.rated.value
     null -> null
   }
 }

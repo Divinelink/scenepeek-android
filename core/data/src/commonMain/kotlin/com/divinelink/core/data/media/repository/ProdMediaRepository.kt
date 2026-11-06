@@ -465,7 +465,7 @@ class ProdMediaRepository(
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<Unit> = runCatching {
     dao.insertEpisodeRating(
       showId = showId,

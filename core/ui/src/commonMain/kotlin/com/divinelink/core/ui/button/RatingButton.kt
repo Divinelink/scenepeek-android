@@ -21,7 +21,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun RatingButton(
   modifier: Modifier = Modifier,
-  accountRating: Int?,
+  accountRating: Float?,
   onClick: () -> Unit,
   isLoading: Boolean,
 ) {

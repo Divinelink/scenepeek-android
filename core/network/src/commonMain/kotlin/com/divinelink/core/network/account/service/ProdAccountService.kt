@@ -124,7 +124,7 @@ class ProdAccountService(
     showId: Long,
     season: Int,
     number: Int,
-    rating: Int,
+    rating: Float,
   ): Result<TMDBResponse> = runCatching {
     if (storage.tmdbSessionId == null) {
       throw SessionException.Unauthenticated()
@@ -138,7 +138,7 @@ class ProdAccountService(
 
       restClient.post<ValueRequest, TMDBResponse>(
         url = url,
-        body = ValueRequest(rating.toFloat()),
+        body = ValueRequest(rating),
       )
     }
   }

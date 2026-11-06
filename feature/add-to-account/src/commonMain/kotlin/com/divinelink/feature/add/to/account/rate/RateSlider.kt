@@ -19,8 +19,10 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableFloatState
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -37,6 +39,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import com.divinelink.core.commons.util.Debouncer
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.ui.Previews
 import com.divinelink.core.ui.TestTags
@@ -55,7 +58,9 @@ import com.divinelink.feature.add.to.account.resources.rating_label_9
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.round
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 @Suppress("MagicNumber")
@@ -98,7 +103,7 @@ fun RateSliderWithTooltip(
   thumbRadius: Dp = MaterialTheme.dimensions.keyline_10,
   lingerDurationMillis: Long = 3_000L,
 ) {
-  val valueRange = 1f..10f
+  val valueRange = 0.5f..10f
   val thumbRadiusPx = with(LocalDensity.current) { thumbRadius.toPx() }
   var sliderSize by remember { mutableStateOf(IntSize.Zero) }
 
@@ -114,36 +119,37 @@ fun RateSliderWithTooltip(
   var activity by remember { mutableIntStateOf(0) }
   val scope = rememberCoroutineScope()
 
+  val coroutineScope = rememberCoroutineScope()
+  val debouncer = remember { Debouncer(50L, coroutineScope) }
+
+  DisposableEffect(Unit) {
+    onDispose { debouncer.cancel() }
+  }
+
   LaunchedEffect(activity) {
     if (activity != 0) {
       scope.launch {
-        delay(150)
+        delay(150.milliseconds)
         tooltipState.show()
       }
     }
-    delay(lingerDurationMillis)
+    delay(lingerDurationMillis.milliseconds)
     tooltipState.dismiss()
   }
 
   Box(modifier = modifier.fillMaxWidth()) {
-    Slider(
+    RatingSlider(
       modifier = Modifier
         .testTag(TestTags.Details.RATE_SLIDER)
         .fillMaxWidth()
         .onSizeChanged { sliderSize = it },
-      colors = SliderDefaults.colors(
-        thumbColor = color.value,
-        activeTrackColor = color.value,
-        inactiveTrackColor = color.value.copy(alpha = 0.2f),
-        inactiveTickColor = color.value.copy(alpha = 0.2f),
-      ),
-      value = rating.floatValue,
-      steps = 8,
+      mode = RatingMode.HALF_STEPS,
+      color = color,
       valueRange = valueRange,
-      onValueChange = { newValue ->
-        onValueChange(newValue)
-        rating.floatValue = newValue
-        activity++
+      rating = rating,
+      onValueChange = {
+        debouncer.debounce { activity++ }
+        onValueChange(it)
       },
     )
 
@@ -174,6 +180,46 @@ fun RateSliderWithTooltip(
       )
     }
   }
+}
+
+@Composable
+fun RatingSlider(
+  modifier: Modifier = Modifier,
+  mode: RatingMode,
+  valueRange: ClosedFloatingPointRange<Float> = 1f..10f,
+  rating: MutableState<Float>,
+  onValueChange: (Float) -> Unit,
+  color: State<Color>,
+) {
+  Slider(
+    modifier = modifier,
+    colors = SliderDefaults.colors(
+      thumbColor = color.value,
+      activeTrackColor = color.value,
+      inactiveTrackColor = color.value.copy(alpha = 0.2f),
+      inactiveTickColor = color.value.copy(alpha = 0.2f),
+    ),
+    value = rating.value,
+    steps = when (mode) {
+      RatingMode.WHOLE_NUMBERS -> 8
+      RatingMode.HALF_STEPS -> 18
+    },
+    valueRange = valueRange,
+    onValueChange = { raw ->
+      val newValue = when (mode) {
+        RatingMode.WHOLE_NUMBERS -> raw.roundToInt().toFloat()
+        RatingMode.HALF_STEPS -> round(raw * 2f) / 2f
+      }
+
+      onValueChange(newValue)
+      rating.value = newValue
+    },
+  )
+}
+
+enum class RatingMode {
+  WHOLE_NUMBERS,
+  HALF_STEPS,
 }
 
 @Composable

@@ -3,6 +3,7 @@ package com.divinelink.core.commons.extensions
 import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.math.round
+import kotlin.math.roundToInt
 
 @Suppress("MagicNumber")
 fun Double.round(decimals: Int): Double {
@@ -63,3 +64,25 @@ expect fun Int.formatWithCommas(): String
 expect fun Long.formatWithCommas(): String
 
 fun Any.zeroPad(): String = this.toString().padStart(2, '0')
+
+fun Float.formatRoundedNumber(): String {
+  val rounded = this.roundToInt()
+
+  return if (rounded.toFloat() == this) {
+    rounded.toString()
+  } else {
+    var result = this.toString()
+
+    if (result.contains('.')) {
+      while (result.endsWith('0') && !result.endsWith(".0")) {
+        result = result.dropLast(1)
+      }
+
+      if (result.endsWith('.')) {
+        result = result.dropLast(1)
+      }
+    }
+
+    result
+  }
+}

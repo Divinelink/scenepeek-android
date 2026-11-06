@@ -55,8 +55,8 @@ fun RateModalBottomSheet(
       value = state.value ?: 0f,
       mediaTitle = state.title,
       onSubmitRate = {
-        viewModel.action(SubmitRatingAction.SubmitRating(it.toFloat()))
-        onSetLoading(true, it.toFloat())
+        viewModel.action(SubmitRatingAction.SubmitRating(it))
+        onSetLoading(true, it)
         onDismissRequest()
       },
       onClearRate = {

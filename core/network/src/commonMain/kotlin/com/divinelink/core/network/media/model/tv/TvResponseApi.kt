@@ -50,6 +50,6 @@ private fun TvItemApi.toTv() = MediaItem.Media.TV(
   voteCount = this.voteCount ?: 0,
   overview = this.overview,
   popularity = popularity,
-  accountRating = rating?.toInt(),
+  accountRating = rating?.toFloat(),
   saved = false,
 )

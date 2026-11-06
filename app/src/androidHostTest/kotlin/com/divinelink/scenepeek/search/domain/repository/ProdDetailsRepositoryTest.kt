@@ -472,7 +472,7 @@ class ProdDetailsRepositoryTest {
     val request = AddRatingRequestApi.Movie(
       movieId = 555,
       sessionId = "session_id",
-      rating = 5,
+      rating = 5.0f,
     )
 
     val response = Result.success(
