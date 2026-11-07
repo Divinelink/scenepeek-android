@@ -91,7 +91,6 @@ SELECT
 FROM MediaItemEntity show
 JOIN UserShowsEntity userShow ON show.id = userShow.showId
 JOIN ShowDetailsEntity showDetails ON showDetails.id = userShow.showId
-
 JOIN EpisodeEntity ep_next ON ep_next.id = (
     SELECT n.id
     FROM EpisodeEntity n
@@ -106,7 +105,7 @@ JOIN EpisodeEntity ep_next ON ep_next.id = (
 LEFT JOIN EpisodeEntity ep_all ON show.id = ep_all.showId AND ep_all.seasonNumber > 0
 LEFT JOIN UserEpisodesEntity userEpisode ON ep_all.id = userEpisode.episodeId
 
-WHERE userShow.status != 'completed'
+WHERE userShow.status != 'completed' AND mediaType = "tv"
 GROUP BY show.id
 ORDER BY userShow.updatedAt DESC;
 
@@ -125,7 +124,7 @@ SELECT
   ue.id AS userEpisodeId
 FROM UserEpisodesEntity ue
 JOIN EpisodeEntity ep ON ue.episodeId = ep.id
-JOIN MediaItemEntity show ON ep.showId = show.id
+JOIN MediaItemEntity show ON ep.showId = show.id AND mediaType = "tv"
 WHERE (:lastWatchedAt IS NULL)
    OR ue.watchedAt < :lastWatchedAt
    OR (ue.watchedAt = :lastWatchedAt AND ue.id < :lastId)
