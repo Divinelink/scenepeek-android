@@ -22,7 +22,7 @@ import com.divinelink.core.model.Address
 import com.divinelink.core.model.Password
 import com.divinelink.core.model.Username
 import com.divinelink.core.model.exception.AppException
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.login.SeerrCredentials
 import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
@@ -201,7 +201,7 @@ class ProdSeerrRepositoryTest {
 
   @Test
   fun `test getMovieDetails with failure`() = runTest {
-    remote.mockGetMovieDetails(response = Result.failure(MissingJellyseerrHostAddressException()))
+    remote.mockGetMovieDetails(response = Result.failure(MissingSeerrHostAddressException()))
 
     val result = repository.getMovieDetails(mediaId = 1)
 
@@ -340,7 +340,7 @@ class ProdSeerrRepositoryTest {
 
   @Test
   fun `test getTvDetails with null`() = runTest {
-    remote.mockGetTvDetails(response = Result.failure(MissingJellyseerrHostAddressException()))
+    remote.mockGetTvDetails(response = Result.failure(MissingSeerrHostAddressException()))
 
     val result = repository.getTvDetails(mediaId = 1)
 

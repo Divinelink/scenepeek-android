@@ -6,7 +6,7 @@ import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFact
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory.Tv.betterCallSaul2
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory.Tv.betterCallSaul3
 import com.divinelink.core.fixtures.model.jellyseerr.request.JellyseerrMediaRequestResponseFactory
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.jellyseerr.media.JellyseerrStatus
 import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.testing.MainDispatcherRule
@@ -50,7 +50,7 @@ class RequestMediaUseCaseTest {
     useCase.invoke(params).collect {
       assertThat(it.isFailure).isTrue()
       assertThat(it.exceptionOrNull()).isInstanceOf(
-        MissingJellyseerrHostAddressException::class.java,
+        MissingSeerrHostAddressException::class.java,
       )
       assertThat(it.exceptionOrNull()?.message).isEqualTo("Jellyseerr host address is not set.")
     }
