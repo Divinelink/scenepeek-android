@@ -176,6 +176,14 @@ fun MediaActionModal(
           )
         }
       }
+
+      item(key = "CreateIssue") {
+        if (actionButtons.contains(DetailActionItem.CreateIssue)) {
+          MediaSecondaryAction(
+            action = MediaActionDefaults.createIssue(action),
+          )
+        }
+      }
     }
   }
 }

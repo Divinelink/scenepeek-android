@@ -5,6 +5,7 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.filled.BookmarkAdded
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.LibraryAdd
@@ -26,6 +27,7 @@ import com.divinelink.feature.details.resources.feature_details__watchlist
 import com.divinelink.feature.details.resources.feature_details_manage_movie
 import com.divinelink.feature.details.resources.feature_details_manage_tv
 import com.divinelink.feature.details.resources.feature_details_request
+import com.divinelink.feature.details.resources.report_an_issue
 
 object MediaActionDefaults {
 
@@ -114,5 +116,11 @@ object MediaActionDefaults {
     label = UIText.ResourceText(Res.string.feature_details_manage_tv),
     seerrMode = true,
     onClick = { action(MediaAction.ManageTv) },
+  )
+
+  fun createIssue(action: (MediaAction) -> Unit) = MediaActionButtonItem(
+    icon = IconWrapper.Vector(Icons.Rounded.Error),
+    label = UIText.ResourceText(Res.string.report_an_issue),
+    onClick = { action(MediaAction.CreateIssue) },
   )
 }
