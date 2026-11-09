@@ -241,4 +241,15 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
     return runCatching { restClient.post<Unit, MediaInfoRequestResponse>(url = url, body = Unit) }
   }
+
+  override suspend fun createIssue(request: SeerrIssueRequest): Result<Unit> = runCatching {
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
+
+    val url = "${restClient.hostAddress}/api/v1/issue"
+
+    restClient.post<SeerrIssueRequest, Unit>(
+      url = url,
+      body = request,
+    )
+  }
 }

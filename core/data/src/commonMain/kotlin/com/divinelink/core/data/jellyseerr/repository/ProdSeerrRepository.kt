@@ -8,6 +8,7 @@ import com.divinelink.core.database.media.dao.MediaDao
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.JellyseerrProfile
 import com.divinelink.core.model.jellyseerr.JellyseerrRequests
+import com.divinelink.core.model.jellyseerr.issue.SeerrIssueType
 import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
 import com.divinelink.core.model.jellyseerr.media.JellyseerrMediaInfo
 import com.divinelink.core.model.jellyseerr.media.JellyseerrRequest
@@ -24,6 +25,7 @@ import com.divinelink.core.network.jellyseerr.mapper.server.sonarr.map
 import com.divinelink.core.network.jellyseerr.mapper.tv.map
 import com.divinelink.core.network.jellyseerr.model.JellyseerrEditRequestMediaBodyApi
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaBodyApi
+import com.divinelink.core.network.jellyseerr.model.issue.SeerrIssueRequest
 import com.divinelink.core.network.jellyseerr.service.SeerrService
 import com.divinelink.core.network.networkBoundResource
 import kotlinx.coroutines.flow.Flow
@@ -159,4 +161,19 @@ class ProdSeerrRepository(
   ): Flow<Result<JellyseerrRequest>> = service
     .updateRequest(body)
     .map { Result.success(it.data.map()) }
+
+  override suspend fun createIssue(
+    issueType: SeerrIssueType,
+    mediaId: Long,
+    comment: String,
+    userId: Int,
+  ): Result<Unit> = service
+    .createIssue(
+      request = SeerrIssueRequest(
+        issueType = issueType.type,
+        message = comment,
+        mediaId = mediaId,
+        userId = userId,
+      ),
+    )
 }
