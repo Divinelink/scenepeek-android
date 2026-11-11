@@ -4,7 +4,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.divinelink.core.model.jellyseerr.server.InstanceRootFolder
-import com.divinelink.feature.request.media.LCEState
+import com.divinelink.core.ui.dropdown.LCEState
+import com.divinelink.core.ui.dropdown.LceDropdownMenu
 import com.divinelink.feature.request.media.resources.Res
 import com.divinelink.feature.request.media.resources.feature_request_media_default
 import com.divinelink.feature.request.media.resources.feature_request_media_root_folder

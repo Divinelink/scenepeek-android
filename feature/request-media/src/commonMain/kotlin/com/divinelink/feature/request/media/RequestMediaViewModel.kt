@@ -23,6 +23,7 @@ import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.network.jellyseerr.model.JellyseerrEditRequestMediaBodyApi
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.components.dialog.TwoButtonDialogState
+import com.divinelink.core.ui.dropdown.LCEState
 import com.divinelink.core.ui.resources.core_ui_cancel
 import com.divinelink.core.ui.resources.core_ui_jellyseerr_session_expired
 import com.divinelink.core.ui.resources.core_ui_login
@@ -149,9 +150,9 @@ class RequestMediaViewModel(
   private fun hideAdvancedOptions() {
     _uiState.update { uiState ->
       uiState.copy(
-        selectedInstance = LCEState.Idle,
-        selectedProfile = LCEState.Idle,
-        selectedRootFolder = LCEState.Idle,
+        selectedInstance = LCEState.Error,
+        selectedProfile = LCEState.Error,
+        selectedRootFolder = LCEState.Error,
       )
     }
   }
@@ -197,12 +198,12 @@ class RequestMediaViewModel(
               profiles = result.profiles,
               rootFolders = result.rootFolders,
               selectedProfile = if (defaultProfile == null) {
-                LCEState.Idle
+                LCEState.Error
               } else {
                 LCEState.Content(defaultProfile)
               },
               selectedRootFolder = if (defaultRootFolder == null) {
-                LCEState.Idle
+                LCEState.Error
               } else {
                 LCEState.Content(defaultRootFolder)
               },
@@ -214,8 +215,8 @@ class RequestMediaViewModel(
             uiState.copy(
               profiles = emptyList(),
               rootFolders = emptyList(),
-              selectedProfile = LCEState.Idle,
-              selectedRootFolder = LCEState.Idle,
+              selectedProfile = LCEState.Error,
+              selectedRootFolder = LCEState.Error,
             )
           }
         },

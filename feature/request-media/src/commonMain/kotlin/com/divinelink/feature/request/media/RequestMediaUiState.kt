@@ -9,6 +9,7 @@ import com.divinelink.core.model.jellyseerr.server.InstanceRootFolder
 import com.divinelink.core.model.jellyseerr.server.ServerInstance
 import com.divinelink.core.model.media.MediaItem
 import com.divinelink.core.ui.components.dialog.TwoButtonDialogState
+import com.divinelink.core.ui.dropdown.LCEState
 import com.divinelink.core.ui.snackbar.SnackbarMessage
 
 data class RequestMediaUiState(
@@ -70,10 +71,4 @@ data class RequestMediaUiState(
       selectedSeasons = request?.seasons?.map { it.seasonNumber } ?: emptyList(),
     )
   }
-}
-
-sealed interface LCEState<out T> {
-  data object Idle : LCEState<Nothing>
-  data object Loading : LCEState<Nothing>
-  data class Content<T>(val data: T) : LCEState<T>
 }

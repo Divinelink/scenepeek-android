@@ -47,6 +47,7 @@ import com.divinelink.core.ui.button.action.ActionButton
 import com.divinelink.core.ui.components.JellyseerrStatusPill
 import com.divinelink.core.ui.components.dialog.TwoButtonDialog
 import com.divinelink.core.ui.composition.PreviewLocalProvider
+import com.divinelink.core.ui.dropdown.LCEState
 import com.divinelink.core.ui.extension.format
 import com.divinelink.core.ui.resources.core_ui_advanced
 import com.divinelink.core.ui.resources.core_ui_cancel
@@ -58,8 +59,8 @@ import com.divinelink.core.ui.resources.core_ui_season
 import com.divinelink.core.ui.resources.core_ui_season_number
 import com.divinelink.core.ui.resources.core_ui_status
 import com.divinelink.core.ui.snackbar.SnackbarMessageHandler
+import com.divinelink.core.ui.text.SeerrGradientText
 import com.divinelink.feature.request.media.components.DestinationServerDropDownMenu
-import com.divinelink.feature.request.media.components.JellyseerrGradientText
 import com.divinelink.feature.request.media.components.QualityProfileDropDownMenu
 import com.divinelink.feature.request.media.components.RootFolderDropDownMenu
 import com.divinelink.feature.request.media.provider.RequestMediaUiStateProvider
@@ -116,7 +117,7 @@ fun RequestMediaContent(
         ),
     ) {
       item {
-        JellyseerrGradientText(
+        SeerrGradientText(
           modifier = Modifier.padding(horizontal = MaterialTheme.dimensions.keyline_16),
           text = if (state.isEditMode) {
             stringResource(UiString.core_ui_request_pending_request)
@@ -237,9 +238,9 @@ fun RequestMediaContent(
 
       item {
         if (
-          state.selectedInstance !is LCEState.Idle ||
-          state.selectedProfile !is LCEState.Idle ||
-          state.selectedRootFolder !is LCEState.Idle
+          state.selectedInstance !is LCEState.Error ||
+          state.selectedProfile !is LCEState.Error ||
+          state.selectedRootFolder !is LCEState.Error
         ) {
           Text(
             modifier = Modifier

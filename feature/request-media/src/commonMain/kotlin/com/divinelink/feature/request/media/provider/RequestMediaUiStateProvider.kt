@@ -10,7 +10,7 @@ import com.divinelink.core.fixtures.model.jellyseerr.server.radarr.RadarrInstanc
 import com.divinelink.core.fixtures.model.jellyseerr.server.sonarr.SonarrInstanceDetailsFactory
 import com.divinelink.core.fixtures.model.jellyseerr.server.sonarr.SonarrInstanceFactory
 import com.divinelink.core.fixtures.model.media.MediaItemFactory
-import com.divinelink.feature.request.media.LCEState
+import com.divinelink.core.ui.dropdown.LCEState
 import com.divinelink.feature.request.media.RequestMediaUiState
 
 @ExcludeFromKoverReport
@@ -61,9 +61,9 @@ class RequestMediaUiStateProvider : PreviewParameterProvider<RequestMediaUiState
       seasons = listOf(SeasonFactory.season1()),
       instances = SonarrInstanceFactory.all,
       profiles = InstanceProfileFactory.tv,
-      selectedInstance = LCEState.Idle,
+      selectedInstance = LCEState.Error,
       selectedProfile = LCEState.Content(InstanceProfileFactory.hd7201080),
-      selectedRootFolder = LCEState.Idle,
+      selectedRootFolder = LCEState.Error,
     ),
     RequestMediaUiState.initial(
       request = null,
@@ -72,9 +72,9 @@ class RequestMediaUiStateProvider : PreviewParameterProvider<RequestMediaUiState
       seasons = listOf(SeasonFactory.season1()),
       instances = SonarrInstanceFactory.all,
       profiles = InstanceProfileFactory.tv,
-      selectedInstance = LCEState.Idle,
-      selectedProfile = LCEState.Idle,
-      selectedRootFolder = LCEState.Idle,
+      selectedInstance = LCEState.Error,
+      selectedProfile = LCEState.Error,
+      selectedRootFolder = LCEState.Error,
     ),
     RequestMediaUiState.initial(
       request = null,
