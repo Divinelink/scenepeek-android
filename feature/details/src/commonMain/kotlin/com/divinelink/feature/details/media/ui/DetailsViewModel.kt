@@ -891,6 +891,8 @@ class DetailsViewModel(
     )
 
     withCreateIssue(
+      canCreateIssue = info?.status == JellyseerrStatus.Media.AVAILABLE ||
+        info?.status == JellyseerrStatus.Media.PARTIALLY_AVAILABLE,
       withPermission = permissions.canCreateIssue,
     )
   }
@@ -913,6 +915,7 @@ class DetailsViewModel(
     )
 
     withCreateIssue(
+      canCreateIssue = info.status == JellyseerrStatus.Media.AVAILABLE,
       withPermission = permissions.canCreateIssue,
     )
   }
