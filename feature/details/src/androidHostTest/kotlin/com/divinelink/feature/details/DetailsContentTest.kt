@@ -60,7 +60,7 @@ import com.divinelink.core.testing.ComposeTest
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.repository.TestAuthRepository
 import com.divinelink.core.testing.repository.TestDetailsRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
 import com.divinelink.core.testing.setVisibilityScopeContent
 import com.divinelink.core.testing.storage.FakePreferenceStorage
@@ -729,7 +729,7 @@ class DetailsContentTest : ComposeTest() {
   fun `test open request dialog for tv show`() = uiTest {
     val getServerInstancesUseCase = TestGetServerInstancesUseCase()
     val getServerInstanceDetailsUseCase = TestGetServerInstanceDetailsUseCase()
-    val jellyseerrRepository = TestJellyseerrRepository()
+    val jellyseerrRepository = TestSeerrRepository()
     val mediaRepository = TestMediaRepository()
 
     jellyseerrRepository.mockGetTvDetails(response = JellyseerrMediaInfoFactory.Tv.emptyRequests())
@@ -819,7 +819,7 @@ class DetailsContentTest : ComposeTest() {
         authRepository = TestAuthRepository().mock,
         getServerInstanceDetailsUseCase = getServerInstanceDetailsUseCase.mock,
         getServerInstancesUseCase = getServerInstancesUseCase.mock,
-        seerrRepository = TestJellyseerrRepository().mock,
+        seerrRepository = TestSeerrRepository().mock,
         mediaRepository = TestMediaRepository().mock,
       )
     }

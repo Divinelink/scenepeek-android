@@ -17,7 +17,7 @@ import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
-class TestJellyseerrRepository {
+class TestSeerrRepository {
   val mock: SeerrRepository = mock()
 
   suspend fun mockSignIn(response: Result<Unit>) {

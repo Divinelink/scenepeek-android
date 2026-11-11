@@ -5,7 +5,7 @@ import com.divinelink.core.fixtures.model.jellyseerr.server.sonarr.SonarrInstanc
 import com.divinelink.core.model.exception.AppException
 import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.testing.MainDispatcherRule
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.test.runTest
@@ -14,7 +14,7 @@ import kotlin.test.Test
 
 class GetServerInstancesUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
 
   @get:Rule
   val mainDispatcherRule = MainDispatcherRule()

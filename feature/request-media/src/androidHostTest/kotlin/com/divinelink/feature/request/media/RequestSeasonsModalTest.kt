@@ -33,7 +33,7 @@ import com.divinelink.core.navigation.route.Navigation
 import com.divinelink.core.network.jellyseerr.model.JellyseerrEditRequestMediaBodyApi
 import com.divinelink.core.testing.ComposeTest
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
 import com.divinelink.core.testing.setContentWithTheme
 import com.divinelink.core.testing.uiTest
@@ -68,7 +68,7 @@ class RequestSeasonsModalTest : ComposeTest() {
   private val requestMediaUseCase = FakeRequestMediaUseCase()
   private val authRepository = TestAuthRepository()
   private val mediaRepository = TestMediaRepository()
-  private val jellyseerrRepository = TestJellyseerrRepository()
+  private val jellyseerrRepository = TestSeerrRepository()
 
   @Test
   fun `test initialise modal without advanced permission hides advanced options`() = uiTest {

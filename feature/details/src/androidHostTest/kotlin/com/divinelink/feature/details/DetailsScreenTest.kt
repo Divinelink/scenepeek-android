@@ -26,6 +26,7 @@ import com.divinelink.core.fixtures.details.season.SeasonFactory
 import com.divinelink.core.fixtures.model.FooException
 import com.divinelink.core.fixtures.model.account.AccountMediaDetailsFactory
 import com.divinelink.core.fixtures.model.details.MediaDetailsFactory
+import com.divinelink.core.fixtures.model.jellyseerr.JellyseerrProfileFactory
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrMediaInfoFactory
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory.Tv.betterCallSaul2
@@ -55,8 +56,8 @@ import com.divinelink.core.testing.factories.details.credits.AggregatedCreditsFa
 import com.divinelink.core.testing.repository.TestAccountRepository
 import com.divinelink.core.testing.repository.TestAuthRepository
 import com.divinelink.core.testing.repository.TestDetailsRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.setVisibilityScopeContent
 import com.divinelink.core.testing.storage.FakePreferenceStorage
 import com.divinelink.core.testing.uiTest
@@ -93,6 +94,7 @@ import com.divinelink.feature.details.resources.feature_details_manage_tv
 import com.divinelink.feature.details.resources.feature_details_request
 import com.divinelink.feature.request.media.RequestMediaEntryData
 import com.divinelink.feature.request.media.RequestMediaViewModel
+import com.divinelink.feature.seerr.actions.issue.CreateIssueViewModel
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.flowOf
@@ -129,6 +131,7 @@ class DetailsScreenTest : ComposeTest() {
   private val completeSeasonUseCase = TestCompleteSeasonUseCase()
   private val addShowUseCase = TestAddShowUseCase()
   private val mediaRepository = TestMediaRepository()
+  private val seerrRepository = TestSeerrRepository()
 
   private val preferencesRepository = TestPreferencesRepository(
     detailPreferences = DetailPreferences.initial.copy(
@@ -143,7 +146,7 @@ class DetailsScreenTest : ComposeTest() {
   fun setup() {
     startKoin {
       modules(
-        sectionViewModelModule,
+        viewModelModule,
       )
     }
     declare {
@@ -823,6 +826,10 @@ class DetailsScreenTest : ComposeTest() {
     val getServerInstancesUseCase = TestGetServerInstancesUseCase()
     val getServerInstanceDetailsUseCase = TestGetServerInstanceDetailsUseCase()
 
+    authRepository.mockSelectedJellyseerrProfile(
+      flowOf(JellyseerrProfileFactory.jellyfin()),
+    )
+
     getServerInstancesUseCase.mockResponse(
       Result.success(RadarrInstanceFactory.all),
     )
@@ -838,7 +845,7 @@ class DetailsScreenTest : ComposeTest() {
         getServerInstanceDetailsUseCase = getServerInstanceDetailsUseCase.mock,
         authRepository = authRepository.mock,
         getServerInstancesUseCase = getServerInstancesUseCase.mock,
-        seerrRepository = TestJellyseerrRepository().mock,
+        seerrRepository = TestSeerrRepository().mock,
         mediaRepository = TestMediaRepository().mock,
       )
     }
@@ -952,7 +959,11 @@ class DetailsScreenTest : ComposeTest() {
     val getServerInstancesUseCase = TestGetServerInstancesUseCase()
     val getServerInstanceDetailsUseCase = TestGetServerInstanceDetailsUseCase()
     val mediaRepository = TestMediaRepository()
-    val jellyseerrRepository = TestJellyseerrRepository()
+    val jellyseerrRepository = TestSeerrRepository()
+
+    authRepository.mockSelectedJellyseerrProfile(
+      flowOf(JellyseerrProfileFactory.jellyfin()),
+    )
 
     mediaRepository.mockFetchTvSeasons(Result.success(SeasonFactory.all()))
     jellyseerrRepository.mockGetTvDetails(response = JellyseerrMediaInfoFactory.Tv.unknown())
@@ -1100,11 +1111,19 @@ class DetailsScreenTest : ComposeTest() {
     clock = PreviewClockProvider(),
   )
 
-  private val sectionViewModelModule = module {
+  private val viewModelModule = module {
     viewModel { params ->
       DetailsSectionViewModel(
         section = params.get(),
         repository = detailsRepository.mock,
+      )
+    }
+
+    viewModel { params ->
+      CreateIssueViewModel(
+        seerrInfo = JellyseerrMediaInfoFactory.Movie.available(),
+        authRepository = authRepository.mock,
+        repository = seerrRepository.mock,
       )
     }
   }

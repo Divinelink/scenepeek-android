@@ -12,7 +12,7 @@ import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.factories.datastore.auth.JellyseerrAccountFactory
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -20,7 +20,7 @@ import kotlin.test.Test
 
 class RequestMediaUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
   private val authRepository = TestAuthRepository()
 
   @get:Rule
@@ -52,7 +52,7 @@ class RequestMediaUseCaseTest {
       assertThat(it.exceptionOrNull()).isInstanceOf(
         MissingSeerrHostAddressException::class.java,
       )
-      assertThat(it.exceptionOrNull()?.message).isEqualTo("Jellyseerr host address is not set.")
+      assertThat(it.exceptionOrNull()?.message).isEqualTo("Seerr host address is not set.")
     }
   }
 

@@ -1,7 +1,7 @@
 package com.divinelink.core.domain.jellyseerr
 
 import com.divinelink.core.testing.MainDispatcherRule
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -9,7 +9,7 @@ import kotlin.test.Test
 
 class DeleteMediaUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
 
   @get:Rule
   val mainDispatcherRule = MainDispatcherRule()

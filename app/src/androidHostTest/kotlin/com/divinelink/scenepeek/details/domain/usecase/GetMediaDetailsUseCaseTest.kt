@@ -30,7 +30,7 @@ import com.divinelink.core.testing.factories.api.media.MediaRequestApiFactory
 import com.divinelink.core.testing.factories.details.credits.AggregatedCreditsFactory
 import com.divinelink.core.testing.repository.TestAuthRepository
 import com.divinelink.core.testing.repository.TestDetailsRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
 import com.divinelink.core.testing.storage.FakePreferenceStorage
 import com.divinelink.core.testing.usecase.FakeFetchAccountMediaDetailsUseCase
@@ -53,7 +53,7 @@ class GetMediaDetailsUseCaseTest {
 
   private lateinit var repository: TestDetailsRepository
   private lateinit var moviesRepository: TestMediaRepository
-  private lateinit var jellyseerrRepository: TestJellyseerrRepository
+  private lateinit var jellyseerrRepository: TestSeerrRepository
   private lateinit var authRepository: TestAuthRepository
 
   private lateinit var fakeFetchAccountMediaDetailsUseCase: FakeFetchAccountMediaDetailsUseCase
@@ -69,7 +69,7 @@ class GetMediaDetailsUseCaseTest {
   fun setUp() {
     repository = TestDetailsRepository()
     moviesRepository = TestMediaRepository()
-    jellyseerrRepository = TestJellyseerrRepository()
+    jellyseerrRepository = TestSeerrRepository()
     authRepository = TestAuthRepository()
     fakeFetchAccountMediaDetailsUseCase = FakeFetchAccountMediaDetailsUseCase()
     fakeGetDetailsActionItemsUseCase = FakeGetDetailsActionItemsUseCase()
