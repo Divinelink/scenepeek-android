@@ -18,6 +18,7 @@ import com.divinelink.core.ui.IconWrapper
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.components.action.MediaActionButtonItem
 import com.divinelink.core.ui.resources.core_ui_add_rating
+import com.divinelink.core.ui.resources.report_an_issue
 import com.divinelink.core.ui.resources.track_show
 import com.divinelink.core.ui.resources.tracked_show
 import com.divinelink.feature.details.resources.Res
@@ -27,7 +28,6 @@ import com.divinelink.feature.details.resources.feature_details__watchlist
 import com.divinelink.feature.details.resources.feature_details_manage_movie
 import com.divinelink.feature.details.resources.feature_details_manage_tv
 import com.divinelink.feature.details.resources.feature_details_request
-import com.divinelink.feature.details.resources.report_an_issue
 
 object MediaActionDefaults {
 
@@ -120,7 +120,7 @@ object MediaActionDefaults {
 
   fun createIssue(action: (MediaAction) -> Unit) = MediaActionButtonItem(
     icon = IconWrapper.Vector(Icons.Rounded.Error),
-    label = UIText.ResourceText(Res.string.report_an_issue),
+    label = UIText.ResourceText(UiString.report_an_issue),
     onClick = { action(MediaAction.CreateIssue) },
   )
 }

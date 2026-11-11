@@ -34,6 +34,7 @@ import com.divinelink.feature.request.media.RequestMediaViewModel
 import com.divinelink.feature.requests.RequestsViewModel
 import com.divinelink.feature.search.ui.SearchViewModel
 import com.divinelink.feature.season.SeasonViewModel
+import com.divinelink.feature.seerr.actions.issue.CreateIssueViewModel
 import com.divinelink.feature.settings.app.account.AccountSettingsViewModel
 import com.divinelink.feature.settings.app.account.jellyseerr.JellyseerrSettingsViewModel
 import com.divinelink.feature.settings.app.appearance.AppearanceSettingsViewModel
@@ -91,6 +92,7 @@ val appViewModelModule = module {
   viewModelOf(::TabsScreenViewModel)
   viewModelOf(::WatchHistoryViewModel)
   viewModelOf(::LocalNetworkAccessViewModel)
+  viewModelOf(::CreateIssueViewModel)
 
   // Components
   viewModelOf(::SwitchViewButtonViewModel)

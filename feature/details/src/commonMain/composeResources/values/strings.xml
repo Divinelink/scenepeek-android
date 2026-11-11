@@ -22,7 +22,6 @@
   <string name="feature_details_manage_movie">Manage movie</string>
   <string name="feature_details_manage_tv">Manage series</string>
   <string name="feature_details_season">Season %1$s</string>
-  <string name="report_an_issue">Report an issue</string>
 
   <string name="feature_details_personal_info_section">Personal info</string>
   <string name="feature_details_known_for_section">Known For</string>

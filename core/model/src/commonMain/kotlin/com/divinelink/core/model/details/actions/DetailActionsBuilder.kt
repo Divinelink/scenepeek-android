@@ -39,9 +39,7 @@ class DetailActionsBuilder internal constructor() {
     }
   }
 
-  fun withCreateIssue(
-    withPermission: Boolean,
-  ): DetailActionsBuilder = apply {
+  fun withCreateIssue(withPermission: Boolean): DetailActionsBuilder = apply {
     if (withPermission) {
       actions.add(DetailActionItem.CreateIssue)
     }

@@ -87,6 +87,7 @@ import com.divinelink.feature.details.media.ui.components.HeaderDetails
 import com.divinelink.feature.details.media.ui.components.MediaDetailsPager
 import com.divinelink.feature.details.media.ui.provider.DetailsViewStateProvider
 import com.divinelink.feature.request.media.RequestMediaModal
+import com.divinelink.feature.seerr.actions.issue.CreateIssueModal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -121,6 +122,7 @@ fun DetailsContent(
   var toolbarProgress by remember { mutableFloatStateOf(0F) }
   var onBackdropLoaded by remember { mutableStateOf(false) }
   var showRequestModal by remember { mutableStateOf(false) }
+  var showCreateIssueModal by remember { mutableStateOf(false) }
   var showManageMediaModal by rememberSaveable { mutableStateOf(false) }
   var showActionsModal by rememberSaveable { mutableStateOf(false) }
 
@@ -162,6 +164,7 @@ fun DetailsContent(
         MediaAction.ManageMovie -> showManageMediaModal = true
         MediaAction.ManageTv -> showManageMediaModal = true
         MediaAction.Request -> showRequestModal = true
+        MediaAction.CreateIssue -> showCreateIssueModal = true
       }
 
       showActionsModal = false
@@ -185,6 +188,15 @@ fun DetailsContent(
       mediaType = viewState.mediaType,
       onDeleteMedia = onDeleteMedia,
       showAdvancedOptions = viewState.permissions.canManageRequests,
+    )
+  }
+
+  if (viewState.mediaItem != null && viewState.jellyseerrMediaInfo != null) {
+    CreateIssueModal(
+      seerrInfo = viewState.jellyseerrMediaInfo,
+      visible = showCreateIssueModal,
+      media = viewState.mediaItem,
+      onDismissRequest = { showCreateIssueModal = false },
     )
   }
 
