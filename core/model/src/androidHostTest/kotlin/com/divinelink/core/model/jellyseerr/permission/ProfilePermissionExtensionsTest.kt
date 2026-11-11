@@ -163,6 +163,21 @@ class ProfilePermissionExtensionsTest {
   }
 
   @Test
+  fun `test canCreateIssue with CREATE_ISSUES is true`() {
+    listOf(ProfilePermission.CREATE_ISSUES).canCreateIssue shouldBe true
+  }
+
+  @Test
+  fun `test canCreateIssue with MANAGE_ISSUES is true`() {
+    listOf(ProfilePermission.MANAGE_ISSUES).canCreateIssue shouldBe true
+  }
+
+  @Test
+  fun `test canCreateIssue with ADMIN is true`() {
+    listOf(ProfilePermission.ADMIN).canCreateIssue shouldBe true
+  }
+
+  @Test
   fun `test isAdmin with ADMIN permission is true`() {
     listOf(ProfilePermission.ADMIN).isAdmin shouldBe true
   }
@@ -202,6 +217,7 @@ class ProfilePermissionExtensionsTest {
     permissions.canRequest4K(isTV = true) shouldBe false
     permissions.canRequest4K(isTV = false) shouldBe true
     permissions.canManageRequests shouldBe true
+    permissions.canCreateIssue shouldBe false
     permissions.isAdmin shouldBe false
   }
 
@@ -213,6 +229,7 @@ class ProfilePermissionExtensionsTest {
     permissions.canRequest(isTV = false) shouldBe false
     permissions.canRequest4K(isTV = true) shouldBe false
     permissions.canRequest4K(isTV = false) shouldBe false
+    permissions.canCreateIssue shouldBe false
     permissions.canManageRequests shouldBe false
     permissions.isAdmin shouldBe false
     permissions.canPerform(ProfilePermission.REQUEST) shouldBe false

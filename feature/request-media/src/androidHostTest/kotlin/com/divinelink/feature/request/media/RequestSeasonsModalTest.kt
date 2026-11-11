@@ -33,8 +33,8 @@ import com.divinelink.core.navigation.route.Navigation
 import com.divinelink.core.network.jellyseerr.model.JellyseerrEditRequestMediaBodyApi
 import com.divinelink.core.testing.ComposeTest
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.setContentWithTheme
 import com.divinelink.core.testing.uiTest
 import com.divinelink.core.testing.usecase.FakeRequestMediaUseCase

@@ -60,8 +60,8 @@ import com.divinelink.core.testing.ComposeTest
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.repository.TestAuthRepository
 import com.divinelink.core.testing.repository.TestDetailsRepository
-import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.setVisibilityScopeContent
 import com.divinelink.core.testing.storage.FakePreferenceStorage
 import com.divinelink.core.testing.uiTest
