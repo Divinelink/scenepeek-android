@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +48,10 @@ fun MediaActionModal(
   action: (MediaAction) -> Unit,
 ) {
   var snackbarMessage by remember { mutableStateOf<SnackbarMessage?>(null) }
+  val sheetState = rememberBottomSheetState(
+    initialValue = SheetValue.Hidden,
+    enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+  )
   val scope = rememberCoroutineScope()
 
   fun onAddShow(action: MediaAction) {
@@ -68,6 +74,7 @@ fun MediaActionModal(
   ScenePeekBottomSheet(
     isVisible = isVisible,
     onDismissRequest = onDismissRequest,
+    sheetState = sheetState,
   ) {
     LazyColumn(
       modifier = Modifier
