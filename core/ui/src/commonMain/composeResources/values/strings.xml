@@ -240,4 +240,7 @@
   <string name="select_an_option">Select an option</string>
   <string name="whats_wrong">What's wrong</string>
   <string name="report_an_issue">Report an issue</string>
+  <string name="all_seasons">All seasons</string>
+  <string name="all_episodes">All episodes</string>
+  <string name="episode_number">Episode %1$s</string>
 </resources>

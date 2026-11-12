@@ -166,6 +166,8 @@ class ProdSeerrRepository(
     issueType: SeerrIssueType,
     mediaId: Long,
     comment: String,
+    episode: Int?,
+    season: Int?,
     userId: Int,
   ): Result<Unit> = service
     .createIssue(
@@ -173,6 +175,8 @@ class ProdSeerrRepository(
         issueType = issueType.type,
         message = comment,
         mediaId = mediaId,
+        episode = episode,
+        season = season,
         userId = userId,
       ),
     )

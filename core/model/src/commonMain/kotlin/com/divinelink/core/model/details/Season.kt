@@ -17,6 +17,9 @@ data class Season(
   val status: JellyseerrStatus? = null,
 )
 
+fun Season.exists(): Boolean = status == JellyseerrStatus.Media.AVAILABLE ||
+  status == JellyseerrStatus.Media.PARTIALLY_AVAILABLE
+
 fun Season.isAvailable(): Boolean = status == JellyseerrStatus.Media.AVAILABLE ||
   status == JellyseerrStatus.Media.PARTIALLY_AVAILABLE ||
   status == JellyseerrStatus.Media.PROCESSING ||

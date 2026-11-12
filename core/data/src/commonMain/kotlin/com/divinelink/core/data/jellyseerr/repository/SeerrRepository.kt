@@ -67,6 +67,8 @@ interface SeerrRepository {
     issueType: SeerrIssueType,
     mediaId: Long,
     comment: String,
+    episode: Int?,
+    season: Int?,
     userId: Int,
   ): Result<Unit>
 }

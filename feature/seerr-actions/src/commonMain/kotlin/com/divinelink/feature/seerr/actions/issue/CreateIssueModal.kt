@@ -24,16 +24,23 @@ import com.divinelink.core.model.jellyseerr.issue.SeerrIssueType
 import com.divinelink.core.model.jellyseerr.media.JellyseerrMediaInfo
 import com.divinelink.core.model.media.MediaItem
 import com.divinelink.core.ui.UiString
+import com.divinelink.core.ui.conditional
 import com.divinelink.core.ui.dropdown.LCEState
 import com.divinelink.core.ui.dropdown.LceDropdownMenu
 import com.divinelink.core.ui.list.LazyColumnWithBottomActions
 import com.divinelink.core.ui.modal.ScenePeekBottomSheet
+import com.divinelink.core.ui.resources.all_episodes
+import com.divinelink.core.ui.resources.all_seasons
 import com.divinelink.core.ui.resources.core_ui_cancel
+import com.divinelink.core.ui.resources.core_ui_season_number
+import com.divinelink.core.ui.resources.episode_number
 import com.divinelink.core.ui.resources.report_an_issue
 import com.divinelink.core.ui.resources.whats_wrong
 import com.divinelink.core.ui.snackbar.SnackbarMessageHandler
 import com.divinelink.core.ui.text.SeerrGradientText
 import com.divinelink.feature.seerr.actions.resources.Res
+import com.divinelink.feature.seerr.actions.resources.affected_episode
+import com.divinelink.feature.seerr.actions.resources.affected_season
 import com.divinelink.feature.seerr.actions.resources.issue_type
 import com.divinelink.feature.seerr.actions.resources.submit_issue
 import com.divinelink.feature.seerr.actions.resources.whats_wrong_details
@@ -45,14 +52,23 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun CreateIssueModal(
   seerrInfo: JellyseerrMediaInfo,
-  viewModel: CreateIssueViewModel = koinViewModel {
-    parametersOf(seerrInfo)
-  },
   media: MediaItem.Media,
+  viewModel: CreateIssueViewModel = koinViewModel {
+    parametersOf(
+      seerrInfo,
+      media,
+    )
+  },
   visible: Boolean,
   onDismissRequest: () -> Unit,
 ) {
-  val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
+  val sheetState = rememberBottomSheetState(
+    initialValue = SheetValue.Hidden,
+    enabledValues = setOf(
+      SheetValue.Hidden,
+      SheetValue.Expanded,
+    ),
+  )
   val state by viewModel.uiState.collectAsStateWithLifecycle()
 
   SnackbarMessageHandler(
@@ -80,11 +96,69 @@ fun CreateIssueModal(
               text = media.name,
               style = MaterialTheme.typography.titleMedium,
             )
-            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_8))
+            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_16))
           }
 
           item {
-            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_32))
+            LceDropdownMenu(
+              modifier = Modifier
+                .conditional(
+                  condition = state.selectedSeason !is LCEState.Error,
+                  ifTrue = { padding(top = MaterialTheme.dimensions.keyline_16) },
+                )
+                .padding(horizontal = MaterialTheme.dimensions.keyline_16),
+              enabled = true,
+              options = if (state.availableSeasons.size > 1) {
+                state.availableSeasons
+              } else {
+                state.availableSeasons
+              },
+              currentInstance = state.selectedSeason,
+              label = { Text(text = stringResource(Res.string.affected_season)) },
+              displayText = {
+                when (it) {
+                  SelectionMode.All -> stringResource(UiString.all_seasons)
+                  is SelectionMode.Specific -> stringResource(
+                    UiString.core_ui_season_number,
+                    it.value,
+                  )
+                }
+              },
+              onUpdate = { season ->
+                viewModel.action(CreateIssueAction.SelectAffectedSeason(season))
+              },
+            )
+          }
+
+          item {
+            LceDropdownMenu(
+              modifier = Modifier
+                .conditional(
+                  condition = state.selectedEpisode !is LCEState.Error,
+                  ifTrue = { padding(top = MaterialTheme.dimensions.keyline_8) },
+                )
+                .padding(horizontal = MaterialTheme.dimensions.keyline_16),
+              enabled = true,
+              options = state.availableEpisodes ?: emptyList(),
+              currentInstance = state.selectedEpisode,
+              label = { Text(text = stringResource(Res.string.affected_episode)) },
+              displayText = {
+                when (it) {
+                  SelectionMode.All -> stringResource(UiString.all_episodes)
+                  is SelectionMode.Specific -> stringResource(
+                    UiString.episode_number,
+                    it.value,
+                  )
+                }
+              },
+              onUpdate = { episode ->
+                viewModel.action(CreateIssueAction.SelectAffectedEpisode(episode))
+              },
+            )
+          }
+
+          item {
+            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_8))
             LceDropdownMenu(
               modifier = Modifier.padding(horizontal = MaterialTheme.dimensions.keyline_16),
               enabled = true,
@@ -99,7 +173,7 @@ fun CreateIssueModal(
           }
 
           item {
-            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_16))
+            Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_8))
             OutlinedTextField(
               modifier = Modifier
                 .fillMaxWidth()

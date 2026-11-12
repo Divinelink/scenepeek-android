@@ -1,7 +1,9 @@
 <resources>
   <string name="issue_type">Issue type</string>
+  <string name="affected_season">Affected season</string>
+  <string name="affected_episode">Affected episode</string>
   <string name="whats_wrong_details">Please provide a detailed explanation of the issue you encountered.</string>
   <string name="submit_issue">Submit issue</string>
-  <string name="issue_report_submit_success">Issue report submitted successfully!</string>
+  <string name="issue_report_submit_success">Issue report submitted successfully</string>
   <string name="issue_report_submit_failure">Failed to submit issue report</string>
 </resources>
