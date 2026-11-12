@@ -25,7 +25,9 @@ INSERT OR REPLACE INTO SeasonEntity (
   seasonNumber,
   status
 )
-VALUES ?;
+SELECT
+  ?, ?, ?, ?, ?, ?, ?, ?, ?,
+COALESCE((SELECT status FROM SeasonEntity WHERE mediaId = ? AND seasonNumber = ?), NULL);
 
 fetchSeasons:
 SELECT * FROM SeasonEntity
