@@ -11,7 +11,7 @@ import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
 import com.divinelink.core.network.Resource
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -21,7 +21,7 @@ import kotlin.test.Test
 
 class LoginJellyseerrUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
   private val authRepository = TestAuthRepository()
 
   @get:Rule

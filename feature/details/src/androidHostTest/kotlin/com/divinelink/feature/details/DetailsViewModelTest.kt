@@ -914,6 +914,7 @@ class DetailsViewModelTest {
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
             DetailActionItem.Request,
+            DetailActionItem.CreateIssue,
           ),
           permissions = ProfilePermission.entries,
         ),
@@ -994,6 +995,7 @@ class DetailsViewModelTest {
               DetailActionItem.AddShow,
               DetailActionItem.ManageTvShow,
               DetailActionItem.Request,
+              DetailActionItem.CreateIssue,
             ),
             permissions = ProfilePermission.entries,
           ),
@@ -1037,6 +1039,7 @@ class DetailsViewModelTest {
             DetailActionItem.Favorite,
             DetailActionItem.List,
             DetailActionItem.ManageMovie,
+            DetailActionItem.CreateIssue,
           ),
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.available(),
           mediaId = mediaId,
@@ -1099,6 +1102,7 @@ class DetailsViewModelTest {
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
             DetailActionItem.Request,
+            DetailActionItem.CreateIssue,
           ),
           permissions = ProfilePermission.entries,
         ),
@@ -1126,6 +1130,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           permissions = ProfilePermission.entries,
         ),
@@ -1524,6 +1529,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           ratingSource = RatingSource.TMDB,
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
@@ -1742,6 +1748,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           ratingSource = RatingSource.TMDB,
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
@@ -1775,6 +1782,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
           snackbarMessage = SnackbarMessage.from(
@@ -1833,6 +1841,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           ratingSource = RatingSource.TMDB,
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
@@ -1923,6 +1932,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           ratingSource = RatingSource.TMDB,
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
@@ -2013,6 +2023,7 @@ class DetailsViewModelTest {
             DetailActionItem.List,
             DetailActionItem.AddShow,
             DetailActionItem.ManageTvShow,
+            DetailActionItem.CreateIssue,
           ),
           ratingSource = RatingSource.TMDB,
           jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
@@ -2045,6 +2056,7 @@ class DetailsViewModelTest {
               DetailActionItem.List,
               DetailActionItem.AddShow,
               DetailActionItem.ManageTvShow,
+              DetailActionItem.CreateIssue,
             ),
             jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
             snackbarMessage = null,
@@ -2070,6 +2082,7 @@ class DetailsViewModelTest {
               DetailActionItem.List,
               DetailActionItem.AddShow,
               DetailActionItem.ManageTvShow,
+              DetailActionItem.CreateIssue,
             ),
             jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
             snackbarMessage = null,
@@ -2095,6 +2108,7 @@ class DetailsViewModelTest {
               DetailActionItem.List,
               DetailActionItem.AddShow,
               DetailActionItem.ManageTvShow,
+              DetailActionItem.CreateIssue,
             ),
             jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Tv.requested(),
             snackbarMessage = SnackbarMessage.from(
@@ -2522,6 +2536,265 @@ class DetailsViewModelTest {
           mediaDetails = tvDetails,
           ratingSource = RatingSource.TMDB,
           userShowStatus = UserShowStatus.WATCHING,
+        ),
+      )
+  }
+
+  @Test
+  fun `test report issue action is not available without issue permissions`() = runTest {
+    val permissions = ProfilePermission.entries
+      .minus(
+        setOf(
+          ProfilePermission.ADMIN,
+          ProfilePermission.CREATE_ISSUES,
+          ProfilePermission.MANAGE_ISSUES,
+        ),
+      )
+
+    testRobot
+      .mockPermissions(permissions)
+      .mockFetchMediaDetails(
+        response = flowOf(
+          Result.success(
+            MediaDetailsResult.DetailsSuccess(
+              mediaDetails = movieDetails,
+              ratingSource = RatingSource.TMDB,
+            ),
+          ),
+          Result.success(MediaDetailsResult.ActionButtonsSuccess(DetailActionItem.defaultItems)),
+        ),
+      )
+      .withNavArguments(mediaId, MediaType.MOVIE)
+      .buildViewModel()
+      .onUpdateMediaInfo(
+        JellyseerrMediaRequestResponseFactory.movie().copy(
+          message = "Success",
+        ).mediaInfo,
+      )
+      .assertViewState(
+        createUiState(
+          mediaType = MediaType.MOVIE,
+          tabs = MovieTab.entries,
+          forms = DetailsFormFactory.Movie.loading(mediaId).toMovieWzd {
+            withAbout(DetailsDataFactory.Movie.about())
+            withCast(DetailsDataFactory.Movie.cast())
+          },
+          actionButtons = listOf(
+            DetailActionItem.Rate,
+            DetailActionItem.Watchlist,
+            DetailActionItem.Favorite,
+            DetailActionItem.List,
+            DetailActionItem.ManageMovie,
+          ),
+          jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.available(),
+          mediaId = mediaId,
+          isLoading = false,
+          userDetails = AccountMediaDetails.initial,
+          mediaDetails = movieDetails,
+          permissions = permissions,
+        ),
+      )
+  }
+
+  @Test
+  fun `test report issue action is not available on unavailable media`() = runTest {
+    val permissions = ProfilePermission.entries
+
+    testRobot
+      .mockPermissions(permissions)
+      .mockFetchMediaDetails(
+        response = flowOf(
+          Result.success(
+            MediaDetailsResult.DetailsSuccess(
+              mediaDetails = movieDetails,
+              ratingSource = RatingSource.TMDB,
+            ),
+          ),
+          Result.success(MediaDetailsResult.ActionButtonsSuccess(DetailActionItem.defaultItems)),
+        ),
+      )
+      .withNavArguments(mediaId, MediaType.MOVIE)
+      .buildViewModel()
+      .onUpdateMediaInfo(
+        JellyseerrMediaInfoFactory.Movie.processing(),
+      )
+      .assertViewState(
+        createUiState(
+          mediaType = MediaType.MOVIE,
+          tabs = MovieTab.entries,
+          forms = DetailsFormFactory.Movie.loading(mediaId).toMovieWzd {
+            withAbout(DetailsDataFactory.Movie.about())
+            withCast(DetailsDataFactory.Movie.cast())
+          },
+          actionButtons = listOf(
+            DetailActionItem.Rate,
+            DetailActionItem.Watchlist,
+            DetailActionItem.Favorite,
+            DetailActionItem.List,
+            DetailActionItem.ManageMovie,
+          ),
+          jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.processing(),
+          mediaId = mediaId,
+          isLoading = false,
+          userDetails = AccountMediaDetails.initial,
+          mediaDetails = movieDetails,
+          permissions = permissions,
+        ),
+      )
+  }
+
+  @Test
+  fun `test report issue action is available with create issue permission`() = runTest {
+    val permissions = ProfilePermission.entries
+      .minus(
+        setOf(
+          ProfilePermission.ADMIN,
+          ProfilePermission.MANAGE_ISSUES,
+        ),
+      )
+
+    testRobot
+      .mockPermissions(permissions)
+      .mockFetchMediaDetails(
+        response = flowOf(
+          Result.success(
+            MediaDetailsResult.DetailsSuccess(
+              mediaDetails = movieDetails,
+              ratingSource = RatingSource.TMDB,
+            ),
+          ),
+          Result.success(MediaDetailsResult.ActionButtonsSuccess(DetailActionItem.defaultItems)),
+        ),
+      )
+      .withNavArguments(mediaId, MediaType.MOVIE)
+      .buildViewModel()
+      .onUpdateMediaInfo(
+        JellyseerrMediaInfoFactory.Movie.available(),
+      )
+      .assertViewState(
+        createUiState(
+          mediaType = MediaType.MOVIE,
+          tabs = MovieTab.entries,
+          forms = DetailsFormFactory.Movie.loading(mediaId).toMovieWzd {
+            withAbout(DetailsDataFactory.Movie.about())
+            withCast(DetailsDataFactory.Movie.cast())
+          },
+          actionButtons = listOf(
+            DetailActionItem.Rate,
+            DetailActionItem.Watchlist,
+            DetailActionItem.Favorite,
+            DetailActionItem.List,
+            DetailActionItem.ManageMovie,
+            DetailActionItem.CreateIssue,
+          ),
+          jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.available(),
+          mediaId = mediaId,
+          isLoading = false,
+          userDetails = AccountMediaDetails.initial,
+          mediaDetails = movieDetails,
+          permissions = permissions,
+        ),
+      )
+  }
+
+  @Test
+  fun `test report issue action is available with manage issue permission`() = runTest {
+    val permissions = ProfilePermission.entries
+      .minus(
+        setOf(
+          ProfilePermission.ADMIN,
+          ProfilePermission.CREATE_ISSUES,
+        ),
+      )
+
+    testRobot
+      .mockPermissions(permissions)
+      .mockFetchMediaDetails(
+        response = flowOf(
+          Result.success(
+            MediaDetailsResult.DetailsSuccess(
+              mediaDetails = movieDetails,
+              ratingSource = RatingSource.TMDB,
+            ),
+          ),
+          Result.success(MediaDetailsResult.ActionButtonsSuccess(DetailActionItem.defaultItems)),
+        ),
+      )
+      .withNavArguments(mediaId, MediaType.MOVIE)
+      .buildViewModel()
+      .onUpdateMediaInfo(
+        JellyseerrMediaInfoFactory.Movie.available(),
+      )
+      .assertViewState(
+        createUiState(
+          mediaType = MediaType.MOVIE,
+          tabs = MovieTab.entries,
+          forms = DetailsFormFactory.Movie.loading(mediaId).toMovieWzd {
+            withAbout(DetailsDataFactory.Movie.about())
+            withCast(DetailsDataFactory.Movie.cast())
+          },
+          actionButtons = listOf(
+            DetailActionItem.Rate,
+            DetailActionItem.Watchlist,
+            DetailActionItem.Favorite,
+            DetailActionItem.List,
+            DetailActionItem.ManageMovie,
+            DetailActionItem.CreateIssue,
+          ),
+          jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.available(),
+          mediaId = mediaId,
+          isLoading = false,
+          userDetails = AccountMediaDetails.initial,
+          mediaDetails = movieDetails,
+          permissions = permissions,
+        ),
+      )
+  }
+
+  @Test
+  fun `test report issue action is available with admin permission`() = runTest {
+    val permissions = listOf(ProfilePermission.ADMIN)
+
+    testRobot
+      .mockPermissions(permissions)
+      .mockFetchMediaDetails(
+        response = flowOf(
+          Result.success(
+            MediaDetailsResult.DetailsSuccess(
+              mediaDetails = movieDetails,
+              ratingSource = RatingSource.TMDB,
+            ),
+          ),
+          Result.success(MediaDetailsResult.ActionButtonsSuccess(DetailActionItem.defaultItems)),
+        ),
+      )
+      .withNavArguments(mediaId, MediaType.MOVIE)
+      .buildViewModel()
+      .onUpdateMediaInfo(
+        JellyseerrMediaInfoFactory.Movie.available(),
+      )
+      .assertViewState(
+        createUiState(
+          mediaType = MediaType.MOVIE,
+          tabs = MovieTab.entries,
+          forms = DetailsFormFactory.Movie.loading(mediaId).toMovieWzd {
+            withAbout(DetailsDataFactory.Movie.about())
+            withCast(DetailsDataFactory.Movie.cast())
+          },
+          actionButtons = listOf(
+            DetailActionItem.Rate,
+            DetailActionItem.Watchlist,
+            DetailActionItem.Favorite,
+            DetailActionItem.List,
+            DetailActionItem.ManageMovie,
+            DetailActionItem.CreateIssue,
+          ),
+          jellyseerrMediaInfo = JellyseerrMediaInfoFactory.Movie.available(),
+          mediaId = mediaId,
+          isLoading = false,
+          userDetails = AccountMediaDetails.initial,
+          mediaDetails = movieDetails,
+          permissions = permissions,
         ),
       )
   }

@@ -11,4 +11,5 @@ sealed interface MediaAction {
   data object Request : MediaAction
   data object ManageTv : MediaAction
   data object ManageMovie : MediaAction
+  data object CreateIssue : MediaAction
 }

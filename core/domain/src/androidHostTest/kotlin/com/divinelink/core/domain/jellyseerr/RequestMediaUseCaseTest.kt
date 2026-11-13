@@ -6,13 +6,13 @@ import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFact
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory.Tv.betterCallSaul2
 import com.divinelink.core.fixtures.model.jellyseerr.media.JellyseerrRequestFactory.Tv.betterCallSaul3
 import com.divinelink.core.fixtures.model.jellyseerr.request.JellyseerrMediaRequestResponseFactory
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.jellyseerr.media.JellyseerrStatus
 import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.factories.datastore.auth.JellyseerrAccountFactory
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -20,7 +20,7 @@ import kotlin.test.Test
 
 class RequestMediaUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
   private val authRepository = TestAuthRepository()
 
   @get:Rule
@@ -50,9 +50,9 @@ class RequestMediaUseCaseTest {
     useCase.invoke(params).collect {
       assertThat(it.isFailure).isTrue()
       assertThat(it.exceptionOrNull()).isInstanceOf(
-        MissingJellyseerrHostAddressException::class.java,
+        MissingSeerrHostAddressException::class.java,
       )
-      assertThat(it.exceptionOrNull()?.message).isEqualTo("Jellyseerr host address is not set.")
+      assertThat(it.exceptionOrNull()?.message).isEqualTo("Seerr host address is not set.")
     }
   }
 

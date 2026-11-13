@@ -35,6 +35,7 @@ kotlin {
       implementation(projects.feature.requestMedia)
       implementation(projects.feature.requests)
       implementation(projects.feature.search)
+      implementation(projects.feature.seerrActions)
       implementation(projects.feature.season)
       implementation(projects.feature.settings)
       implementation(projects.feature.tmdbAuth)

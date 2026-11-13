@@ -1,6 +1,6 @@
 package com.divinelink.core.network.jellyseerr.service
 
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
 import com.divinelink.core.model.jellyseerr.request.RequestStatusUpdate
@@ -12,6 +12,7 @@ import com.divinelink.core.network.jellyseerr.model.JellyseerrProfileResponse
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaBodyApi
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaResponse
 import com.divinelink.core.network.jellyseerr.model.MediaInfoRequestResponse
+import com.divinelink.core.network.jellyseerr.model.issue.SeerrIssueRequest
 import com.divinelink.core.network.jellyseerr.model.movie.JellyseerrMovieDetailsResponse
 import com.divinelink.core.network.jellyseerr.model.requests.MediaRequestsResponse
 import com.divinelink.core.network.jellyseerr.model.server.radarr.RadarrInstanceDetailsResponse
@@ -51,7 +52,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
   override suspend fun requestMedia(
     body: JellyseerrRequestMediaBodyApi,
   ): Flow<JellyseerrRequestMediaResponse> = flow {
-    requireNotNull(restClient.hostAddress) { throw MissingJellyseerrHostAddressException() }
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
 
     val url = "${restClient.hostAddress}/api/v1/request"
 
@@ -66,7 +67,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
   override suspend fun updateRequest(
     body: JellyseerrEditRequestMediaBodyApi,
   ): Flow<Result<MediaInfoRequestResponse>> = flow {
-    requireNotNull(restClient.hostAddress) { throw MissingJellyseerrHostAddressException() }
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
 
     val url = "${restClient.hostAddress}/api/v1/request/${body.requestId}"
 
@@ -84,7 +85,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
     flow {
       val hostAddress = restClient.hostAddress
       if (hostAddress == null) {
-        emit(Result.failure(MissingJellyseerrHostAddressException()))
+        emit(Result.failure(MissingSeerrHostAddressException()))
         return@flow
       }
 
@@ -98,7 +99,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun deleteRequest(mediaId: Int): Result<Unit> {
     val hostAddress = restClient.hostAddress
-      ?: return Result.failure(MissingJellyseerrHostAddressException())
+      ?: return Result.failure(MissingSeerrHostAddressException())
 
     return runCatching {
       val url = "$hostAddress/api/v1/request/$mediaId"
@@ -111,7 +112,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
    */
   override suspend fun deleteMedia(mediaId: Long): Result<Unit> {
     val hostAddress = restClient.hostAddress
-      ?: return Result.failure(MissingJellyseerrHostAddressException())
+      ?: return Result.failure(MissingSeerrHostAddressException())
 
     return runCatching {
       val url = "$hostAddress/api/v1/media/$mediaId"
@@ -124,7 +125,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
    */
   override suspend fun deleteFile(mediaId: Long): Result<Unit> {
     val hostAddress = restClient.hostAddress
-      ?: return Result.failure(MissingJellyseerrHostAddressException())
+      ?: return Result.failure(MissingSeerrHostAddressException())
 
     return runCatching {
       val url = "$hostAddress/api/v1/media/$mediaId/file"
@@ -137,7 +138,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
   ): Flow<Result<JellyseerrMovieDetailsResponse>> = flow {
     val hostAddress = restClient.hostAddress
     if (hostAddress == null) {
-      emit(Result.failure(MissingJellyseerrHostAddressException()))
+      emit(Result.failure(MissingSeerrHostAddressException()))
       return@flow
     }
 
@@ -152,7 +153,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
     flow {
       val hostAddress = restClient.hostAddress
       if (hostAddress == null) {
-        emit(Result.failure(MissingJellyseerrHostAddressException()))
+        emit(Result.failure(MissingSeerrHostAddressException()))
         return@flow
       }
 
@@ -165,7 +166,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun getRadarrInstances(): Result<List<RadarrInstanceResponse>> = runCatching {
     val hostAddress = restClient.hostAddress ?: return Result.failure(
-      MissingJellyseerrHostAddressException(),
+      MissingSeerrHostAddressException(),
     )
 
     return runCatching {
@@ -176,7 +177,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun getSonarrInstances(): Result<List<SonarrInstanceResponse>> = runCatching {
     val hostAddress = restClient.hostAddress ?: return Result.failure(
-      MissingJellyseerrHostAddressException(),
+      MissingSeerrHostAddressException(),
     )
 
     return runCatching {
@@ -187,7 +188,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun getRadarrInstanceDetails(id: Int): Result<RadarrInstanceDetailsResponse> {
     val hostAddress = restClient.hostAddress ?: return Result.failure(
-      MissingJellyseerrHostAddressException(),
+      MissingSeerrHostAddressException(),
     )
 
     return runCatching {
@@ -198,7 +199,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
 
   override suspend fun getSonarrInstanceDetails(id: Int): Result<SonarrInstanceDetailsResponse> {
     val hostAddress = restClient.hostAddress ?: return Result.failure(
-      MissingJellyseerrHostAddressException(),
+      MissingSeerrHostAddressException(),
     )
 
     return runCatching {
@@ -211,7 +212,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
     skip: Int,
     filter: MediaRequestFilter,
   ): Flow<Result<MediaRequestsResponse>> = flow {
-    requireNotNull(restClient.hostAddress) { throw MissingJellyseerrHostAddressException() }
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
 
     val url = "${restClient.hostAddress}/api/v1/request" +
       "?filter=${filter.value}" +
@@ -226,7 +227,7 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
     requestId: Int,
     status: RequestStatusUpdate,
   ): Result<MediaInfoRequestResponse> {
-    requireNotNull(restClient.hostAddress) { throw MissingJellyseerrHostAddressException() }
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
 
     val url = "${restClient.hostAddress}/api/v1/request/$requestId/${status.value}"
 
@@ -234,10 +235,21 @@ class ProdSeerrService(private val restClient: SeerrClient) : SeerrService {
   }
 
   override suspend fun retryRequest(requestId: Int): Result<MediaInfoRequestResponse> {
-    requireNotNull(restClient.hostAddress) { throw MissingJellyseerrHostAddressException() }
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
 
     val url = "${restClient.hostAddress}/api/v1/request/$requestId/retry"
 
     return runCatching { restClient.post<Unit, MediaInfoRequestResponse>(url = url, body = Unit) }
+  }
+
+  override suspend fun createIssue(request: SeerrIssueRequest): Result<Unit> = runCatching {
+    requireNotNull(restClient.hostAddress) { throw MissingSeerrHostAddressException() }
+
+    val url = "${restClient.hostAddress}/api/v1/issue"
+
+    restClient.post<SeerrIssueRequest, Unit>(
+      url = url,
+      body = request,
+    )
   }
 }

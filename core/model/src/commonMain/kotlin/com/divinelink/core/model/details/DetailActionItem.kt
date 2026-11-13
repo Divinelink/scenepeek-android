@@ -9,6 +9,7 @@ sealed interface DetailActionItem {
   data object ManageMovie : DetailActionItem
   data object ManageTvShow : DetailActionItem
   data object AddShow : DetailActionItem
+  data object CreateIssue : DetailActionItem
 
   companion object {
     val defaultItems = listOf(

@@ -1,4 +1,4 @@
-package com.divinelink.feature.request.media.components
+package com.divinelink.core.ui.dropdown
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -16,6 +16,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +33,7 @@ import com.divinelink.core.ui.extension.format
 import com.divinelink.core.ui.resources.core_ui_collapse
 import com.divinelink.core.ui.resources.core_ui_expand
 import com.divinelink.core.ui.resources.core_ui_loading
-import com.divinelink.feature.request.media.LCEState
+import com.divinelink.core.ui.resources.select_an_option
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -83,9 +84,38 @@ fun <T> LceDropdownMenu(
           },
         )
 
-        LCEState.Idle -> {
+        LCEState.Error -> {
           // Optionally show error UI, or leave empty as before
         }
+
+        LCEState.Idle -> OutlinedTextField(
+          modifier = Modifier
+            .fillMaxWidth()
+            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable)
+            .testTag(
+              TestTags.Request.LOADING_DROPDOWN_MENU.format(currentInstance.toString()),
+            ),
+          readOnly = true,
+          enabled = true,
+          value = stringResource(UiString.select_an_option),
+          onValueChange = {},
+          label = label,
+          colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            unfocusedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+          ),
+          trailingIcon = {
+            Icon(
+              modifier = Modifier.rotate(rotationState),
+              imageVector = Icons.Filled.ArrowDropDown,
+              contentDescription = if (expanded) {
+                stringResource(UiString.core_ui_collapse)
+              } else {
+                stringResource(UiString.core_ui_expand)
+              },
+            )
+          },
+        )
 
         LCEState.Loading -> OutlinedTextField(
           modifier = Modifier

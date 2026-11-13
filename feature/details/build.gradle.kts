@@ -14,6 +14,7 @@ kotlin {
 
       implementation(projects.feature.addToAccount)
       implementation(projects.feature.requestMedia)
+      implementation(projects.feature.seerrActions)
 
       implementation(libs.kotlinx.datetime)
     }

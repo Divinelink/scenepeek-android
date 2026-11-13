@@ -13,7 +13,6 @@ import com.divinelink.core.commons.provider.ClockProvider
 import com.divinelink.core.database.Database
 import com.divinelink.core.database.MediaItemEntity
 import com.divinelink.core.database.SearchHistoryEntity
-import com.divinelink.core.database.SeasonEntity
 import com.divinelink.core.database.currentEpochSeconds
 import com.divinelink.core.database.media.mapper.map
 import com.divinelink.core.database.season.EpisodeEntity
@@ -238,52 +237,47 @@ class ProdMediaDao(
     ).executeAsOneOrNull() == true
   }
 
-  override fun fetchSeasons(id: Long): Flow<List<Season>> = database.transactionWithResult {
-    database
-      .seasonEntityQueries
-      .fetchSeasons(id)
-      .asFlow()
-      .mapToList(dispatcher.io)
-      .map {
-        it.map { entity ->
-          Season(
-            id = entity.id,
-            name = entity.name,
-            overview = entity.overview,
-            posterPath = entity.posterPath,
-            airDate = LocalDate.parse(entity.airDate),
-            episodeCount = entity.episodeCount.toInt(),
-            voteAverage = entity.voteAverage,
-            seasonNumber = entity.seasonNumber.toInt(),
-            status = JellyseerrStatus.from(entity.status),
-          )
-        }
+  override fun fetchSeasons(id: Long): Flow<List<Season>> = database
+    .seasonEntityQueries
+    .fetchSeasons(id)
+    .asFlow()
+    .mapToList(dispatcher.io)
+    .map {
+      it.map { entity ->
+        Season(
+          id = entity.id,
+          name = entity.name,
+          overview = entity.overview,
+          posterPath = entity.posterPath,
+          airDate = LocalDate.parse(entity.airDate),
+          episodeCount = entity.episodeCount.toInt(),
+          voteAverage = entity.voteAverage,
+          seasonNumber = entity.seasonNumber.toInt(),
+          status = JellyseerrStatus.from(entity.status),
+        )
       }
-  }
+    }
 
   override fun fetchSeason(
     showId: Long,
     seasonNumber: Int,
   ): Flow<Season> = database
-    .transactionWithResult {
-      database
-        .seasonEntityQueries
-        .fetchSeason(mediaId = showId, seasonNumber = seasonNumber.toLong())
-        .asFlow()
-        .mapToOne(context = dispatcher.io)
-        .map { entity ->
-          Season(
-            id = entity.id,
-            name = entity.name,
-            overview = entity.overview,
-            posterPath = entity.posterPath,
-            airDate = LocalDate.parse(entity.airDate),
-            episodeCount = entity.episodeCount.toInt(),
-            voteAverage = entity.voteAverage,
-            seasonNumber = entity.seasonNumber.toInt(),
-            status = JellyseerrStatus.from(entity.status),
-          )
-        }
+    .seasonEntityQueries
+    .fetchSeason(mediaId = showId, seasonNumber = seasonNumber.toLong())
+    .asFlow()
+    .mapToOne(context = dispatcher.io)
+    .map { entity ->
+      Season(
+        id = entity.id,
+        name = entity.name,
+        overview = entity.overview,
+        posterPath = entity.posterPath,
+        airDate = LocalDate.parse(entity.airDate),
+        episodeCount = entity.episodeCount.toInt(),
+        voteAverage = entity.voteAverage,
+        seasonNumber = entity.seasonNumber.toInt(),
+        status = JellyseerrStatus.from(entity.status),
+      )
     }
 
   override fun insertSeasons(
@@ -292,18 +286,17 @@ class ProdMediaDao(
   ) = database.transaction {
     seasons.forEach { season ->
       database.seasonEntityQueries.insertSeason(
-        SeasonEntity = SeasonEntity(
-          mediaId = id,
-          id = season.id,
-          overview = season.overview,
-          name = season.name,
-          posterPath = season.posterPath,
-          airDate = season.airDate.toString(),
-          episodeCount = season.episodeCount.toLong(),
-          voteAverage = season.voteAverage,
-          seasonNumber = season.seasonNumber.toLong(),
-          status = season.status?.value,
-        ),
+        mediaId = id,
+        id = season.id,
+        overview = season.overview,
+        name = season.name,
+        posterPath = season.posterPath,
+        airDate = season.airDate.toString(),
+        episodeCount = season.episodeCount.toLong(),
+        voteAverage = season.voteAverage,
+        seasonNumber = season.seasonNumber.toLong(),
+        mediaId_ = id,
+        seasonNumber_ = season.seasonNumber.toLong(),
       )
     }
   }

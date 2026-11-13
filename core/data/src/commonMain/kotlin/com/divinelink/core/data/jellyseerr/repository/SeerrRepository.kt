@@ -3,6 +3,7 @@ package com.divinelink.core.data.jellyseerr.repository
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.JellyseerrProfile
 import com.divinelink.core.model.jellyseerr.JellyseerrRequests
+import com.divinelink.core.model.jellyseerr.issue.SeerrIssueType
 import com.divinelink.core.model.jellyseerr.login.SeerrLoginData
 import com.divinelink.core.model.jellyseerr.media.JellyseerrMediaInfo
 import com.divinelink.core.model.jellyseerr.media.JellyseerrRequest
@@ -61,4 +62,13 @@ interface SeerrRepository {
   ): Flow<Result<JellyseerrRequests>>
 
   suspend fun editRequest(body: JellyseerrEditRequestMediaBodyApi): Flow<Result<JellyseerrRequest>>
+
+  suspend fun createIssue(
+    issueType: SeerrIssueType,
+    mediaId: Long,
+    comment: String,
+    episode: Int?,
+    season: Int?,
+    userId: Int,
+  ): Result<Unit>
 }

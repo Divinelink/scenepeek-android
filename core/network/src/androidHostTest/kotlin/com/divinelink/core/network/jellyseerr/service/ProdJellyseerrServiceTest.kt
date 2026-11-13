@@ -4,7 +4,7 @@ import app.cash.turbine.test
 import com.divinelink.core.commons.data
 import com.divinelink.core.fixtures.core.network.jellyseerr.model.MediaInfoRequestResponseFactory
 import com.divinelink.core.fixtures.core.network.jellyseerr.model.requests.MediaRequestsResponseFactory
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.filter.MediaRequestFilter
 import com.divinelink.core.model.jellyseerr.request.RequestStatusUpdate
 import com.divinelink.core.network.jellyseerr.model.MediaInfoRequestResponse
@@ -51,11 +51,11 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.getRadarrInstances().data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -85,11 +85,11 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.getSonarrInstances().data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -136,11 +136,11 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.getSonarrInstanceDetails(0).data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -171,11 +171,11 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.getRadarrInstanceDetails(0).data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -205,11 +205,11 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.retryRequest(800).data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -242,14 +242,14 @@ class ProdJellyseerrServiceTest {
       restClient = restClient.client,
     )
 
-    val exception = shouldThrow<MissingJellyseerrHostAddressException> {
+    val exception = shouldThrow<MissingSeerrHostAddressException> {
       service.updateRequestStatus(
         requestId = 800,
         status = RequestStatusUpdate.APPROVE,
       ).data
     }
 
-    exception shouldBe MissingJellyseerrHostAddressException()
+    exception shouldBe MissingSeerrHostAddressException()
   }
 
   @Test
@@ -289,7 +289,7 @@ class ProdJellyseerrServiceTest {
       skip = 0,
       filter = MediaRequestFilter.All,
     ).test {
-      awaitError() shouldBe MissingJellyseerrHostAddressException()
+      awaitError() shouldBe MissingSeerrHostAddressException()
     }
   }
 }

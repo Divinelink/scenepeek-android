@@ -8,6 +8,7 @@ import com.divinelink.core.network.jellyseerr.model.JellyseerrProfileResponse
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaBodyApi
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaResponse
 import com.divinelink.core.network.jellyseerr.model.MediaInfoRequestResponse
+import com.divinelink.core.network.jellyseerr.model.issue.SeerrIssueRequest
 import com.divinelink.core.network.jellyseerr.model.movie.JellyseerrMovieDetailsResponse
 import com.divinelink.core.network.jellyseerr.model.requests.MediaRequestsResponse
 import com.divinelink.core.network.jellyseerr.model.server.radarr.RadarrInstanceDetailsResponse
@@ -64,4 +65,6 @@ interface SeerrService {
     skip: Int,
     filter: MediaRequestFilter,
   ): Flow<Result<MediaRequestsResponse>>
+
+  suspend fun createIssue(request: SeerrIssueRequest): Result<Unit>
 }

@@ -9,6 +9,9 @@ val List<ProfilePermission>.canManageRequests
 val List<ProfilePermission>.canRequestAdvanced
   get() = isAdmin || canManageRequests || canPerform(ProfilePermission.REQUEST_ADVANCED)
 
+val List<ProfilePermission>.canCreateIssue
+  get() = canPerform(ProfilePermission.CREATE_ISSUES) || canPerform(ProfilePermission.MANAGE_ISSUES)
+
 fun List<ProfilePermission>.canRequest(isTV: Boolean) = isAdmin ||
   contains(ProfilePermission.REQUEST) ||
   if (isTV) {

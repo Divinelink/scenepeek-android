@@ -5,7 +5,7 @@ import com.divinelink.core.commons.domain.FlowUseCase
 import com.divinelink.core.data.auth.AuthRepository
 import com.divinelink.core.data.jellyseerr.model.JellyseerrRequestParams
 import com.divinelink.core.data.jellyseerr.repository.SeerrRepository
-import com.divinelink.core.model.exception.MissingJellyseerrHostAddressException
+import com.divinelink.core.model.exception.MissingSeerrHostAddressException
 import com.divinelink.core.model.jellyseerr.request.MediaRequestResult
 import com.divinelink.core.network.jellyseerr.model.JellyseerrRequestMediaBodyApi
 import kotlinx.coroutines.flow.Flow
@@ -25,7 +25,7 @@ class RequestMediaUseCase(
       val account = authRepository.selectedJellyseerrCredentials.first()
 
       if (account == null) {
-        emit(Result.failure(MissingJellyseerrHostAddressException()))
+        emit(Result.failure(MissingSeerrHostAddressException()))
         return@flow
       }
 

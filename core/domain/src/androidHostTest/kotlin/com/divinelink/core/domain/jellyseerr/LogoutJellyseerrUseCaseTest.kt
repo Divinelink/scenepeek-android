@@ -3,7 +3,7 @@ package com.divinelink.core.domain.jellyseerr
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.factories.datastore.auth.JellyseerrAccountFactory
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -11,7 +11,7 @@ import kotlin.test.Test
 
 class LogoutJellyseerrUseCaseTest {
 
-  private val repository = TestJellyseerrRepository()
+  private val repository = TestSeerrRepository()
   private val authRepository = TestAuthRepository()
 
   @get:Rule

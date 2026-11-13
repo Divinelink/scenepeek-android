@@ -6,6 +6,8 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -1029,7 +1031,7 @@ class PersonScreenTest : ComposeTest() {
     onNodeWithTag(TestTags.Person.CREDITS_FILTER_BOTTOM_SHEET).assertIsNotDisplayed()
     onNodeWithTag(TestTags.Components.FILTER_BUTTON).performClick()
     onNodeWithTag(TestTags.Person.CREDITS_FILTER_BOTTOM_SHEET).assertIsDisplayed()
-    onNodeWithText("Writing (1)").performClick()
+    onAllNodesWithText("Writing (1)").onLast().performClick()
     onNodeWithTag(TestTags.Person.CREDITS_FILTER_BOTTOM_SHEET).assertIsNotDisplayed()
 
     // Switch to TV Shows tab

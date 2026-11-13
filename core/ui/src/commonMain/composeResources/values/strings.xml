@@ -237,4 +237,10 @@
   <string name="enable_local_network_access">Enable local network access</string>
   <string name="ask_again_later">Ask again later</string>
   <string name="enable_local_permission_in_settings">Without this permission, ScenePeek won't be able to connect and sync with your server. You can enable this in your device settings.</string>
+  <string name="select_an_option">Select an option</string>
+  <string name="whats_wrong">What's wrong</string>
+  <string name="report_an_issue">Report an issue</string>
+  <string name="all_seasons">All seasons</string>
+  <string name="all_episodes">All episodes</string>
+  <string name="episode_number">Episode %1$s</string>
 </resources>

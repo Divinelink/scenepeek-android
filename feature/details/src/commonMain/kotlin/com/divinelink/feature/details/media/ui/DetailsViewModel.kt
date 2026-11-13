@@ -47,6 +47,7 @@ import com.divinelink.core.model.exception.SessionException
 import com.divinelink.core.model.jellyseerr.media.JellyseerrMediaInfo
 import com.divinelink.core.model.jellyseerr.media.JellyseerrStatus
 import com.divinelink.core.model.jellyseerr.permission.ProfilePermission
+import com.divinelink.core.model.jellyseerr.permission.canCreateIssue
 import com.divinelink.core.model.jellyseerr.permission.canManageRequests
 import com.divinelink.core.model.jellyseerr.permission.canRequest
 import com.divinelink.core.model.media.MediaReference
@@ -888,6 +889,12 @@ class DetailsViewModel(
       canRequest = seasons.any { it.canBeRequested() } && permissions.canRequest(isTV = true),
       withPermission = permissions.canRequest(isTV = true),
     )
+
+    withCreateIssue(
+      canCreateIssue = info?.status == JellyseerrStatus.Media.AVAILABLE ||
+        info?.status == JellyseerrStatus.Media.PARTIALLY_AVAILABLE,
+      withPermission = permissions.canCreateIssue,
+    )
   }
 
   private fun findMovieActions(
@@ -905,6 +912,11 @@ class DetailsViewModel(
     withRequest(
       canRequest = info.status == JellyseerrStatus.Media.UNKNOWN,
       withPermission = permissions.canRequest(isTV = false),
+    )
+
+    withCreateIssue(
+      canCreateIssue = info.status == JellyseerrStatus.Media.AVAILABLE,
+      withPermission = permissions.canCreateIssue,
     )
   }
 

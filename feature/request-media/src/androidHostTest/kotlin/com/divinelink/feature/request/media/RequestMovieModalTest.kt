@@ -10,8 +10,8 @@ import com.divinelink.core.fixtures.model.jellyseerr.server.radarr.RadarrInstanc
 import com.divinelink.core.fixtures.model.media.MediaItemFactory
 import com.divinelink.core.testing.ComposeTest
 import com.divinelink.core.testing.repository.TestAuthRepository
-import com.divinelink.core.testing.repository.TestJellyseerrRepository
 import com.divinelink.core.testing.repository.TestMediaRepository
+import com.divinelink.core.testing.repository.TestSeerrRepository
 import com.divinelink.core.testing.setContentWithTheme
 import com.divinelink.core.testing.uiTest
 import com.divinelink.core.testing.usecase.FakeRequestMediaUseCase
@@ -33,7 +33,7 @@ class RequestMovieModalTest : ComposeTest() {
   private val getServerInstanceDetailsUseCase = TestGetServerInstanceDetailsUseCase()
   private val requestMediaUseCase = FakeRequestMediaUseCase()
   private val authRepository = TestAuthRepository()
-  private val jellyseerrRepository = TestJellyseerrRepository()
+  private val jellyseerrRepository = TestSeerrRepository()
   private val mediaRepository = TestMediaRepository()
 
   @Test
