@@ -839,14 +839,24 @@ class DetailsScreenTest : ComposeTest() {
     )
 
     declare {
+      CreateIssueViewModel(
+        media = MediaItemFactory.FightClub(),
+        seerrInfo = JellyseerrMediaInfoFactory.Movie.available(),
+        authRepository = authRepository.mock,
+        mediaRepository = mediaRepository.mock,
+        repository = seerrRepository.mock,
+      )
+    }
+
+    declare {
       RequestMediaViewModel(
         data = RequestMediaEntryData(request = null, media = MediaItemFactory.FightClub()),
         requestMediaUseCase = requestMediaUseCase.mock,
         getServerInstanceDetailsUseCase = getServerInstanceDetailsUseCase.mock,
         authRepository = authRepository.mock,
         getServerInstancesUseCase = getServerInstancesUseCase.mock,
-        seerrRepository = TestSeerrRepository().mock,
-        mediaRepository = TestMediaRepository().mock,
+        seerrRepository = seerrRepository.mock,
+        mediaRepository = mediaRepository.mock,
       )
     }
 
@@ -958,7 +968,6 @@ class DetailsScreenTest : ComposeTest() {
   fun `test request tv seasons and delete request afterwards`() = uiTest {
     val getServerInstancesUseCase = TestGetServerInstancesUseCase()
     val getServerInstanceDetailsUseCase = TestGetServerInstanceDetailsUseCase()
-    val mediaRepository = TestMediaRepository()
     val jellyseerrRepository = TestSeerrRepository()
 
     authRepository.mockSelectedJellyseerrProfile(
@@ -1121,8 +1130,10 @@ class DetailsScreenTest : ComposeTest() {
 
     viewModel { params ->
       CreateIssueViewModel(
+        media = MediaItemFactory.theOffice(),
         seerrInfo = JellyseerrMediaInfoFactory.Movie.available(),
         authRepository = authRepository.mock,
+        mediaRepository = mediaRepository.mock,
         repository = seerrRepository.mock,
       )
     }

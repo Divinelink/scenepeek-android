@@ -64,7 +64,7 @@ class ProdMediaDaoTest {
   }
 
   @Test
-  fun `test insert seasons`() = runTest {
+  fun `test insert seasons does not update season status`() = runTest {
     val media = MediaItemFactory.theOffice()
 
     dao.fetchSeasons(media.id).test {
@@ -80,6 +80,39 @@ class ProdMediaDaoTest {
       dao.insertSeasons(
         id = media.id,
         seasons = SeasonFactory.allWithStatus(),
+      )
+
+      awaitItem() shouldBe SeasonFactory.allWithStatus().map { season ->
+        season.copy(status = null)
+      }
+    }
+  }
+
+  @Test
+  fun `test insert seasons with existing statuses`() = runTest {
+    val media = MediaItemFactory.theOffice()
+
+    dao.fetchSeasons(media.id).test {
+      awaitItem() shouldBe emptyList()
+
+      dao.insertSeasons(
+        id = media.id,
+        seasons = SeasonFactory.allWithStatus(),
+      )
+
+      awaitItem() shouldBe SeasonFactory.all()
+
+      dao.updateSeasonStatus(
+        mediaId = media.id,
+        seasons = SeasonFactory.allWithStatus().mapNotNull {
+          if (it.status == null) return@mapNotNull null
+
+          SeasonRequest(
+            seasonNumber = it.seasonNumber,
+            status = it.status!!,
+          )
+        },
+        override = true,
       )
 
       awaitItem() shouldBe SeasonFactory.allWithStatus().map { season ->
