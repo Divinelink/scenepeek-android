@@ -626,8 +626,8 @@ class ProdMediaDao(
   override fun addShow(showId: Long) = database.transaction {
     userShowQueries.upsertUserShow(
       showId = showId,
-      addedAt = clockProvider.clock.currentEpochSeconds(),
-      updatedAt = clockProvider.clock.currentEpochSeconds(),
+      addedAt = clockProvider.clock.currentEpochSeconds().toLong(),
+      updatedAt = Instant.parse("1970-01-01T00:00:00Z").epochSeconds,
       status = UserShowStatus.WATCHING.value,
       notes = null,
       rating = null,

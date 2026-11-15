@@ -231,7 +231,7 @@ class ProdTrackDao(
         posterPath = media.posterPath,
         status = userShow.status,
         watched = userEpisodes,
-        addedAt = userShow.addedAt,
+        addedAt = userShow.addedAt.toString(),
         episodes = showDetails.totalEpisodes.toInt(),
         seasons = showDetails.totalSeasons.toInt(),
         genres = media.genreIdsJson,
@@ -268,8 +268,7 @@ class ProdTrackDao(
     library.shows.forEach { show ->
       userShowQueries.upsertUserShow(
         showId = show.id,
-        addedAt = show.addedAt,
-        updatedAt = show.addedAt,
+        addedAt = show.addedAt.toLong(),
         status = show.status,
         notes = null,
         rating = null,

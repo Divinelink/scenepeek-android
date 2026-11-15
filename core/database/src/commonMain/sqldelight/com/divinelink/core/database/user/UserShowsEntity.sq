@@ -1,7 +1,7 @@
 CREATE TABLE UserShowsEntity (
   showId INTEGER NOT NULL PRIMARY KEY,
-  addedAt TEXT NOT NULL,
-  updatedAt TEXT NOT NULL,
+  addedAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL,
   status TEXT NOT NULL,
   notes TEXT,
   rating INTEGER

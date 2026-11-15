@@ -1,0 +1,22 @@
+CREATE TABLE UserShowsEntity_temp (
+  showId INTEGER NOT NULL PRIMARY KEY,
+  addedAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL,
+  status TEXT NOT NULL,
+  notes TEXT,
+  rating INTEGER
+);
+
+INSERT INTO UserShowsEntity_temp (showId, addedAt, updatedAt, status, notes, rating)
+SELECT
+  showId,
+  CAST(addedAt AS INTEGER),
+  CAST(updatedAt AS INTEGER),
+  status,
+  notes,
+  rating
+FROM UserShowsEntity;
+
+DROP TABLE UserShowsEntity;
+
+ALTER TABLE UserShowsEntity_temp RENAME TO UserShowsEntity;
