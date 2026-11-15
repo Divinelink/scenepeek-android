@@ -30,6 +30,11 @@ UPDATE UserShowsEntity
 SET status = ?
 WHERE showId = ?;
 
+setShowUpdateAtToCurrentTime:
+UPDATE UserShowsEntity
+SET updatedAt = ?
+WHERE showId = ?;
+
 deleteUserShow:
 DELETE FROM UserShowsEntity WHERE showId = :showId;
 
@@ -77,6 +82,7 @@ SELECT
   show.name AS showTitle,
   show.posterPath AS showPosterPath,
   userShow.status AS showStatus,
+  userShow.updatedAt AS updatedAt,
 
   showDetails.totalEpisodes,
   COUNT(DISTINCT userEpisode.episodeId) AS watchedEpisodes,

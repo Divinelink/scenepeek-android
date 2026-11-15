@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.datetime.LocalDate
+import kotlin.time.Instant
 
 class ProdMediaDao(
   private val database: Database,
@@ -682,7 +683,7 @@ class ProdMediaDao(
       val paused = mutableListOf<NextUpEpisode>()
 
       for (entity in entities) {
-        val nextUp = entity.map()
+        val nextUp = entity.map(clockProvider.timezone)
 
         val date = nextUp.episode.airDate ?: continue
         when {

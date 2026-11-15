@@ -38,6 +38,7 @@ interface TrackDao {
   fun markEpisodeAsWatched(
     episodeId: Long,
     watchedAt: Long,
+    showId: Long,
   )
   fun unmarkEpisodeAsWatched(episodeId: Long)
 

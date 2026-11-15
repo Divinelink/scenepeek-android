@@ -59,9 +59,11 @@ class ProdTrackRepository(
   override fun markEpisodeAsWatched(
     episodeId: Long,
     watchedAt: Long,
+    showId: Long,
   ) = dao.markEpisodeAsWatched(
     episodeId = episodeId,
     watchedAt = watchedAt,
+    showId = showId,
   )
 
   override suspend fun unmarkEpisodeAsWatched(episodeId: Long) {

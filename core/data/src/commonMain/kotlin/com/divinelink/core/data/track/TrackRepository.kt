@@ -40,6 +40,7 @@ interface TrackRepository {
   fun markEpisodeAsWatched(
     episodeId: Long,
     watchedAt: Long,
+    showId: Long,
   )
   suspend fun unmarkEpisodeAsWatched(episodeId: Long)
   fun isWatchedEpisode(episodeId: Long): Boolean
