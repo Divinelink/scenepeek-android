@@ -60,6 +60,15 @@ sealed interface SortContext {
     override val defaultOption = SortBy.CreatedAt
   }
 
+  data object NextUp : SortContext {
+    override val availableOptions = listOf(
+      SortBy.RecentlyWatched,
+      SortBy.OriginalOrder,
+      SortBy.Title,
+    )
+    override val defaultOption = SortBy.OriginalOrder
+  }
+
   data object ListDetails : SortContext {
     override val availableOptions = listOf(
       SortBy.OriginalOrder,

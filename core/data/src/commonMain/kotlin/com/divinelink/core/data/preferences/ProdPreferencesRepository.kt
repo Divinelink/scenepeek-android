@@ -28,6 +28,9 @@ class ProdPreferencesRepository(
   override val uiPreferences
     get() = storage.uiPreferences
 
+  override fun sortOption(section: SortableSection): Flow<SortOption> = uiPreferences
+    .map { it.sortOption[section] ?: SortOption.default(section.sortContext) }
+
   override val themePreferences: Flow<ThemePreferences>
     get() = combine(
       preferenceStorage.selectedTheme,

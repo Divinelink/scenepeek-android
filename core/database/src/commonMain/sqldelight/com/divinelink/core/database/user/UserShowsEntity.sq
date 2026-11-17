@@ -113,7 +113,7 @@ LEFT JOIN UserEpisodesEntity userEpisode ON ep_all.id = userEpisode.episodeId
 
 WHERE userShow.status != 'completed' AND mediaType = "tv"
 GROUP BY show.id
-ORDER BY userShow.updatedAt DESC;
+ORDER BY userShow.addedAt DESC;
 
 getWatchHistory:
 SELECT
