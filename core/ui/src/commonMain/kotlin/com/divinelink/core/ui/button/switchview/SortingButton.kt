@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
@@ -131,19 +132,21 @@ fun SortingButton(
         ),
       ),
     ) {
-      Text(stringResource(sortBy.sortBy.label))
+      Text(text = stringResource(sortBy.sortBy.label))
     }
 
     IconButton(
       enabled = enabled,
       modifier = Modifier
-        .offset(x = -MaterialTheme.dimensions.keyline_12)
+        .offset(x = -MaterialTheme.dimensions.keyline_16)
         .clip(shape = MaterialTheme.shapes.large)
         .testTag(TestTags.Components.Button.SWITCH_VIEW),
       onClick = { onSwitchSortDirection(section) },
     ) {
       Icon(
-        modifier = Modifier.rotate(rotation),
+        modifier = Modifier
+          .rotate(rotation)
+          .size(MaterialTheme.dimensions.keyline_20),
         imageVector = Icons.Outlined.ArrowDownward,
         contentDescription = stringResource(UiString.core_ui_change_sort_direction),
         tint = if (enabled) {

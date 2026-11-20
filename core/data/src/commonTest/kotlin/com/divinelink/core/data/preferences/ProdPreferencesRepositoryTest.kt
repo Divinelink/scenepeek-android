@@ -57,6 +57,7 @@ class ProdPreferencesRepositoryTest {
             ViewableSection.MediaDetails -> ViewMode.GRID
             ViewableSection.PersonCredits -> ViewMode.GRID
             ViewableSection.Search -> ViewMode.GRID
+            SortableSection.NextUp -> ViewMode.GRID
           }
         },
         sortOption = defaultSortOptions(),
@@ -81,6 +82,7 @@ class ProdPreferencesRepositoryTest {
             ViewableSection.MediaDetails -> ViewMode.GRID
             ViewableSection.PersonCredits -> ViewMode.LIST
             ViewableSection.Search -> ViewMode.GRID
+            SortableSection.NextUp -> ViewMode.GRID
           }
         },
         sortOption = defaultSortOptions(),
@@ -105,6 +107,7 @@ class ProdPreferencesRepositoryTest {
             ViewableSection.MediaDetails -> ViewMode.GRID
             ViewableSection.PersonCredits -> ViewMode.LIST
             ViewableSection.Search -> ViewMode.GRID
+            SortableSection.NextUp -> ViewMode.GRID
           }
         },
         sortOption = defaultSortOptions(),
@@ -193,6 +196,7 @@ class ProdPreferencesRepositoryTest {
 
   private fun defaultSortOptions() = mapOf(
     SortableSection.UserData to SortOption(SortBy.CreatedAt, SortDirection.DESC),
+    SortableSection.NextUp to SortOption(SortBy.CreatedAt, SortDirection.DESC),
     SortableSection.Discover.Movies(DiscoverType.Discover) to SortOption(
       SortBy.Popularity,
       SortDirection.DESC,

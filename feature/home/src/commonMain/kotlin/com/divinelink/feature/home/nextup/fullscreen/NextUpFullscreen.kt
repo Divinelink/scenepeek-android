@@ -2,6 +2,7 @@ package com.divinelink.feature.home.nextup.fullscreen
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,20 +18,25 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.divinelink.core.designsystem.component.ScenePeekLazyColumn
 import com.divinelink.core.designsystem.theme.LocalBottomNavigationPadding
 import com.divinelink.core.designsystem.theme.dimensions
+import com.divinelink.core.domain.components.SwitchViewButtonViewModel
 import com.divinelink.core.model.UIText
 import com.divinelink.core.model.details.Episode
 import com.divinelink.core.model.discover.DiscoverType
 import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.model.track.NextUpSection
+import com.divinelink.core.model.ui.SortableSection
+import com.divinelink.core.model.ui.SwitchPreferencesAction
 import com.divinelink.core.navigation.route.Navigation
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.blankslate.BlankSlate
 import com.divinelink.core.ui.blankslate.BlankSlateState
+import com.divinelink.core.ui.button.switchview.SortingButton
 import com.divinelink.core.ui.components.DisplayMessageDuration
 import com.divinelink.core.ui.components.DisplayMessageSection
 import com.divinelink.core.ui.resources.core_ui_discover
@@ -48,6 +54,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun NextUpFullscreen(
   section: NextUpSection,
   viewModel: NextUpViewModel = koinViewModel(),
+  switchViewButtonViewModel: SwitchViewButtonViewModel = koinViewModel(),
   onNavigate: (Navigation) -> Unit,
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,7 +75,7 @@ fun NextUpFullscreen(
     isVisible = showRateModal != null,
     route = Navigation.SubmitRatingRoute.Episode(
       mediaId = showRateModal?.showId ?: -1,
-      value = showRateModal?.accountRating?.toFloat(),
+      value = showRateModal?.accountRating,
       title = showRateModal?.name ?: "",
       seasonNumber = showRateModal?.seasonNumber ?: 0,
       episodeNumber = showRateModal?.number ?: 0,
@@ -116,6 +123,35 @@ fun NextUpFullscreen(
           onTimeout = { viewModel.onAction(NextUpAction.Retry) },
         )
       }
+    }
+
+    when (section) {
+      NextUpSection.Available,
+      NextUpSection.Paused,
+        -> item {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            SortingButton(
+              enabled = true,
+              section = SortableSection.NextUp,
+              onSwitchSortDirection = {
+                switchViewButtonViewModel.onAction(SwitchPreferencesAction.SwitchSortDirection(it))
+              },
+              onSwitchSortBy = { section, option ->
+                switchViewButtonViewModel.onAction(
+                  SwitchPreferencesAction.SwitchSortBy(section, option),
+                )
+              },
+              onClearListSortOption = {
+                // Do nothing
+              },
+            )
+          }
+        }
+
+      NextUpSection.Upcoming -> Unit
     }
 
     items(

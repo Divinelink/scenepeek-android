@@ -73,7 +73,7 @@ fun NextUpContent(
     isVisible = showRateModal != null,
     route = Navigation.SubmitRatingRoute.Episode(
       mediaId = showRateModal?.showId ?: -1,
-      value = showRateModal?.accountRating?.toFloat(),
+      value = showRateModal?.accountRating,
       title = showRateModal?.name ?: "",
       seasonNumber = showRateModal?.seasonNumber ?: 0,
       episodeNumber = showRateModal?.number ?: 0,

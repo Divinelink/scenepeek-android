@@ -22,6 +22,7 @@
     <string name="vote_count">Total votes</string>
     <string name="created_at">Date added</string>
     <string name="original_order_sorting_filter">Order of addition</string>
+    <string name="recently_watched">Recently watched</string>
     <string name="gender_not_set" translatable="false">-</string>
     <string name="gender_male">Male</string>
     <string name="gender_female">Female</string>

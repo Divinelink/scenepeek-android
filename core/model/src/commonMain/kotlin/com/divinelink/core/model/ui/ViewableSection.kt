@@ -49,6 +49,11 @@ sealed interface SortableSection : ViewableSection {
     override val sortContext = SortContext.UserData
   }
 
+  data object NextUp : SortableSection {
+    override val key = "next_up"
+    override val sortContext = SortContext.NextUp
+  }
+
   sealed interface Discover : SortableSection {
     val type: DiscoverType
 
@@ -75,7 +80,7 @@ sealed interface SortableSection : ViewableSection {
 
   companion object {
     val all: List<SortableSection> by lazy {
-      listOf(UserData) + DiscoverType.entries.flatMap { entryPoint ->
+      listOf(UserData, NextUp) + DiscoverType.entries.flatMap { entryPoint ->
         listOf(
           Discover.Movies(entryPoint),
           Discover.Shows(entryPoint),

@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.datetime.LocalDate
+import kotlin.time.Instant
 
 class ProdMediaDao(
   private val database: Database,
@@ -626,8 +627,8 @@ class ProdMediaDao(
   override fun addShow(showId: Long) = database.transaction {
     userShowQueries.upsertUserShow(
       showId = showId,
-      addedAt = clockProvider.clock.currentEpochSeconds(),
-      updatedAt = clockProvider.clock.currentEpochSeconds(),
+      addedAt = clockProvider.clock.currentEpochSeconds().toLong(),
+      updatedAt = Instant.parse("1970-01-01T00:00:00Z").epochSeconds,
       status = UserShowStatus.WATCHING.value,
       notes = null,
       rating = null,
@@ -682,7 +683,7 @@ class ProdMediaDao(
       val paused = mutableListOf<NextUpEpisode>()
 
       for (entity in entities) {
-        val nextUp = entity.map()
+        val nextUp = entity.map(clockProvider.timezone)
 
         val date = nextUp.episode.airDate ?: continue
         when {

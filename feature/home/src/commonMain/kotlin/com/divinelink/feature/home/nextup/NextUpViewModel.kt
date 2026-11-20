@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.divinelink.core.commons.provider.ClockProvider
 import com.divinelink.core.data.auth.AuthRepository
 import com.divinelink.core.data.media.repository.MediaRepository
+import com.divinelink.core.data.preferences.PreferencesRepository
 import com.divinelink.core.data.tabs.TabsRepository
 import com.divinelink.core.data.track.TrackRepository
 import com.divinelink.core.domain.track.MarkEpisodeAsWatchedUseCase
@@ -13,7 +14,12 @@ import com.divinelink.core.domain.track.MarkEpisodeParameters
 import com.divinelink.core.model.UIText
 import com.divinelink.core.model.details.Episode
 import com.divinelink.core.model.exception.AppException
+import com.divinelink.core.model.sort.SortBy
+import com.divinelink.core.model.sort.SortDirection
+import com.divinelink.core.model.sort.SortOption
 import com.divinelink.core.model.tab.ProgressTab
+import com.divinelink.core.model.track.NextUpEpisode
+import com.divinelink.core.model.ui.SortableSection
 import com.divinelink.core.network.Resource
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.resources.core_ui_add_rating
@@ -38,6 +44,7 @@ class NextUpViewModel(
   private val tabsRepository: TabsRepository,
   private val markEpisodeAsWatchedUseCase: MarkEpisodeAsWatchedUseCase,
   private val clock: ClockProvider,
+  preferencesRepository: PreferencesRepository,
 ) : ViewModel() {
 
   private val _uiState: MutableStateFlow<NextUpUiState> = MutableStateFlow(
@@ -50,9 +57,10 @@ class NextUpViewModel(
 
   init {
     combine(
+      preferencesRepository.sortOption(SortableSection.NextUp),
       repository.getNextUpEpisodes(),
       trackRepository.getSyncErrors(),
-    ) { episodes, errors ->
+    ) { sortOption, episodes, errors ->
       val newTabs = tabsRepository.nextUpTabs.value
         .toggle(ProgressTab.OnHold, episodes.paused.isNotEmpty())
         .toggle(ProgressTab.Upcoming, episodes.upcoming.isNotEmpty())
@@ -60,9 +68,9 @@ class NextUpViewModel(
 
       _uiState.update { state ->
         state.copy(
-          available = episodes.available,
+          available = episodes.available.sortWith(sortOption),
           upcoming = episodes.upcoming,
-          paused = episodes.paused,
+          paused = episodes.paused.sortWith(sortOption),
           errors = errors,
           loading = false,
         )
@@ -168,4 +176,22 @@ class NextUpViewModel(
     tab: ProgressTab,
     present: Boolean,
   ): Set<ProgressTab> = if (present) this + tab else this - tab
+
+  private fun List<NextUpEpisode>.sortWith(sortOption: SortOption): List<NextUpEpisode> =
+    with(sortOption) {
+      val episodes = when (sortBy) {
+        SortBy.RecentlyWatched -> compareBy<NextUpEpisode> { it.updatedAt }
+        SortBy.Title -> compareBy { it.showTitle }
+        SortBy.OriginalOrder -> null
+        else -> null
+      }?.let { comparator ->
+        this@sortWith.sortedWith(comparator)
+      } ?: this@sortWith
+
+      return if (direction == SortDirection.DESC) {
+        episodes.reversed()
+      } else {
+        episodes
+      }
+    }
 }

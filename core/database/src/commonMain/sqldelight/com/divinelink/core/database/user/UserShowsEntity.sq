@@ -1,7 +1,7 @@
 CREATE TABLE UserShowsEntity (
   showId INTEGER NOT NULL PRIMARY KEY,
-  addedAt TEXT NOT NULL,
-  updatedAt TEXT NOT NULL,
+  addedAt INTEGER NOT NULL,
+  updatedAt INTEGER NOT NULL,
   status TEXT NOT NULL,
   notes TEXT,
   rating INTEGER
@@ -28,6 +28,11 @@ VALUES (?,?,?,?,?,?);
 updateStatus:
 UPDATE UserShowsEntity
 SET status = ?
+WHERE showId = ?;
+
+setShowUpdateAtToCurrentTime:
+UPDATE UserShowsEntity
+SET updatedAt = ?
 WHERE showId = ?;
 
 deleteUserShow:
@@ -77,6 +82,7 @@ SELECT
   show.name AS showTitle,
   show.posterPath AS showPosterPath,
   userShow.status AS showStatus,
+  userShow.updatedAt AS updatedAt,
 
   showDetails.totalEpisodes,
   COUNT(DISTINCT userEpisode.episodeId) AS watchedEpisodes,
@@ -107,7 +113,7 @@ LEFT JOIN UserEpisodesEntity userEpisode ON ep_all.id = userEpisode.episodeId
 
 WHERE userShow.status != 'completed' AND mediaType = "tv"
 GROUP BY show.id
-ORDER BY userShow.updatedAt DESC;
+ORDER BY userShow.addedAt DESC;
 
 getWatchHistory:
 SELECT

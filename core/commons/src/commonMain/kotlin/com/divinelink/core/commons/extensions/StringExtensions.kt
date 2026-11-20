@@ -103,6 +103,10 @@ fun Long.epochSecondsToLocalDate(timeZone: TimeZone): LocalDate = Instant
   .fromEpochSeconds(this)
   .toLocalDateTime(timeZone).date
 
+fun Long.epochSecondsToLocalDateTime(timeZone: TimeZone): LocalDateTime = Instant
+  .fromEpochSeconds(this)
+  .toLocalDateTime(timeZone)
+
 /**
  * Check if the string in format "yyyy-MM-dd" is today's date
  */

@@ -128,10 +128,16 @@ class ProdTrackDao(
   override fun markEpisodeAsWatched(
     episodeId: Long,
     watchedAt: Long,
+    showId: Long,
   ) = database.transaction {
     userEpisodeQueries.insertUserEpisode(
       episodeId = episodeId,
       watchedAt = watchedAt,
+    )
+
+    userShowQueries.setShowUpdateAtToCurrentTime(
+      showId = showId,
+      updatedAt = watchedAt,
     )
   }
 
@@ -231,7 +237,8 @@ class ProdTrackDao(
         posterPath = media.posterPath,
         status = userShow.status,
         watched = userEpisodes,
-        addedAt = userShow.addedAt,
+        addedAt = userShow.addedAt.toString(),
+        updatedAt = userShow.updatedAt,
         episodes = showDetails.totalEpisodes.toInt(),
         seasons = showDetails.totalSeasons.toInt(),
         genres = media.genreIdsJson,
@@ -268,9 +275,9 @@ class ProdTrackDao(
     library.shows.forEach { show ->
       userShowQueries.upsertUserShow(
         showId = show.id,
-        addedAt = show.addedAt,
-        updatedAt = show.addedAt,
+        addedAt = show.addedAt.toLong(),
         status = show.status,
+        updatedAt = show.updatedAt?.toLong() ?: show.addedAt.toLong(),
         notes = null,
         rating = null,
       )

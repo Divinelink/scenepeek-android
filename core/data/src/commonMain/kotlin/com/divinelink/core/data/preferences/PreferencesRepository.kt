@@ -34,6 +34,8 @@ interface PreferencesRepository {
 
   fun listSortOption(listId: Int): Flow<SortOption?>
 
+  fun sortOption(section: SortableSection): Flow<SortOption>
+
   suspend fun switchExpandedState(section: ExpandableSection)
   suspend fun switchViewMode(section: ViewableSection)
   suspend fun switchSortDirection(section: SortableSection)

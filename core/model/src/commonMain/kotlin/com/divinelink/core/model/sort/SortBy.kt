@@ -7,6 +7,7 @@ import com.divinelink.core.model.resources.name
 import com.divinelink.core.model.resources.original_order_sorting_filter
 import com.divinelink.core.model.resources.popularity
 import com.divinelink.core.model.resources.primary_release_date
+import com.divinelink.core.model.resources.recently_watched
 import com.divinelink.core.model.resources.revenue
 import com.divinelink.core.model.resources.title
 import com.divinelink.core.model.resources.vote_average
@@ -67,11 +68,16 @@ sealed interface SortBy {
     override val label = Res.string.original_order_sorting_filter
   }
 
+  data object RecentlyWatched : SortBy {
+    override val value = "recently_watched"
+    override val label = Res.string.recently_watched
+  }
+
   companion object {
     private val allValues by lazy {
       listOf(
         Popularity, VoteAverage, VoteCount, Title, Name,
-        ReleaseDate, FirstAirDate, Revenue, CreatedAt, OriginalOrder,
+        ReleaseDate, FirstAirDate, Revenue, CreatedAt, OriginalOrder, RecentlyWatched,
       ).associateBy { it.value }
     }
 

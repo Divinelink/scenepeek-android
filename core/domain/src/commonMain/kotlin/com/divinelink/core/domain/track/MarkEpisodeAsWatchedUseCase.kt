@@ -27,6 +27,7 @@ class MarkEpisodeAsWatchedUseCase(
       repository.markEpisodeAsWatched(
         episodeId = episodeId.toLong(),
         watchedAt = parameters.watchedAt,
+        showId = parameters.episode.showId,
       )
     }
 
