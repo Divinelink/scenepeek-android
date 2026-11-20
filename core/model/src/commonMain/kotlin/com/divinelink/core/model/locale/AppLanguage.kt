@@ -19,6 +19,10 @@ enum class AppLanguage(
     localeName = "en",
     text = UIText.StringText("English"),
   ),
+  SPANISH(
+    localeName = "es-ES",
+    text = UIText.StringText("Español"),
+  ),
   French(
     localeName = "fr",
     text = UIText.StringText("Français"),
