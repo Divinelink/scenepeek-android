@@ -177,22 +177,21 @@ class NextUpViewModel(
     present: Boolean,
   ): Set<ProgressTab> = if (present) this + tab else this - tab
 
-  private fun List<NextUpEpisode>.sortWith(
-    sortOption: SortOption,
-  ): List<NextUpEpisode> = with(sortOption) {
-    val episodes = when (sortBy) {
-      SortBy.RecentlyWatched -> compareBy<NextUpEpisode> { it.updatedAt }
-      SortBy.Title -> compareBy { it.showTitle }
-      SortBy.OriginalOrder -> null
-      else -> null
-    }?.let { comparator ->
-      this@sortWith.sortedWith(comparator)
-    } ?: this@sortWith
+  private fun List<NextUpEpisode>.sortWith(sortOption: SortOption): List<NextUpEpisode> =
+    with(sortOption) {
+      val episodes = when (sortBy) {
+        SortBy.RecentlyWatched -> compareBy<NextUpEpisode> { it.updatedAt }
+        SortBy.Title -> compareBy { it.showTitle }
+        SortBy.OriginalOrder -> null
+        else -> null
+      }?.let { comparator ->
+        this@sortWith.sortedWith(comparator)
+      } ?: this@sortWith
 
-    return if (direction == SortDirection.DESC) {
-      episodes.reversed()
-    } else {
-      episodes
+      return if (direction == SortDirection.DESC) {
+        episodes.reversed()
+      } else {
+        episodes
+      }
     }
-  }
 }

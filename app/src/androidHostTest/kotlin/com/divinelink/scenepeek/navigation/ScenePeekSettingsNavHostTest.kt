@@ -156,6 +156,7 @@ class ScenePeekSettingsNavHostTest : ComposeTest() {
       NextUpViewModel(
         repository = mediaRepository.mock,
         authRepository = authRepository.mock,
+        preferencesRepository = preferencesRepository,
         tabsRepository = ProdTabsRepository(),
         trackRepository = TestTrackRepository().mock,
         markEpisodeAsWatchedUseCase = TestMarkEpisodeAsWatchedUseCase().mock,

@@ -127,6 +127,7 @@ class DatastoreUiStorageTest : RoboTest() {
         },
         sortOption = mapOf(
           SortableSection.UserData to SortOption(SortBy.CreatedAt, SortDirection.DESC),
+          SortableSection.NextUp to SortOption(SortBy.CreatedAt, SortDirection.DESC),
           SortableSection.Discover.Movies(DiscoverType.Discover) to SortOption(
             SortBy.Popularity,
             SortDirection.DESC,
@@ -280,6 +281,7 @@ class DatastoreUiStorageTest : RoboTest() {
 
   private fun defaultSortOptions() = mapOf(
     SortableSection.UserData to SortOption(SortBy.CreatedAt, SortDirection.DESC),
+    SortableSection.NextUp to SortOption(SortBy.CreatedAt, SortDirection.DESC),
     SortableSection.Discover.Movies(DiscoverType.Discover) to SortOption(
       SortBy.Popularity,
       SortDirection.DESC,

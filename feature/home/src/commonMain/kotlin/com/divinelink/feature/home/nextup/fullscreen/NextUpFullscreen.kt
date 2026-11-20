@@ -129,27 +129,27 @@ fun NextUpFullscreen(
       NextUpSection.Available,
       NextUpSection.Paused,
         -> item {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          SortingButton(
-            enabled = true,
-            section = SortableSection.NextUp,
-            onSwitchSortDirection = {
-              switchViewButtonViewModel.onAction(SwitchPreferencesAction.SwitchSortDirection(it))
-            },
-            onSwitchSortBy = { section, option ->
-              switchViewButtonViewModel.onAction(
-                SwitchPreferencesAction.SwitchSortBy(section, option),
-              )
-            },
-            onClearListSortOption = {
-              // Do nothing
-            },
-          )
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            SortingButton(
+              enabled = true,
+              section = SortableSection.NextUp,
+              onSwitchSortDirection = {
+                switchViewButtonViewModel.onAction(SwitchPreferencesAction.SwitchSortDirection(it))
+              },
+              onSwitchSortBy = { section, option ->
+                switchViewButtonViewModel.onAction(
+                  SwitchPreferencesAction.SwitchSortBy(section, option),
+                )
+              },
+              onClearListSortOption = {
+                // Do nothing
+              },
+            )
+          }
         }
-      }
 
       NextUpSection.Upcoming -> Unit
     }

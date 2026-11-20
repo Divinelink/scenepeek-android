@@ -205,9 +205,8 @@ class TestPreferencesRepository(
     )
   }
 
-  override fun sortOption(section: SortableSection): Flow<SortOption> {
-    return _uiPreferences.map { preferences ->
+  override fun sortOption(section: SortableSection): Flow<SortOption> =
+    _uiPreferences.map { preferences ->
       preferences.sortOption[section] ?: SortOption.default(section.sortContext)
     }
-  }
 }
