@@ -5,4 +5,5 @@
         <item>light</item>
         <item>dark</item>
     </string-array>
+    <string name="login">Logi sisse</string>
 </resources>

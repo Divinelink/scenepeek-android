@@ -1,3 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="empty_favorite_list_description">Empieza a explorar y añade tus favoritos para verlos aquí!</string>
+    <string name="empty_favorite_list_title">No tienes ningún favorito aún</string>
+    <string name="feature_user_data_login_favorites_description">Necesitas iniciar sesión para ver tus favoritos.</string>
+    <string name="feature_user_data_login_watchlist_description">Necesitas iniciar sesión para ver tu lista de seguimiento.</string>
+    <string name="feature_user_data_login_rated_description">Necesitas iniciar sesión para ver tus valoraciones.</string>
+    <string name="feature_user_data_empty_shows_rating_description">Empieza a explorar, valora series para verlas aquí!</string>
+    <string name="feature_user_data_empty_movies_rating_description">Empieza a explorar, valora películas para verlas aquí!</string>
+    <string name="feature_user_data_empty_tv_shows_ratings">No has valorado ninguna serie</string>
+    <string name="feature_user_data_empty_movies_ratings">No has valorado ninguna película</string>
+    <string name="feature_user_data_empty_watchlist_description">Empieza a explorar, añádelos a tu lista de seguimiento para verlos aquí!</string>
+    <string name="feature_user_data_empty_watchlist">Tu lista de seguimiento está vacía</string>
+</resources>

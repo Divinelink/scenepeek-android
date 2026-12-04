@@ -3,4 +3,6 @@
     <string name="home">Accueil</string>
     <string name="search">Rechercher</string>
     <string name="profile">Profil</string>
+    <string name="top_level_navigation_content_description_selected">Élément %1$s du menu de navigation</string>
+    <string name="top_level_navigation_content_description_unselected">Élément non-sélectionné %1$s du menu de navigation</string>
 </resources>

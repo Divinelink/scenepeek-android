@@ -1,3 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_lists_title">Listas</string>
+    <string name="feature_lists_login_description">Necesitas haber iniciado sesión para ver tus listas.</string>
+    <string name="feature_lists_empty">No has creado ninguna lista</string>
+    <string name="feature_lists_empty_description">Comienza creando listas para seguir películas y series y personalízalas para seguir tu estilo</string>
+    <string name="feature_lists_empty_list">No hay elementos añadidos a esta lista.</string>
+    <string name="feature_lists_delete_list">Eliminar lista</string>
+    <string name="feature_lists_delete_list_alert_message">Estás seguro de querer eliminar esta lista? Esta acción no se puede deshacer.</string>
+    <string name="feature_lists_edit_list">Editar lista</string>
+    <string name="feature_lists_add_list">Crear lista</string>
+    <string name="feature_lists_name">Nombre</string>
+    <string name="feature_lists_description">Descripción</string>
+    <string name="feature_lists_public_description">Las listas públicas pueden ser vistas por otros usuarios.</string>
+    <string name="feature_lists_update_successfully">%1$s actualizado correctamente</string>
+    <string name="feature_lists_update_failure">Fallo al actualizar %1$s</string>
+    <string name="feature_lists_delete_successfully">%1$s eliminado correctamente</string>
+    <string name="feature_lists_delete_failure">Fallo al eliminar %1$s</string>
+    <string name="feature_lists_create_successfully">%1$s creado correctamente</string>
+    <string name="feature_lists_create_failure">Fallo al crear %1$s</string>
+    <string name="feature_lists_backdrops_empty">No hay imágenes para esta lista. Añade elementos para poder cambiar la imagen.</string>
+    <string name="feature_lists_change_image">Cambiar imagen</string>
+    <string name="feature_lists_selected">%1$s/%2$s seleccionados</string>
+    <string name="feature_lists_selected_media_content_desc">Medios seleccionados %1$s</string>
+</resources>

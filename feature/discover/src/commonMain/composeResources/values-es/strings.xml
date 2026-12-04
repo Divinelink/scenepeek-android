@@ -1,3 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_discover_movies_title">Descubrir películas</string>
+    <string name="feature_discover_tv_title">Descubrir series</string>
+    <string name="feature_discover_description_first">Usa los filtros para encontrar exactamente lo que buscas</string>
+    <string name="feature_discover_description_second">Filtrar por año, país, lenguaje, género y más</string>
+    <string name="feature_discover_empty_result_title">Hmm, nada coincide con tus filtros ahora mismo</string>
+    <string name="feature_discover_empty_result_description">Ajusta tus filtros para ver más resultados</string>
+    <string name="feature_discover_show_filter">Mostrar filtros</string>
+    <string name="feature_discover_user_score">Puntuación del usuario: %1$s - %2$s</string>
+    <string name="feature_discover_minimum_user_votes">Votos mínimos de usuario: %1$s</string>
+    <string name="feature_discover_empty_company_search_result">No pudimos encontrar ninguna compañía con ese nombre.</string>
+</resources>

@@ -1,3 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_add_to_account_list_login_description">Necesitas haber iniciado sesión para añadir tus listas.</string>
+    <string name="feature_add_to_account_empty_lists">No has creado ninguna lista</string>
+    <string name="feature_add_to_account_list_title">Añadir a lista</string>
+    <string name="feature_add_to_account_list_create">Crear una nueva lista</string>
+    <string name="feature_add_to_account_action_remove_from_list">Eliminar de esta lista</string>
+    <string name="feature_add_to_account_item_added_to_list_success"><![CDATA[Elemento correctamente añadido a <b>%1$s</b>]]></string>
+    <string name="feature_add_to_account_item_added_to_list_failure"><![CDATA[Elemento ya existe en <b>%1$s</b>]]></string>
+    <string name="feature_add_to_account_item_add_to_list_unexpected_failure"><![CDATA[Fallo al añadir elemento en <b>%1$s</b>]]></string>
+    <plurals name="feature_add_to_account_remove_items_confirmation">
+        <item quantity="one"><![CDATA[Eliminar <b>%1$s</b> de <b>%2$s</b>\?]]></item>
+        <item quantity="many"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>\?]]></item>
+        <item quantity="other"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>\?]]></item>
+    </plurals>
+    <string name="feature_add_to_account_remove_from_list_offline_error">No puedes eliminarlo de la lista mientras estés desconectado</string>
+    <string name="feature_add_to_account_remove_single_item_success">%1$s eliminado de %2$s</string>
+    <string name="feature_add_to_account_remove_batch_items_success">%1$s elementos eliminados de %2$s</string>
+    <string name="add_rating_description"><![CDATA[Qué opinas de <b>%1$s</b>\?]]></string>
+    <string name="clear_my_rating">Borrar mi calificación</string>
+    <string name="submit_rating_button">Enviar calificación</string>
+    <string name="must_be_logged_in_to_rate">Por favor inicia sesión para enviar tu calificación.</string>
+    <string name="rating_submitted_successfully">Calificación enviada para %1$s</string>
+    <string name="rating_deleted_successfully">Calificación borrada para %1$s</string>
+    <string name="rating_label_1">Horrible</string>
+    <string name="rating_label_2">Basura</string>
+    <string name="rating_label_3">Realmente malo</string>
+    <string name="rating_label_4">Meh</string>
+    <string name="rating_label_5">Pasable</string>
+    <string name="rating_label_6">Está bien</string>
+    <string name="rating_label_7">Bastante decente</string>
+    <string name="rating_label_8">Realmente bueno</string>
+    <string name="rating_label_9">Grandioso</string>
+    <string name="rating_label_10">Campeón</string>
+</resources>

@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="latest_version">Última versión: %1$s</string>
+    <string name="current_version">Versión actual: %1$s</string>
+    <string name="update_available_description">Para sacarle el máximo partido a la aplicación, descarga la última versión.</string>
+    <string name="update_available_title">Actualización disponible</string>
+</resources>

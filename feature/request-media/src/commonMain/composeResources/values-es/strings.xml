@@ -1,3 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_request_media_destination_server">Servidor de destino</string>
+    <string name="feature_request_media_root_folder">Carpeta raíz</string>
+    <string name="feature_request_media_quality_profile">Perfil de calidad</string>
+    <string name="feature_request_media_default">Por defecto</string>
+    <string name="feature_request_media_cancel_request_success">Solicitud cancelada con éxito</string>
+    <string name="feature_request_media_cancel_request_failure">Fallo al cancelar solicitud</string>
+    <string name="feature_request_media_update_request_success">Solicitud actualizada con éxito</string>
+    <string name="feature_request_media_update_request_failure">Fallo al actualizar solicitud</string>
+    <string name="feature_request_media_success_request">%1$s solicitado correctamente</string>
+    <string name="feature_request_media_failed_request">No se pudo solicitar %1$s</string>
+    <string name="feature_request_media_request_exists">Ya existe una solicitud para este elemento.</string>
+</resources>

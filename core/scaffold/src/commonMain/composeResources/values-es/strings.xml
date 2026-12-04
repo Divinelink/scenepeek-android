@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="home">Inicio</string>
+    <string name="search">Buscar</string>
+    <string name="profile">Perfil</string>
+    <string name="top_level_navigation_content_description_selected">Elemento de navegación inferior seleccionado %1$s</string>
+    <string name="top_level_navigation_content_description_unselected">Elemento de navegación inferior no seleccionado %1$s</string>
+</resources>
