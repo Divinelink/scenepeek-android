@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.divinelink.core.designsystem.theme.LocalDarkThemeProvider
 import com.divinelink.core.designsystem.theme.colors
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.ui.IconWrapper
@@ -27,8 +28,11 @@ import org.jetbrains.compose.resources.painterResource
 fun MediaSecondaryAction(
   modifier: Modifier = Modifier,
   containerColor: Color = Color.Unspecified,
+  active: Boolean = false,
   action: MediaActionButtonItem,
 ) {
+  val isDarkTheme = LocalDarkThemeProvider.current
+
   Card(
     modifier = modifier
       .fillMaxWidth()
@@ -38,6 +42,11 @@ fun MediaSecondaryAction(
       ),
     colors = CardDefaults.cardColors(
       containerColor = containerColor,
+      contentColor = if (!isDarkTheme && active) {
+        MaterialTheme.colorScheme.surfaceVariant
+      } else {
+        Color.Unspecified
+      },
     ),
     onClick = action.onClick,
     border = if (action.seerrMode) {

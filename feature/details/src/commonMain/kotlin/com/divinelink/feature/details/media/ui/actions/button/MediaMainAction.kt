@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import com.divinelink.core.designsystem.theme.LocalDarkThemeProvider
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.ui.IconWrapper
 import com.divinelink.core.ui.components.action.MediaActionButtonItem
@@ -27,13 +28,22 @@ fun MediaMainAction(
   modifier: Modifier = Modifier,
   action: MediaActionButtonItem,
   containerColor: Color = Color.Unspecified,
+  contentColor: Color = Color.Unspecified,
+  active: Boolean = false,
 ) {
+  val isDarkTheme = LocalDarkThemeProvider.current
+
   Card(
     modifier = modifier
       .padding(MaterialTheme.dimensions.keyline_8),
     onClick = action.onClick,
     colors = CardDefaults.cardColors(
       containerColor = containerColor,
+      contentColor = if (!isDarkTheme && active) {
+        MaterialTheme.colorScheme.surfaceVariant
+      } else {
+        contentColor
+      },
     ),
   ) {
     Column(
