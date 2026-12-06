@@ -1,0 +1,9 @@
+🎉 Update v0.42.0
+
+- Added sorting options on NextUp episodes
+- Added the ability to rate movies and shows with half increments
+- Added Nearby Devices permission to access local networks. (This is required for Seerr to work on local networks for Android 17+)
+- Added the ability to report issues on available media for Seerr users
+- Added Spanish translations
+
+We're constantly working on improvements and new features. Stay tuned for more updates!

@@ -128,4 +128,10 @@
   <string name="v67_rate_episode">- Added the ability to rate episodes when marking them as watched for TMDB logged-in users</string>
   <string name="v67_fix_inaccurate_remaining_days">- Fixes inaccurate remaining days for upcoming shows on different years from the current one</string>
   <string name="v67_fix_crash_upcoming">- Fixes a crash when opening upcoming movies and shows screen</string>
+
+  <string name="v69_next_up_sorting_options">- Added sorting options on NextUp episodes</string>
+  <string name="v69_rate_with_half_steps">- Added the ability to rate movies and shows with half increments</string>
+  <string name="v69_nearby_devices_permission">- Added Nearby Devices permission to access local networks. This is required for Seerr to work on local networks for Android 17+</string>
+  <string name="v69_seerr_report_issues">- Added the ability to report issues on available media for Seerr users</string>
+  <string name="v69_spanish_translations">- Added Spanish translations</string>
 </resources>

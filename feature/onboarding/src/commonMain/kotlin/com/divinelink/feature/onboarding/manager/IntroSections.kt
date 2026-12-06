@@ -101,6 +101,11 @@ import com.divinelink.feature.onboarding.resources.v64_watch_history
 import com.divinelink.feature.onboarding.resources.v67_fix_crash_upcoming
 import com.divinelink.feature.onboarding.resources.v67_fix_inaccurate_remaining_days
 import com.divinelink.feature.onboarding.resources.v67_rate_episode
+import com.divinelink.feature.onboarding.resources.v69_nearby_devices_permission
+import com.divinelink.feature.onboarding.resources.v69_next_up_sorting_options
+import com.divinelink.feature.onboarding.resources.v69_rate_with_half_steps
+import com.divinelink.feature.onboarding.resources.v69_seerr_report_issues
+import com.divinelink.feature.onboarding.resources.v69_spanish_translations
 import com.divinelink.feature.onboarding.resources.Res as R
 
 object IntroSections {
@@ -421,6 +426,17 @@ object IntroSections {
     IntroSection.Text(UIText.ResourceText(R.string.v67_fix_crash_upcoming)),
   )
 
+  val v69 = listOf(
+    IntroSection.Header(UIText.ResourceText(UiString.changelog)),
+    IntroSection.WhatsNew("v0.42.0"),
+    IntroSection.SecondaryHeader.Added,
+    IntroSection.Text(UIText.ResourceText(R.string.v69_next_up_sorting_options)),
+    IntroSection.Text(UIText.ResourceText(R.string.v69_rate_with_half_steps)),
+    IntroSection.Text(UIText.ResourceText(R.string.v69_nearby_devices_permission)),
+    IntroSection.Text(UIText.ResourceText(R.string.v69_seerr_report_issues)),
+    IntroSection.Text(UIText.ResourceText(R.string.v69_spanish_translations)),
+  )
+
   /**
    * A map of changelog sections keyed by version code.
    */
@@ -453,5 +469,6 @@ object IntroSections {
     61 to v61,
     64 to v64,
     67 to v67,
+    69 to v69,
   )
 }
