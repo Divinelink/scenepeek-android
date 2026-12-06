@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.LibraryAdd
 import androidx.compose.material.icons.rounded.LibraryAddCheck
 import androidx.compose.material.icons.rounded.SettingsSuggest
 import androidx.compose.material.icons.rounded.StarRate
+import com.divinelink.core.commons.extensions.formatRoundedNumber
 import com.divinelink.core.model.UIText
 import com.divinelink.core.model.details.AccountDataSection
 import com.divinelink.core.ui.IconWrapper
@@ -39,7 +40,7 @@ object MediaActionDefaults {
     label = if (rating == null) {
       UIText.ResourceText(UiString.core_ui_add_rating)
     } else {
-      UIText.StringText(rating.toInt().toString())
+      UIText.StringText(rating.formatRoundedNumber())
     },
     onClick = { action(MediaAction.AddRating) },
   )

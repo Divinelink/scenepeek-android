@@ -111,6 +111,7 @@ fun MediaActionModal(
             } else {
               Color.Unspecified
             },
+            active = accountState.watchlist,
           )
 
           MediaMainAction(
@@ -136,6 +137,7 @@ fun MediaActionModal(
             } else {
               Color.Unspecified
             },
+            active = addedShow,
           )
         }
       }
@@ -152,6 +154,7 @@ fun MediaActionModal(
             } else {
               Color.Unspecified
             },
+            active = accountState.favorite,
           )
         }
       }
