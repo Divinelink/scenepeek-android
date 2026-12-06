@@ -7,13 +7,12 @@ require 'date'
 
 module CodebergHelper
   def self.get_previous_tag
-    begin
-      tag = `git describe --tags --abbrev=0 HEAD^`.strip
-      return tag
-    rescue => e
-      UI.message("No previous tag found (this might be the first release).")
-      return nil
-    end
+    tags = `git tag --sort=-v:refname`.split("\n").map(&:strip)
+    stable = tags.select { |t| t.match?(/\Av?\d+(\.\d+)*\z/) }
+    current = `git describe --tags --abbrev=0 HEAD 2>/dev/null`.strip
+    previous = stable.find { |t| t != current }
+    UI.message("No previous stable tag found (this might be the first release).") if previous.nil?
+    previous
   end
 
   def self.fetch_merged_prs(repo_owner:, repo_name:, api_token:, from_tag: nil, to_tag: nil)
