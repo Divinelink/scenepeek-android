@@ -11,7 +11,7 @@
     <string name="feature_add_to_account_remove_from_list_offline_error">Non puoi rimuovere dall'elenco mentre sei offline</string>
     <string name="feature_add_to_account_remove_single_item_success">%1$s rimosso da %2$s</string>
     <string name="feature_add_to_account_remove_batch_items_success">%1$s elementi rimossi da %2$s</string>
-    <string name="add_rating_description"><![CDATA[Cosa ne pensi di <b>%1$s</b>\?]]></string>
+    <string name="add_rating_description"><![CDATA[Cosa ne pensi di <b>%1$s</b>?]]></string>
     <string name="clear_my_rating">Cancella la mia valutazione</string>
     <string name="submit_rating_button">Invia valutazione</string>
     <string name="must_be_logged_in_to_rate">Si prega di effettuare il login per inviare la vostra valutazione.</string>
@@ -27,9 +27,9 @@
     <string name="rating_label_9">Stupendo</string>
     <string name="rating_label_10">Campione</string>
     <plurals name="feature_add_to_account_remove_items_confirmation">
-        <item quantity="one"><![CDATA[Rimuovere <b>%1$s</b> elemento da <b>%2$s?</b>\?]]></item>
-        <item quantity="many"><![CDATA[Rimuovere <b>%1$s</b> elementi da <b>%2$s?</b>\?]]></item>
-        <item quantity="other"><![CDATA[Rimuovere <b>%1$s</b> elementi da <b>%2$s?</b>\?]]></item>
+        <item quantity="one"><![CDATA[Rimuovere <b>%1$s</b> elemento da <b>%2$s?</b>?]]></item>
+        <item quantity="many"><![CDATA[Rimuovere <b>%1$s</b> elementi da <b>%2$s?</b>?]]></item>
+        <item quantity="other"><![CDATA[Rimuovere <b>%1$s</b> elementi da <b>%2$s?</b>?]]></item>
     </plurals>
     <string name="rating_label_2">Spazzatura</string>
 </resources>

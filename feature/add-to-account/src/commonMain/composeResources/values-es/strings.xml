@@ -9,14 +9,14 @@
     <string name="feature_add_to_account_item_added_to_list_failure"><![CDATA[Elemento ya existe en <b>%1$s</b>]]></string>
     <string name="feature_add_to_account_item_add_to_list_unexpected_failure"><![CDATA[Fallo al añadir elemento en <b>%1$s</b>]]></string>
     <plurals name="feature_add_to_account_remove_items_confirmation">
-        <item quantity="one"><![CDATA[Eliminar <b>%1$s</b> de <b>%2$s</b>\?]]></item>
-        <item quantity="many"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>\?]]></item>
-        <item quantity="other"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>\?]]></item>
+        <item quantity="one"><![CDATA[Eliminar <b>%1$s</b> de <b>%2$s</b>?]]></item>
+        <item quantity="many"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>?]]></item>
+        <item quantity="other"><![CDATA[Eliminar <b>%1$s</b> elementos de <b>%2$s</b>?]]></item>
     </plurals>
     <string name="feature_add_to_account_remove_from_list_offline_error">No puedes eliminarlo de la lista mientras estés desconectado</string>
     <string name="feature_add_to_account_remove_single_item_success">%1$s eliminado de %2$s</string>
     <string name="feature_add_to_account_remove_batch_items_success">%1$s elementos eliminados de %2$s</string>
-    <string name="add_rating_description"><![CDATA[Qué opinas de <b>%1$s</b>\?]]></string>
+    <string name="add_rating_description"><![CDATA[Qué opinas de <b>%1$s</b>?]]></string>
     <string name="clear_my_rating">Borrar mi calificación</string>
     <string name="submit_rating_button">Enviar calificación</string>
     <string name="must_be_logged_in_to_rate">Por favor inicia sesión para enviar tu calificación.</string>
