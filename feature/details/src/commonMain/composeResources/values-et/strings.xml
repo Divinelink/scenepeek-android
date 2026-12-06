@@ -49,4 +49,31 @@
     <string name="feature_details_person_birthday">%1$s (%2$s aastat vana)</string>
     <string name="feature_details_information_seasons">Hooajad</string>
     <string name="feature_details_request">Päring</string>
+    <string name="feature_details_person_blank_biography">%1$s - meil pole elulugu saadaval.</string>
+    <string name="feature_details_no_movies_available">Filme pole saadaval</string>
+    <string name="feature_details_no_movies_available_desc">%1$s pole veel üheski filmis osalenud.</string>
+    <string name="feature_details_no_tv_shows_available">Telesaateid pole saadaval</string>
+    <string name="feature_details_no_tv_shows_available_desc">%1$s pole veel üheski telesaates või -sarjas osalenud.</string>
+    <string name="feature_details_no_recommendation_available">Soovitusi pole saadaval</string>
+    <string name="feature_details_no_recommendations_available_desc">%1$s - meil pole ühtegi soovitust.</string>
+    <string name="feature_details_no_reviews_available">Arvustusi pole saadaval</string>
+    <string name="feature_details_no_reviews_available_desc">%1$s - meil pole ühtegi arvustust.</string>
+    <string name="feature_details_no_seasons_available">Hooaegu pole saadaval</string>
+    <string name="feature_details_no_seasons_available_desc">%1$s - meil pole ühtegi hooaega.</string>
+    <string name="feature_details_no_cast_available">Osatäitjate teave pole saadaval</string>
+    <string name="feature_details_no_cast_available_desc">%1$s - meil pole teavet osatäitjate kohta.</string>
+    <plurals name="feature_details_information_countries">
+        <item quantity="one">Riik</item>
+        <item quantity="other">Riigid</item>
+    </plurals>
+    <string name="no_available_stream_providers">Voogedastusteenuse pakkujaid pole saadaval.</string>
+    <string name="stream">Voogedasta</string>
+    <string name="buy">Osta</string>
+    <string name="rent">Rendi</string>
+    <string name="by_justWatch">teenusepakkujalt JustWatch</string>
+    <string name="available_on">Saadaval siin</string>
+    <string name="login">Logi sisse</string>
+    <string name="feature_details_view_collection">Vaata kogu</string>
+    <string name="feature_details_part_of_collection">Osa kogust: %1$s</string>
+    <string name="feature_details_person_credits_department">Valdkond</string>
 </resources>

@@ -1,3 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="system">Sistema</string>
+    <string name="light">Claro</string>
+    <string name="dark">Oscuro</string>
+    <string name="default_theme">Por defecto</string>
+    <string name="dynamic_theme">Dinámico</string>
+    <string name="custom_theme">Personalizado</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fatal_error_fetching_details">Kunde inte ladda detaljer. Går tillbaka till föregående sida.</string>
+    <string name="general_error_message">Något gick fel.</string>
+    <string name="any">Alla</string>
+    <string name="decade">Årtionde</string>
+    <string name="single">Enstaka</string>
+    <string name="range">Omfång</string>
+    <string name="all_tab">Alla</string>
+    <string name="movie_tab">Filmer</string>
+    <string name="people_tab">Personer</string>
+    <string name="tv_tab">TV</string>
+    <string name="tv_show_tab">TV Serier</string>
+    <string name="name">Namn</string>
+    <string name="popularity">Populäritet</string>
+    <string name="revenue">Inkomst</string>
+    <string name="primary_release_date">Utgivningsdatum</string>
+    <string name="first_air_date">Sändningsdatum</string>
+    <string name="title">Titel</string>
+    <string name="vote_average">Gradering</string>
+    <string name="vote_count">Totalt antal röster</string>
+    <string name="created_at">Datum tillagt</string>
+</resources>

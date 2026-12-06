@@ -300,4 +300,10 @@
     <string name="country_palau">Palaos</string>
     <string name="country_saint_kitts_nevis">Saint-Kitts-et-Nevis</string>
     <string name="country_sao_tome_principe">Sao Tomé-et-Principe</string>
+    <string name="original_order_sorting_filter">Ordre d'ajout</string>
+    <string name="theatrical_limited">En salles (sortie limitée)</string>
+    <string name="theatrical">En salle</string>
+    <string name="progress">Progrès</string>
+    <string name="upcoming">Prochainement</string>
+    <string name="movie_g">Adapté à tout âge.</string>
 </resources>

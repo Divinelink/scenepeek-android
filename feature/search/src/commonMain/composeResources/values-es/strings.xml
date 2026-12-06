@@ -1,3 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_search__initial_title">Búsqueda</string>
+    <string name="feature_search__initial_description">Encuentra películas, series y personas.</string>
+    <string name="search__empty_result_title">Oops. No pudimos encontrar eso.</string>
+    <string name="search__empty_result_description">Prueba a buscar algo.</string>
+    <string name="recent_searches">Búsquedas recientes</string>
+    <string name="feature_search_settings_button_content_description">Botón para ir a opciones</string>
+</resources>

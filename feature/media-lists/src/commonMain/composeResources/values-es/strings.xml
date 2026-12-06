@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="empty_media_list_title">No se encontró ningún medio</string>
+    <string name="empty_media_list_description">Puedes intentar cambiar los filtros o buscar otra cosa.</string>
+    <string name="empty_collection_list_title">Tu colección está vacía</string>
+    <string name="empty_collection_list_description">Comienza a explorar y añade a tu colección para verlo aquí!</string>
+</resources>

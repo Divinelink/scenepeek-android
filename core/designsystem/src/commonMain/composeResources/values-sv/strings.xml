@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system">System</string>
+    <string name="light">Ljus</string>
+    <string name="dark">Mörkt</string>
+    <string name="default_theme">Standard</string>
+    <string name="dynamic_theme">Dynamisk</string>
+    <string name="custom_theme">Anpassat</string>
+</resources>

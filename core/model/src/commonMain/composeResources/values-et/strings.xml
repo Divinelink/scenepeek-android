@@ -320,4 +320,10 @@
     <string name="history">Ajalugu</string>
     <string name="upcoming">Õige pea</string>
     <string name="on_hold">Ootel</string>
+    <string name="needs_local_access_to_sync_with_seerr">ScenePeek vajab juurdepääsu kohalikule võrgule, et sünkroonida andmeid sinu Seerr-serveriga. Ilma selle õiguseta ei saa rakendus ühendust luua.</string>
+    <string name="video">Video</string>
+    <string name="audio">Heli</string>
+    <string name="subtitle">Subtiitrid</string>
+    <string name="other">Muud</string>
+    <string name="recently_watched">Hiljuti vaadatud</string>
 </resources>

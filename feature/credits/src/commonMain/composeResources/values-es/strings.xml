@@ -1,3 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    </resources>
+    <string name="feature_credits_cast_and_crew_title">Elenco y equipo</string>
+    <string name="feature_credits_cast">Elenco (%1$s)</string>
+    <string name="feature_credits_crew">Equipo (%1$s)</string>
+    <string name="feature_credits_cast_missing">No hay información disponible sobre el elenco</string>
+    <string name="feature_credits_crew_missing">No hay información disponible sobre el reparto</string>
+</resources>
