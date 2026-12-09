@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1B17144B3587DF059FB86B07 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B171FB9733F954E09DDFA86 /* SceneDelegate.swift */; };
 		448564E82CF372F0003CA801 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 448564E72CF372F0003CA801 /* libsqlite3.tbd */; };
 		44A267B72ED5E95C00D1E0A7 /* iosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44A267B62ED5E95C00D1E0A7 /* iosApp.swift */; };
 		9271BA6C85D512B5B77EE056 /* Secret.xcconfig.template in Resources */ = {isa = PBXBuildFile; fileRef = 9271B75F3782AD1EEE7038C1 /* Secret.xcconfig.template */; };
@@ -15,6 +16,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1B171FB9733F954E09DDFA86 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		448564E72CF372F0003CA801 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		448F9F732ED111360003601F /* Secret.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secret.xcconfig; sourceTree = "<group>"; };
 		44A267B62ED5E95C00D1E0A7 /* iosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iosApp.swift; sourceTree = "<group>"; };
@@ -69,6 +71,7 @@
 				44A267B62ED5E95C00D1E0A7 /* iosApp.swift */,
 				A93A953E29CC810D00F8E227 /* Assets.xcassets */,
 				A93A954029CC810D00F8E227 /* Preview Content */,
+				1B171FB9733F954E09DDFA86 /* SceneDelegate.swift */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -92,9 +95,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A93A953629CC810C00F8E227 /* iosApp */ = {
+		A93A953629CC810C00F8E227 /* ScenePeek */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A93A954529CC810D00F8E227 /* Build configuration list for PBXNativeTarget "iosApp" */;
+			buildConfigurationList = A93A954529CC810D00F8E227 /* Build configuration list for PBXNativeTarget "ScenePeek" */;
 			buildPhases = (
 				A9D80A052AAB5CDE006C8738 /* ShellScript */,
 				A93A953329CC810C00F8E227 /* Sources */,
@@ -137,7 +140,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A93A953629CC810C00F8E227 /* iosApp */,
+				A93A953629CC810C00F8E227 /* ScenePeek */,
 			);
 		};
 /* End PBXProject section */
@@ -181,6 +184,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				44A267B72ED5E95C00D1E0A7 /* iosApp.swift in Sources */,
+				1B17144B3587DF059FB86B07 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -310,7 +314,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 71;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = 6NU6XQB8GP;
 				ENABLE_PREVIEWS = YES;
@@ -341,7 +345,7 @@
 				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 69;
+				CURRENT_PROJECT_VERSION = 71;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = 6NU6XQB8GP;
 				ENABLE_PREVIEWS = YES;
@@ -374,7 +378,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A93A954529CC810D00F8E227 /* Build configuration list for PBXNativeTarget "iosApp" */ = {
+		A93A954529CC810D00F8E227 /* Build configuration list for PBXNativeTarget "ScenePeek" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A93A954629CC810D00F8E227 /* Debug */,
