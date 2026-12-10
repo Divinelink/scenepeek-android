@@ -35,7 +35,6 @@ fun AllRatingsModalBottomSheet(
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Previews
 @Composable
 private fun AllRatingsModalBottomSheetPreview(

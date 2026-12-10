@@ -3,7 +3,6 @@ package com.divinelink.core.scaffold
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,7 +35,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private const val NETWORK_STATUS_ANIMATION_DURATION = 4000L
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScenePeekApp(
   state: ScenePeekAppState,

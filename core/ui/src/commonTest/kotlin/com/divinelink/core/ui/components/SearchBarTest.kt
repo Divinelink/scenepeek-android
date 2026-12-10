@@ -1,6 +1,5 @@
 package com.divinelink.core.ui.components
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -13,7 +12,6 @@ import com.divinelink.core.ui.resources.core_ui_toolbar_search_placeholder
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 
-@OptIn(ExperimentalMaterial3Api::class)
 class SearchBarTest : ComposeTest() {
 
   @Test
