@@ -95,7 +95,7 @@ fun AnimatedVisibilityScope.SeasonScreen(
           DropdownMenuButton(
             color = textColor,
             screenType = ScreenType.Season(
-              id = uiState.season?.id ?: -1,
+              id = uiState.showId,
               name = uiState.title,
               seasonNumber = uiState.season?.seasonNumber ?: -1,
             ),
