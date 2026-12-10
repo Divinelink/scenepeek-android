@@ -84,7 +84,7 @@ class IntroViewModel(
 
   private fun fetchAccountJob() {
     viewModelScope.launch {
-      getAccountDetailsUseCase.invoke(Unit).collect { result ->
+      getAccountDetailsUseCase.invoke(false).collect { result ->
         result.onSuccess {
           _uiState.update { uiState ->
             uiState.copy(

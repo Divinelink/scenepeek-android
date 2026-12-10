@@ -5,8 +5,6 @@ import com.divinelink.core.commons.domain.DispatcherProvider
 import com.divinelink.core.commons.domain.UseCase
 import com.divinelink.core.data.auth.AuthRepository
 import com.divinelink.core.data.session.repository.SessionRepository
-import com.divinelink.core.domain.session.TMDB_AUTH_DELAY
-import kotlinx.coroutines.delay
 
 class CreateRequestTokenUseCase(
   private val repository: SessionRepository,
@@ -24,9 +22,6 @@ class CreateRequestTokenUseCase(
 
         result.token
       }
-
-    // Wait for 3 seconds to ensure the token is created properly
-    delay(TMDB_AUTH_DELAY)
 
     return result.data.token
   }

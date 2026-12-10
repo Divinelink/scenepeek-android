@@ -18,41 +18,47 @@ class GetAccountDetailsUseCase(
   private val authRepository: AuthRepository,
   private val storage: SessionStorage,
   val dispatcher: DispatcherProvider,
-) : FlowUseCase<Unit, TMDBAccount>(dispatcher.default) {
+) : FlowUseCase<Boolean, TMDBAccount>(dispatcher.default) {
 
-  override fun execute(parameters: Unit): Flow<Result<TMDBAccount>> = channelFlow {
+  /**
+   * @param parameters is used to determine whether to fetch account details or not.
+   */
+  override fun execute(parameters: Boolean): Flow<Result<TMDBAccount>> = channelFlow {
     launch(dispatcher.default) {
       authRepository
         .tmdbAccount
         .distinctUntilChanged()
         .collect { accountDetails ->
-          if (accountDetails != null) {
+          if (accountDetails == null) {
+            send(Result.success(TMDBAccount.Anonymous))
+          } else {
             send(Result.success(TMDBAccount.LoggedIn(accountDetails)))
           }
         }
     }
 
-    launch(dispatcher.default) {
-      storage.sessionFlow.collect { session ->
-        send(Result.success(TMDBAccount.Loading))
-        if (session == null) {
-          send(Result.failure(SessionException.Unauthenticated()))
-          authRepository.clearTMDBSession()
-        } else {
-          repository.getAccountDetails(session.sessionId).fold(
-            onSuccess = { details ->
-              authRepository.setTMDBAccount(details)
-              send(Result.success(TMDBAccount.LoggedIn(details)))
-            },
-            onFailure = {
-              if (it is AppException.Unauthorized) {
-                authRepository.clearTMDBSession()
-                send(Result.failure(SessionException.Unauthenticated()))
-              } else {
-                send(Result.failure(it))
-              }
-            },
-          )
+    if (parameters) {
+      launch(dispatcher.default) {
+        storage.sessionFlow.collect { session ->
+          send(Result.success(TMDBAccount.Loading))
+          if (session == null) {
+            send(Result.failure(SessionException.Unauthenticated()))
+          } else {
+            repository.getAccountDetails(session.sessionId).fold(
+              onSuccess = { details ->
+                authRepository.setTMDBAccount(details)
+                send(Result.success(TMDBAccount.LoggedIn(details)))
+              },
+              onFailure = {
+                if (it is AppException.Unauthorized) {
+                  authRepository.clearTMDBSession()
+                  send(Result.failure(SessionException.Unauthenticated()))
+                } else {
+                  send(Result.failure(it))
+                }
+              },
+            )
+          }
         }
       }
     }
