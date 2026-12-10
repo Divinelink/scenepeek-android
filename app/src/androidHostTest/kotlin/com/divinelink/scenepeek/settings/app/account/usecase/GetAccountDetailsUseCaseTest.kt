@@ -49,10 +49,8 @@ class GetAccountDetailsUseCaseTest {
     )
     authRepository.mockTMDBAccount(null)
 
-    useCase.invoke(Unit).test {
-//      awaitItem().toString() shouldBe Result.failure<Exception>(
-//        SessionException.Unauthenticated(),
-//      ).toString()
+    useCase.invoke(true).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
 
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
 
@@ -82,7 +80,9 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
+
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
 
       awaitItem().toString() shouldBe Result.failure<Exception>(
@@ -107,7 +107,9 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
+
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
 
       awaitItem().toString() shouldBe Result.failure<Exception>(
@@ -134,7 +136,9 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
+
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
 
       awaitItem().toString() shouldBe Result.failure<Exception>(
@@ -161,7 +165,9 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
+
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
 
       awaitItem().toString() shouldBe Result.failure<Exception>(
@@ -189,7 +195,7 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
       awaitItem() shouldBe Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman()))
 
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
@@ -218,7 +224,7 @@ class GetAccountDetailsUseCaseTest {
       dispatcher = testDispatcher,
     )
 
-    useCase.invoke(Unit).test {
+    useCase.invoke(true).test {
       awaitItem() shouldBe Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman()))
 
       awaitItem() shouldBe Result.success(TMDBAccount.Loading)
@@ -228,6 +234,45 @@ class GetAccountDetailsUseCaseTest {
       ).toString()
 
       authRepository.verifyClearTMDBSessionInvoked()
+    }
+  }
+
+  @Test
+  fun `test getAccountDetails with false parameter does not fetch remote account`() = runTest {
+    authRepository.mockTMDBAccount(AccountDetailsFactory.Pinkman())
+    val sessionStorage = SessionStorageFactory.full()
+
+    val useCase = GetAccountDetailsUseCase(
+      storage = sessionStorage,
+      repository = repository.mock,
+      authRepository = authRepository.mock,
+      dispatcher = testDispatcher,
+    )
+
+    useCase.invoke(false).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman()))
+
+      awaitComplete()
+    }
+  }
+
+  @Test
+  fun `test getAccountDetails with false parameter and not logged in`() = runTest {
+    authRepository.mockTMDBAccount(null)
+
+    val sessionStorage = SessionStorageFactory.full()
+
+    val useCase = GetAccountDetailsUseCase(
+      storage = sessionStorage,
+      repository = repository.mock,
+      authRepository = authRepository.mock,
+      dispatcher = testDispatcher,
+    )
+
+    useCase.invoke(false).test {
+      awaitItem() shouldBe Result.success(TMDBAccount.Anonymous)
+
+      awaitComplete()
     }
   }
 }
