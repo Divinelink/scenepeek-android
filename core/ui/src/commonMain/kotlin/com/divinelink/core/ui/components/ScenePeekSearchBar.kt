@@ -79,7 +79,6 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Duration.Companion.milliseconds
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScenePeekSearchBar(
   modifier: Modifier = Modifier,
@@ -348,7 +347,6 @@ enum class ToolbarState {
   Unfocused,
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Previews
 private fun SearchBarPreview() {
@@ -380,7 +378,6 @@ private fun FocusedSearchBarPreview() {
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 @Previews
 private fun FilledSearchBarPreview() {

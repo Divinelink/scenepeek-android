@@ -13,6 +13,7 @@ import com.divinelink.core.model.media.MediaItem
 import com.divinelink.core.navigation.Navigator
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.repository.TestTrackRepository
+import com.divinelink.core.testing.usecase.FakeGetAccountDetailsUseCase
 import com.divinelink.core.testing.usecase.FakeGetJellyseerrDetailsUseCase
 import com.divinelink.core.testing.usecase.TestBackupManager
 import com.divinelink.core.testing.usecase.TestCreateSessionUseCase
@@ -33,6 +34,7 @@ class MainViewModelRobot {
   private val createSessionUseCase = TestCreateSessionUseCase()
   private val findByIdUseCase = TestFindByIdUseCase()
   private val getJellyseerrProfileUseCase = FakeGetJellyseerrDetailsUseCase()
+  private val getAccountDetailsUseCase = FakeGetAccountDetailsUseCase()
   private val testBackupManager = TestBackupManager()
   private val trackRepository = TestTrackRepository()
 
@@ -40,6 +42,7 @@ class MainViewModelRobot {
     viewModel = MainViewModel(
       createSessionUseCase = createSessionUseCase.mock,
       findByIdUseCase = findByIdUseCase.mock,
+      getAccountDetailsUseCase = getAccountDetailsUseCase.mock,
       getJellyseerrProfileUseCase = getJellyseerrProfileUseCase.mock,
       networkMonitor = TestNetworkMonitor(),
       onboardingManager = TestOnboardingManager(),

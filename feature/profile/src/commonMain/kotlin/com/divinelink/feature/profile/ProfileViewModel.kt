@@ -38,7 +38,7 @@ class ProfileViewModel(
 
   private fun fetchAccountDetails() {
     viewModelScope.launch {
-      getAccountDetailsUseCase.invoke(Unit).collect { result ->
+      getAccountDetailsUseCase.invoke(false).collect { result ->
         result
           .onSuccess { account ->
             _uiState.update {

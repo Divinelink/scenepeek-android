@@ -5,9 +5,6 @@ import com.divinelink.core.commons.domain.UseCase
 import com.divinelink.core.data.auth.AuthRepository
 import com.divinelink.core.data.session.repository.SessionRepository
 import com.divinelink.core.datastore.SessionStorage
-import kotlinx.coroutines.delay
-
-const val TMDB_AUTH_DELAY = 3000L // 3 seconds
 
 class CreateSessionUseCase(
   private val repository: SessionRepository,
@@ -33,9 +30,6 @@ class CreateSessionUseCase(
               sessionId = session.id,
               accessToken = accessToken,
             )
-
-            // There's a delay to make sure the session is properly created before proceeding
-            delay(TMDB_AUTH_DELAY)
 
             repository.clearRequestToken()
           },

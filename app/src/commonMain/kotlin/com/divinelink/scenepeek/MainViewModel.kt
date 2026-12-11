@@ -12,6 +12,7 @@ import com.divinelink.core.data.preferences.PreferencesRepository
 import com.divinelink.core.data.track.TrackRepository
 import com.divinelink.core.domain.BackupManager
 import com.divinelink.core.domain.FindByIdUseCase
+import com.divinelink.core.domain.GetAccountDetailsUseCase
 import com.divinelink.core.domain.LocaleManager
 import com.divinelink.core.domain.jellyseerr.GetJellyseerrProfileUseCase
 import com.divinelink.core.domain.onboarding.OnboardingManager
@@ -30,6 +31,7 @@ import com.divinelink.core.ui.MainUiEvent
 import com.divinelink.core.ui.MainUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
@@ -42,6 +44,7 @@ class MainViewModel(
   private val createSessionUseCase: CreateSessionUseCase,
   private val findByIdUseCase: FindByIdUseCase,
   private val getJellyseerrProfileUseCase: GetJellyseerrProfileUseCase,
+  private val getAccountDetailsUseCase: GetAccountDetailsUseCase,
   private val trackRepository: TrackRepository,
   val networkMonitor: NetworkMonitor,
   val onboardingManager: OnboardingManager,
@@ -103,6 +106,12 @@ class MainViewModel(
         }
       }
       .launchIn(viewModelScope)
+
+    viewModelScope.launch {
+      getAccountDetailsUseCase
+        .invoke(true)
+        .collect()
+    }
   }
 
   private fun updateUiEvent(event: MainUiEvent) {

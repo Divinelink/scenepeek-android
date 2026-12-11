@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,7 +25,6 @@ import com.divinelink.feature.awards.popular.AwardsViewModel
 import org.koin.compose.viewmodel.koinViewModel
 import com.divinelink.core.model.resources.Res as ModelRes
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnimatedVisibilityScope.AwardsScreen(
   onNavigate: (Navigation) -> Unit,

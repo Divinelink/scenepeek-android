@@ -3,6 +3,7 @@ package com.divinelink.core.network.session.service
 import com.divinelink.core.network.Routes
 import com.divinelink.core.network.client.AuthTMDbClient
 import com.divinelink.core.network.client.TMDbClient
+import com.divinelink.core.network.runCatchingWithNetworkRetry
 import com.divinelink.core.network.session.model.AccessTokenBodyRequest
 import com.divinelink.core.network.session.model.AccountDetailsResponseApi
 import com.divinelink.core.network.session.model.CreateRequestTokenResponseApi
@@ -19,40 +20,43 @@ class ProdSessionService(
   private val authTMDBClient: AuthTMDbClient,
 ) : SessionService {
 
-  override suspend fun createRequestToken(): Result<CreateRequestTokenResponseApi> {
-    val url = buildCreateRequestTokenUrl()
+  override suspend fun createRequestToken(): Result<CreateRequestTokenResponseApi> =
+    runCatchingWithNetworkRetry {
+      val url = buildCreateRequestTokenUrl()
 
-    val response = restClient.post<CreateRequestTokenRequest, CreateRequestTokenResponseApi>(
-      body = CreateRequestTokenRequest(
-        redirectTo = Routes.TMDb.AUTH_REDIRECT_URL,
-      ),
-      url = url,
-    )
-    return Result.success(response)
-  }
+      val response = restClient.post<CreateRequestTokenRequest, CreateRequestTokenResponseApi>(
+        body = CreateRequestTokenRequest(
+          redirectTo = Routes.TMDb.AUTH_REDIRECT_URL,
+        ),
+        url = url,
+      )
+      return Result.success(response)
+    }
 
-  override suspend fun createAccessToken(requestToken: String): Result<CreateAccessTokenResponse> {
-    val url = buildAccessTokenUrl()
+  override suspend fun createAccessToken(requestToken: String): Result<CreateAccessTokenResponse> =
+    runCatchingWithNetworkRetry {
+      val url = buildAccessTokenUrl()
 
-    val response = restClient.post<CreateAccessTokenRequest, CreateAccessTokenResponse>(
-      body = CreateAccessTokenRequest(
-        requestToken = requestToken,
-      ),
-      url = url,
-    )
-    return Result.success(response)
-  }
+      val response = restClient.post<CreateAccessTokenRequest, CreateAccessTokenResponse>(
+        body = CreateAccessTokenRequest(
+          requestToken = requestToken,
+        ),
+        url = url,
+      )
+      return Result.success(response)
+    }
 
-  override suspend fun createSession(accessToken: String): Result<CreateSessionResponseApi> {
-    val url = "${restClient.tmdbUrl}/authentication/session/convert/4"
+  override suspend fun createSession(accessToken: String): Result<CreateSessionResponseApi> =
+    runCatchingWithNetworkRetry {
+      val url = "${restClient.tmdbUrl}/authentication/session/convert/4"
 
-    val response = restClient.post<AccessTokenBodyRequest, CreateSessionResponseApi>(
-      url = url,
-      body = AccessTokenBodyRequest(accessToken),
-    )
+      val response = restClient.post<AccessTokenBodyRequest, CreateSessionResponseApi>(
+        url = url,
+        body = AccessTokenBodyRequest(accessToken),
+      )
 
-    return Result.success(response)
-  }
+      return Result.success(response)
+    }
 
   override suspend fun logout(accessToken: String): Result<DeleteSessionResponseApi> {
     val url = buildAccessTokenUrl()
@@ -65,11 +69,12 @@ class ProdSessionService(
     }
   }
 
-  override suspend fun getAccountDetails(sessionId: String): Result<AccountDetailsResponseApi> {
-    val url = "${authTMDBClient.tmdbUrl}/account"
+  override suspend fun getAccountDetails(sessionId: String): Result<AccountDetailsResponseApi> =
+    runCatchingWithNetworkRetry {
+      val url = "${authTMDBClient.tmdbUrl}/account"
 
-    return runCatching {
-      authTMDBClient.get<AccountDetailsResponseApi>(url = url)
+      return runCatching {
+        authTMDBClient.get<AccountDetailsResponseApi>(url = url)
+      }
     }
-  }
 }

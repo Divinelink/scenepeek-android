@@ -11,6 +11,7 @@ import com.divinelink.core.ui.snackbar.SnackbarMessage
 data class SeasonUiState(
   val backdropPath: String?,
   val title: String,
+  val showId: Long,
   val season: Season?,
   val tabs: Set<Tab>,
   val selectedTab: Int,
@@ -22,6 +23,7 @@ data class SeasonUiState(
     fun initial(route: Navigation.SeasonRoute) = SeasonUiState(
       backdropPath = route.backdropPath,
       title = route.title,
+      showId = route.showId,
       season = null,
       selectedTab = 0,
       tabs = SeasonTab.entries,

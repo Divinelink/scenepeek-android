@@ -39,7 +39,6 @@ import com.divinelink.core.ui.menu.DropdownMenuButton
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PersonScreen(
   route: Navigation.PersonRoute,

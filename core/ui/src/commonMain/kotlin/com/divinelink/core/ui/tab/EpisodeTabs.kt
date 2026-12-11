@@ -1,7 +1,6 @@
 package com.divinelink.core.ui.tab
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Surface
@@ -20,7 +19,6 @@ import com.divinelink.core.ui.composition.PreviewLocalProvider
 import com.divinelink.core.ui.extension.format
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EpisodeTabs(
   modifier: Modifier = Modifier,
