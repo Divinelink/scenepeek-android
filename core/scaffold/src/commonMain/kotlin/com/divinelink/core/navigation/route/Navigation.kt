@@ -129,15 +129,11 @@ sealed interface Navigation : NavKey {
   @Serializable
   data object TMDBAuthRoute : Navigation
 
-  @ConsistentCopyVisibility
   @Serializable
-  data class UserDataRoute private constructor(val section: String) : Navigation {
-    constructor(
-      section: UserDataSection,
-    ) : this(
-      section = section.value,
-    )
-  }
+  data class UserDataRoute(
+    val section: UserDataSection,
+    val mediaType: MediaType,
+  ) : Navigation
 
   @Serializable
   data class AddToListRoute(

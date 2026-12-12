@@ -33,10 +33,12 @@ import com.divinelink.core.ui.Previews
 import com.divinelink.core.ui.TestTags
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.components.NavigateUpButton
+import com.divinelink.core.ui.composition.PreviewLocalProvider
 import com.divinelink.core.ui.resources.core_ui_login
 import com.divinelink.core.ui.resources.core_ui_section_favorites
 import com.divinelink.core.ui.resources.core_ui_section_ratings
 import com.divinelink.core.ui.resources.core_ui_section_watchlist
+import com.divinelink.feature.user.data.section.UserDataSectionViewModel
 import com.divinelink.feature.user.data.ui.provider.UserDataUiStateParameterProvider
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -46,19 +48,18 @@ import org.koin.core.parameter.parametersOf
 fun AnimatedVisibilityScope.UserDataScreen(
   route: Navigation.UserDataRoute,
   onNavigate: (Navigation) -> Unit,
-  viewModel: UserDataViewModel = koinViewModel { parametersOf(route) },
+  viewModel: UserDataSectionViewModel = koinViewModel { parametersOf(route) },
   switchViewButtonViewModel: SwitchViewButtonViewModel = koinViewModel(),
 ) {
+  val state by viewModel.uiState.collectAsStateWithLifecycle()
   val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
   val topAppBarColor = TopAppBarDefaults.topAppBarColors(
     scrolledContainerColor = MaterialTheme.colorScheme.surface,
   )
 
-  val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
   val title by remember {
     mutableStateOf(
-      when (uiState.section) {
+      when (state.section) {
         UserDataSection.Watchlist -> UiString.core_ui_section_watchlist
         UserDataSection.Ratings -> UiString.core_ui_section_ratings
         UserDataSection.Favorites -> UiString.core_ui_section_favorites
@@ -85,20 +86,14 @@ fun AnimatedVisibilityScope.UserDataScreen(
       )
     },
     floatingActionButton = {
-      uiState.forms.values.elementAt(uiState.selectedTabIndex).let {
-        when (it) {
-          is UserDataForm.Error.Unauthenticated -> {
-            ScaffoldFab(
-              icon = Icons.Default.AccountCircle,
-              text = stringResource(UiString.core_ui_login),
-              expanded = true,
-              onClick = { onNavigate(Navigation.TMDBAuthRoute) },
-            )
-          }
-          else -> {
-            // No FAB needed for other states
-          }
-        }
+      when (state.error) {
+        UserDataForm.Error.Unauthenticated -> ScaffoldFab(
+          icon = Icons.Default.AccountCircle,
+          text = stringResource(UiString.core_ui_login),
+          expanded = true,
+          onClick = { onNavigate(Navigation.TMDBAuthRoute) },
+        )
+        else -> Unit
       }
     },
     navigationRail = {
@@ -112,33 +107,12 @@ fun AnimatedVisibilityScope.UserDataScreen(
         Spacer(modifier = Modifier.padding(top = paddingValues.calculateTopPadding()))
 
         UserDataScreenContent(
-          uiState = uiState,
+          state = state,
           onNavigate = onNavigate,
-          onRefresh = viewModel::onRefresh,
-          onLoadMore = viewModel::onLoadMore,
-          onTabSelected = viewModel::onTabSelected,
+          onTabSelected = viewModel::onSelectTab,
           onSwitchPreferences = switchViewButtonViewModel::onAction,
         )
       }
     },
   )
-}
-
-@Composable
-@Previews
-fun UserDataScreenContentPreview(
-  @PreviewParameter(UserDataUiStateParameterProvider::class) uiState: UserDataUiState,
-) {
-  AppTheme {
-    Surface {
-      UserDataScreenContent(
-        uiState = uiState,
-        onRefresh = {},
-        onLoadMore = {},
-        onTabSelected = {},
-        onNavigate = {},
-        onSwitchPreferences = {},
-      )
-    }
-  }
 }
