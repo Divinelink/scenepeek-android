@@ -1,7 +1,6 @@
 package com.divinelink.feature.user.data.section
 
 import androidx.compose.runtime.Immutable
-import com.divinelink.core.model.details.media.DetailSection
 import com.divinelink.core.model.tab.MediaTab
 import com.divinelink.core.model.user.data.UserDataSection
 import com.divinelink.feature.user.data.UserDataForm

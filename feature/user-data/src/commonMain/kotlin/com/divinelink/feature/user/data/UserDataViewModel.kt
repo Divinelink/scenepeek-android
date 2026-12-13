@@ -54,19 +54,20 @@ class UserDataViewModel(
           when (result.data) {
             TMDBAccount.Anonymous -> updateUiOnFailure(SessionException.Unauthenticated())
             TMDBAccount.Loading -> setLoading()
-            is TMDBAccount.LoggedIn -> preferencesRepository
-              .uiPreferences
-              .mapNotNull { it.sortOption[SortableSection.UserData] }
-              .distinctUntilChanged()
-              .onEach { sortOption ->
-                _uiState.update { uiState -> uiState.copy(sortOption = sortOption) }
-                resetPages()
-                fetchUserData(
-                  section = route.section,
-                  refresh = true,
-                )
-              }
-              .launchIn(viewModelScope)
+            is TMDBAccount.LoggedIn ->
+              preferencesRepository
+                .uiPreferences
+                .mapNotNull { it.sortOption[SortableSection.UserData] }
+                .distinctUntilChanged()
+                .onEach { sortOption ->
+                  _uiState.update { uiState -> uiState.copy(sortOption = sortOption) }
+                  resetPages()
+                  fetchUserData(
+                    section = route.section,
+                    refresh = true,
+                  )
+                }
+                .launchIn(viewModelScope)
           }
         }.onFailure { throwable ->
           updateUiOnFailure(throwable)

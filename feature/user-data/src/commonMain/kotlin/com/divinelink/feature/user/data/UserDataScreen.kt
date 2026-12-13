@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -18,9 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.divinelink.core.designsystem.theme.AppTheme
 import com.divinelink.core.domain.components.SwitchViewButtonViewModel
 import com.divinelink.core.model.user.data.UserDataSection
 import com.divinelink.core.navigation.route.Navigation
@@ -29,17 +26,14 @@ import com.divinelink.core.scaffold.PersistentNavigationRail
 import com.divinelink.core.scaffold.PersistentScaffold
 import com.divinelink.core.scaffold.ScaffoldFab
 import com.divinelink.core.scaffold.rememberScaffoldState
-import com.divinelink.core.ui.Previews
 import com.divinelink.core.ui.TestTags
 import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.components.NavigateUpButton
-import com.divinelink.core.ui.composition.PreviewLocalProvider
 import com.divinelink.core.ui.resources.core_ui_login
 import com.divinelink.core.ui.resources.core_ui_section_favorites
 import com.divinelink.core.ui.resources.core_ui_section_ratings
 import com.divinelink.core.ui.resources.core_ui_section_watchlist
 import com.divinelink.feature.user.data.section.UserDataSectionViewModel
-import com.divinelink.feature.user.data.ui.provider.UserDataUiStateParameterProvider
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf

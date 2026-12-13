@@ -69,7 +69,7 @@ class ProfileScreenTest : ComposeTest() {
         viewModel = viewModel,
         onNavigate = {
           if (it is Navigation.UserDataRoute) {
-            userDataSection = UserDataSection.from(it.section)
+            userDataSection = it.section
           }
         },
       )
@@ -93,7 +93,7 @@ class ProfileScreenTest : ComposeTest() {
         viewModel = viewModel,
         onNavigate = {
           if (it is Navigation.UserDataRoute) {
-            userDataSection = UserDataSection.from(it.section)
+            userDataSection = it.section
           }
         },
       )

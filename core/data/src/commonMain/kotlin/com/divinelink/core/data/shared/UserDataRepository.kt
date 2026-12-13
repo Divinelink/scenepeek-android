@@ -8,28 +8,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-data class UserDataState(
-  val mediaSizes: Map<UserDataSection, Map<MediaTab, Int?>>,
-  val authError: Boolean,
-) {
-  companion object {
-    val initial = UserDataState(
-      mediaSizes = UserDataSection.entries.associateWith {
-        mapOf(
-          MediaTab.Movie to null,
-          MediaTab.TV to null,
-        )
-      },
-      authError = false,
-    )
-  }
-}
-
 class UserDataRepository {
   private val _state = MutableStateFlow(UserDataState.initial)
   val state: StateFlow<UserDataState> = _state.asStateFlow()
 
-  fun setMediaSize(section: UserDataSection, mediaType: MediaType, size: Int) {
+  fun setMediaSize(
+    section: UserDataSection,
+    mediaType: MediaType,
+    size: Int,
+  ) {
     val mediaTab = when (mediaType) {
       MediaType.TV -> MediaTab.TV
       MediaType.MOVIE -> MediaTab.Movie
@@ -55,5 +42,22 @@ class UserDataRepository {
 
   fun clear() {
     _state.update { UserDataState.initial }
+  }
+}
+
+data class UserDataState(
+  val mediaSizes: Map<UserDataSection, Map<MediaTab, Int?>>,
+  val authError: Boolean,
+) {
+  companion object {
+    val initial = UserDataState(
+      mediaSizes = UserDataSection.entries.associateWith {
+        mapOf(
+          MediaTab.Movie to null,
+          MediaTab.TV to null,
+        )
+      },
+      authError = false,
+    )
   }
 }

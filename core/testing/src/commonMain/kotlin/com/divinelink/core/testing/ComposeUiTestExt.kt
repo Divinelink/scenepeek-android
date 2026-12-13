@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.divinelink.core.fixtures.core.commons.PreviewClockProvider
@@ -24,12 +23,10 @@ import com.divinelink.core.ui.composition.PreviewLocalProvider
 import org.koin.compose.KoinApplication
 import org.koin.dsl.KoinConfiguration
 
-@OptIn(ExperimentalTestApi::class)
 fun uiTest(test: suspend ComposeUiTest.() -> Unit) = runComposeUiTest {
   test()
 }
 
-@OptIn(ExperimentalTestApi::class)
 fun ComposeUiTest.setContentWithTheme(content: @Composable () -> Unit) {
   setContent {
     InitPreviewContextConfiguration()
