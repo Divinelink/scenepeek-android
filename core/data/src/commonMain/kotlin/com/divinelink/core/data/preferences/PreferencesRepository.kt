@@ -10,8 +10,10 @@ import com.divinelink.core.model.home.MediaListSection
 import com.divinelink.core.model.locale.AppLanguage
 import com.divinelink.core.model.locale.Country
 import com.divinelink.core.model.locale.Language
+import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
 import com.divinelink.core.model.preferences.DetailPreferences
+import com.divinelink.core.model.preferences.ProxySettings
 import com.divinelink.core.model.sort.SortBy
 import com.divinelink.core.model.sort.SortOption
 import com.divinelink.core.model.ui.ExpandableSection
@@ -31,6 +33,8 @@ interface PreferencesRepository {
   val detailPreferences: Flow<DetailPreferences>
 
   val homeSections: Flow<HomeSectionsConfig>
+
+  val proxySettings: Flow<ProxySettings>
 
   fun listSortOption(listId: Int): Flow<SortOption?>
 
@@ -64,4 +68,8 @@ interface PreferencesRepository {
 
   suspend fun toggleHomeSectionVisibility(section: MediaListSection.Home)
   suspend fun updateHomeSectionsOrder(sections: List<MediaListSection.Home>)
+
+  suspend fun setProxyType(proxyType: ProxyType)
+  suspend fun setProxyHost(host: String)
+  suspend fun setProxyPort(port: Int)
 }

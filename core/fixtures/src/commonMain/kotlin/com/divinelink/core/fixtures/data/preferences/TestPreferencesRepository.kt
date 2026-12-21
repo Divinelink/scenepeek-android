@@ -9,8 +9,10 @@ import com.divinelink.core.model.home.MediaListSection
 import com.divinelink.core.model.locale.AppLanguage
 import com.divinelink.core.model.locale.Country
 import com.divinelink.core.model.locale.Language
+import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
 import com.divinelink.core.model.preferences.DetailPreferences
+import com.divinelink.core.model.preferences.ProxySettings
 import com.divinelink.core.model.sort.SortBy
 import com.divinelink.core.model.sort.SortOption
 import com.divinelink.core.model.sort.other
@@ -29,6 +31,7 @@ class TestPreferencesRepository(
   detailPreferences: DetailPreferences = DetailPreferences.initial,
   appSettings: AppSettings = AppSettings.initial,
   homeSections: HomeSectionsConfig = HomeSectionsConfig.initial,
+  proxySettings: ProxySettings = ProxySettings.initial,
 ) : PreferencesRepository {
 
   private val _uiPreferences = MutableStateFlow(uiPreferences)
@@ -45,6 +48,9 @@ class TestPreferencesRepository(
 
   private val _appSettings = MutableStateFlow(appSettings)
   override val appSettings: Flow<AppSettings> = _appSettings
+
+  private val _proxySettings = MutableStateFlow(proxySettings)
+  override val proxySettings: Flow<ProxySettings> = _proxySettings
 
   override suspend fun switchViewMode(section: ViewableSection) {
     val currentViewMode = _uiPreferences.value.viewModes[section]
@@ -209,4 +215,22 @@ class TestPreferencesRepository(
     _uiPreferences.map { preferences ->
       preferences.sortOption[section] ?: SortOption.default(section.sortContext)
     }
+
+  override suspend fun setProxyType(proxyType: ProxyType) {
+    _proxySettings.value = _proxySettings.value.copy(
+      type = proxyType,
+    )
+  }
+
+  override suspend fun setProxyHost(host: String) {
+    _proxySettings.value = _proxySettings.value.copy(
+      host = host,
+    )
+  }
+
+  override suspend fun setProxyPort(port: Int) {
+    _proxySettings.value = _proxySettings.value.copy(
+      port = port,
+    )
+  }
 }

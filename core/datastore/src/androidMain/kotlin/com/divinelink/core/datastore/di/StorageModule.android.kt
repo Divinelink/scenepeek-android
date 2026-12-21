@@ -1,6 +1,7 @@
 package com.divinelink.core.datastore.di
 
 import android.content.Context
+import androidx.datastore.dataStore
 import androidx.datastore.preferences.preferencesDataStore
 import com.divinelink.core.datastore.DataStorePreferenceStorage
 import com.divinelink.core.datastore.PreferenceStorage
@@ -32,7 +33,10 @@ actual val storageModule = module {
 
   single<PreferenceStorage> {
     val context: Context = get()
-    DataStorePreferenceStorage(context.dataStore)
+    DataStorePreferenceStorage(
+      dataStore = context.dataStore,
+      dataEncryptor = get(),
+    )
   }
 
   single<OnboardingStorage> {
