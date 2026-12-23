@@ -44,7 +44,7 @@ import com.divinelink.core.model.locale.Country
 import com.divinelink.core.model.locale.Language
 import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
-import com.divinelink.core.model.preferences.ProxySettings
+import com.divinelink.core.model.preferences.ProxyConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -93,7 +93,7 @@ interface PreferenceStorage {
 
   val appSettings: Flow<AppSettings>
 
-  val proxySettings: Flow<ProxySettings>
+  val proxyConfig: Flow<ProxyConfig>
   suspend fun setProxyHost(host: String)
   suspend fun setProxyPort(port: Int)
   suspend fun setProxyType(type: ProxyType)
@@ -158,8 +158,8 @@ class DataStorePreferenceStorage(
     )
   }.distinctUntilChanged()
 
-  override val proxySettings: Flow<ProxySettings> = dataStore.data.map { preferences ->
-    ProxySettings(
+  override val proxyConfig: Flow<ProxyConfig> = dataStore.data.map { preferences ->
+    ProxyConfig(
       host = preferences[PROXY_HOST],
       port = preferences[PROXY_PORT],
       username = preferences[PROXY_USERNAME]?.let { cipherUsername ->

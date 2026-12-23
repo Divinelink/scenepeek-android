@@ -12,7 +12,7 @@ import com.divinelink.core.model.locale.Language
 import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
 import com.divinelink.core.model.preferences.DetailPreferences
-import com.divinelink.core.model.preferences.ProxySettings
+import com.divinelink.core.model.preferences.ProxyConfig
 import com.divinelink.core.model.sort.SortBy
 import com.divinelink.core.model.sort.SortOption
 import com.divinelink.core.model.sort.other
@@ -31,7 +31,7 @@ class TestPreferencesRepository(
   detailPreferences: DetailPreferences = DetailPreferences.initial,
   appSettings: AppSettings = AppSettings.initial,
   homeSections: HomeSectionsConfig = HomeSectionsConfig.initial,
-  proxySettings: ProxySettings = ProxySettings.initial,
+  proxyConfig: ProxyConfig = ProxyConfig.initial,
 ) : PreferencesRepository {
 
   private val _uiPreferences = MutableStateFlow(uiPreferences)
@@ -49,8 +49,8 @@ class TestPreferencesRepository(
   private val _appSettings = MutableStateFlow(appSettings)
   override val appSettings: Flow<AppSettings> = _appSettings
 
-  private val _proxySettings = MutableStateFlow(proxySettings)
-  override val proxySettings: Flow<ProxySettings> = _proxySettings
+  private val _proxySettings = MutableStateFlow(proxyConfig)
+  override val proxyConfig: Flow<ProxyConfig> = _proxySettings
 
   override suspend fun switchViewMode(section: ViewableSection) {
     val currentViewMode = _uiPreferences.value.viewModes[section]

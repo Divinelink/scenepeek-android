@@ -18,18 +18,18 @@ fun HttpClientEngine.configureProxy(
   storage: PreferenceStorage?,
 ): HttpClientEngine = apply {
   scope?.launch {
-    storage?.proxySettings?.collect { settings ->
+    storage?.proxyConfig?.collect { proxyConfig ->
       config.apply {
-        when (settings.type) {
+        when (proxyConfig.type) {
           ProxyType.NONE -> Unit
-          ProxyType.SOCKS5 -> safeLet(settings.host, settings.port) { host, port ->
+          ProxyType.SOCKS5 -> safeLet(proxyConfig.host, proxyConfig.port) { host, port ->
             proxy = ProxyBuilder.socks(
               host = host,
               port = port,
             )
           }
 
-          ProxyType.HTTPS -> proxy = safeLet(settings.host, settings.port) { host, port ->
+          ProxyType.HTTPS -> proxy = safeLet(proxyConfig.host, proxyConfig.port) { host, port ->
             ProxyBuilder.http("http://${host}:${port}")
           }
           null -> Unit

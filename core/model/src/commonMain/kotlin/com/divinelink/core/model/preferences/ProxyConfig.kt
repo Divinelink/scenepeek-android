@@ -2,7 +2,7 @@ package com.divinelink.core.model.preferences
 
 import com.divinelink.core.model.network.ProxyType
 
-data class ProxySettings(
+data class ProxyConfig(
   val host: String?,
   val port: Int?,
   val username: String?,
@@ -10,7 +10,7 @@ data class ProxySettings(
   val type: ProxyType?,
 ) {
   companion object {
-    val initial = ProxySettings(
+    val initial = ProxyConfig(
       host = null,
       port = null,
       username = null,

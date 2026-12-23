@@ -13,7 +13,7 @@ import com.divinelink.core.model.locale.Language
 import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
 import com.divinelink.core.model.preferences.DetailPreferences
-import com.divinelink.core.model.preferences.ProxySettings
+import com.divinelink.core.model.preferences.ProxyConfig
 import com.divinelink.core.model.sort.SortBy
 import com.divinelink.core.model.sort.SortOption
 import com.divinelink.core.model.ui.ExpandableSection
@@ -66,8 +66,8 @@ class ProdPreferencesRepository(
   override val appSettings: Flow<AppSettings>
     get() = preferenceStorage.appSettings
 
-  override val proxySettings: Flow<ProxySettings>
-    get() = preferenceStorage.proxySettings
+  override val proxyConfig: Flow<ProxyConfig>
+    get() = preferenceStorage.proxyConfig
 
   override suspend fun switchViewMode(section: ViewableSection) {
     storage.updateViewMode(
