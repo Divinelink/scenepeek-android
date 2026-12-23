@@ -7,6 +7,8 @@ import com.divinelink.core.network.client.get
 import com.divinelink.core.testing.commons.provider.TestSecretProvider
 import com.divinelink.core.testing.storage.FakePreferenceStorage
 import com.divinelink.core.testing.storage.TestSavedStateStorage
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
 class TestAuthTMDbClient {
 
@@ -23,7 +25,8 @@ class TestAuthTMDbClient {
       encryptedStorage = encryptedStorage,
       secret = TestSecretProvider(),
       config = PreviewBuildConfigProvider(),
-      preferenceStorage = FakePreferenceStorage(),
+      storage = FakePreferenceStorage(),
+      scope = TestScope(UnconfinedTestDispatcher()),
     )
 
     return restClient.post(url = url, body = body)
@@ -42,7 +45,8 @@ class TestAuthTMDbClient {
       encryptedStorage = encryptedStorage,
       secret = TestSecretProvider(),
       config = PreviewBuildConfigProvider(),
-      preferenceStorage = FakePreferenceStorage(),
+      storage = FakePreferenceStorage(),
+      scope = TestScope(UnconfinedTestDispatcher()),
     )
 
     restClient.client.get<T>(url = url)

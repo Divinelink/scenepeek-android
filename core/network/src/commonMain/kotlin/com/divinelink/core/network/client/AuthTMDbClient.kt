@@ -12,6 +12,7 @@ import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.request.bearerAuth
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 
 class AuthTMDbClient(
@@ -19,12 +20,18 @@ class AuthTMDbClient(
   encryptedStorage: SavedStateStorage,
   secret: SecretProvider,
   config: BuildConfigProvider,
-  private val preferenceStorage: PreferenceStorage,
+  scope: CoroutineScope,
+  private val storage: PreferenceStorage,
 ) {
-  suspend fun language() = preferenceStorage.metadataLanguage.first().code
+  suspend fun language() = storage.metadataLanguage.first().code
   val tmdbUrl = secret.tmdbUrl
 
-  val client: HttpClient = ktorClient(engine, config).config {
+  val client: HttpClient = ktorClient(
+    engine = engine,
+    config = config,
+    scope = scope,
+    storage = storage,
+  ).config {
     defaultRequest {
       contentType(ContentType.Application.Json)
       encryptedStorage.accessToken?.let { accessToken ->
