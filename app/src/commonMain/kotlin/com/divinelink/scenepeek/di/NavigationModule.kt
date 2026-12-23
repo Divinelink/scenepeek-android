@@ -52,6 +52,7 @@ import com.divinelink.feature.settings.app.appearance.AppearanceSettingsScreen
 import com.divinelink.feature.settings.app.backup.BackupScreen
 import com.divinelink.feature.settings.app.details.DetailPreferencesSettingsScreen
 import com.divinelink.feature.settings.app.links.LinkHandlingSettingsScreen
+import com.divinelink.feature.settings.app.network.NetworkSettingsScreen
 import com.divinelink.feature.settings.app.updates.AppUpdatesScreen
 import com.divinelink.feature.settings.permission.localnetwork.ui.LocalNetworkAccessScreen
 import com.divinelink.feature.tmdb.auth.TMDBAuthScreen
@@ -436,6 +437,14 @@ val navigationModule = module {
   navigation<Navigation.LocalNetworkAccessRoute> {
     val navigator = get<Navigator>()
     LocalNavAnimatedContentScope.current.LocalNetworkAccessScreen(
+      onNavigate = navigator::navigate,
+    )
+  }
+
+  navigation<Navigation.Settings.NetworkRoute> {
+    val navigator = get<Navigator>()
+    NetworkSettingsScreen(
+      animatedVisibilityScope = LocalNavAnimatedContentScope.current,
       onNavigate = navigator::navigate,
     )
   }

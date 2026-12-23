@@ -1,8 +1,15 @@
 package com.divinelink.core.model.network
 
-enum class ProxyType(val value: String) {
-  NONE("none"),
-  SOCKS5("socks5"),
+import com.divinelink.core.model.resources.Res
+import com.divinelink.core.model.resources.none
+import com.divinelink.core.model.resources.proxy_https
+import com.divinelink.core.model.resources.proxy_socks5
+import org.jetbrains.compose.resources.StringResource
+
+enum class ProxyType(val value: String, val resource: StringResource) {
+  NONE("none", Res.string.none),
+  HTTPS("HTTP(S)", Res.string.proxy_https),
+  SOCKS5("socks5", Res.string.proxy_socks5),
   ;
 
   companion object {

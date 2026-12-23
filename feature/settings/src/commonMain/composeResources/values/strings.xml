@@ -124,4 +124,6 @@
   <string name="automatic_backups_disabled">Automatic backups are disabled because they require a Backup location.</string>
   <string name="automatic_backups_error">There's an issue with the current Backup location. Please update it resume automatic backups.</string>
   <string name="last_backup_text">Last backup: %1$s</string>
+  <string name="network">Network</string>
+  <string name="check_connection">Check connection</string>
 </resources>
