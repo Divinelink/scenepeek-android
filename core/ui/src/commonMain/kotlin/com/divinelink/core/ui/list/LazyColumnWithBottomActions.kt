@@ -27,6 +27,12 @@ import com.divinelink.core.ui.TestTags
 
 @Composable
 fun LazyColumnWithBottomActions(
+  reverseLayout: Boolean = false,
+  verticalArrangement: Arrangement.Vertical = if (!reverseLayout) {
+    Arrangement.Top
+  } else {
+    Arrangement.Bottom
+  },
   loading: Boolean,
   content: LazyListScope.() -> Unit,
   actions: @Composable ColumnScope.() -> Unit,
@@ -52,6 +58,7 @@ fun LazyColumnWithBottomActions(
           top = MaterialTheme.dimensions.keyline_8,
           bottom = actionsSize.plus(MaterialTheme.dimensions.keyline_8),
         ),
+      verticalArrangement = verticalArrangement,
     ) {
       content()
     }

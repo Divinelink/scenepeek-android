@@ -20,6 +20,8 @@ import com.divinelink.core.network.jellyseerr.service.ProdSeerrService
 import com.divinelink.core.network.jellyseerr.service.SeerrService
 import com.divinelink.core.network.list.service.ListService
 import com.divinelink.core.network.list.service.ProdListService
+import com.divinelink.core.network.network.NetworkService
+import com.divinelink.core.network.network.ProdNetworkService
 import com.divinelink.core.network.omdb.service.OMDbService
 import com.divinelink.core.network.omdb.service.ProdOMDbService
 import com.divinelink.core.network.opendata.OpenDataService
@@ -54,6 +56,7 @@ val remoteModule = module {
   singleOf(::ProdAppInfoService) { bind<AppInfoService>() }
   singleOf(::ProdAwardsService) { bind<AwardsService>() }
   singleOf(::ProdOpenDataService) { bind<OpenDataService>() }
+  singleOf(::ProdNetworkService) { bind<NetworkService>() }
 
   singleOf(::PersistentCookieStorage) { bind<PersistentCookieStorage>() }
 }

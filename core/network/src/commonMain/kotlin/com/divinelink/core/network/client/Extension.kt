@@ -3,6 +3,7 @@ package com.divinelink.core.network.client
 import com.divinelink.core.commons.extensions.safeLet
 import com.divinelink.core.datastore.PreferenceStorage
 import com.divinelink.core.model.network.ProxyType
+import com.divinelink.core.model.preferences.ProxyConfig
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.ProxyBuilder
 import io.ktor.client.engine.http
@@ -20,21 +21,21 @@ fun HttpClientEngine.configureProxy(
   scope?.launch {
     storage?.proxyConfig?.collect { proxyConfig ->
       config.apply {
-        when (proxyConfig.type) {
-          ProxyType.NONE -> Unit
-          ProxyType.SOCKS5 -> safeLet(proxyConfig.host, proxyConfig.port) { host, port ->
-            proxy = ProxyBuilder.socks(
-              host = host,
-              port = port,
-            )
-          }
-
-          ProxyType.HTTPS -> proxy = safeLet(proxyConfig.host, proxyConfig.port) { host, port ->
-            ProxyBuilder.http("http://${host}:${port}")
-          }
-          null -> Unit
-        }
+        proxy = proxyConfig.setProxy()
       }
     }
+  }
+}
+
+fun ProxyConfig.setProxy(): io.ktor.client.engine.ProxyConfig? = when (type) {
+  ProxyType.NONE -> null
+  ProxyType.SOCKS5 -> safeLet(host, port) { host, port ->
+    ProxyBuilder.socks(
+      host = host,
+      port = port,
+    )
+  }
+  ProxyType.HTTPS -> safeLet(host, port) { host, port ->
+    ProxyBuilder.http("http://${host}:${port}")
   }
 }

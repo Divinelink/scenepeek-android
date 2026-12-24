@@ -233,4 +233,10 @@ class TestPreferencesRepository(
       port = port,
     )
   }
+
+  override suspend fun setProxyEnabled(enabled: Boolean) {
+    _proxySettings.value = _proxySettings.value.copy(
+      enabled = enabled,
+    )
+  }
 }

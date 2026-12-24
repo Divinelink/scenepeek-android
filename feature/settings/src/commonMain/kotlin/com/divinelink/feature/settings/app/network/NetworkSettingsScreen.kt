@@ -1,29 +1,55 @@
 package com.divinelink.feature.settings.app.network
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.divinelink.core.designsystem.component.ScenePeekLazyColumn
 import com.divinelink.core.designsystem.theme.dimensions
 import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.navigation.route.Navigation
+import com.divinelink.core.ui.UiString
+import com.divinelink.core.ui.components.DisplayMessage
+import com.divinelink.core.ui.dropdown.LCEState
+import com.divinelink.core.ui.dropdown.LceDropdownMenu
+import com.divinelink.core.ui.list.LazyColumnWithBottomActions
+import com.divinelink.core.ui.modal.ScenePeekBottomSheet
+import com.divinelink.core.ui.resources.core_ui_save
+import com.divinelink.core.ui.resources.host
+import com.divinelink.core.ui.resources.port
+import com.divinelink.core.ui.resources.proxy
+import com.divinelink.core.ui.resources.reset
+import com.divinelink.core.ui.resources.test_connection
+import com.divinelink.core.ui.resources.type
+import com.divinelink.core.ui.snackbar.SnackbarMessageHandler
+import com.divinelink.core.ui.text.ScenePeekOutlinedTextField
 import com.divinelink.core.ui.text.TextFieldMode
 import com.divinelink.feature.settings.components.SettingsClickItem
-import com.divinelink.feature.settings.components.SettingsDivider
-import com.divinelink.feature.settings.components.SettingsInputTextItem
-import com.divinelink.feature.settings.components.SettingsRadioPrefItem
 import com.divinelink.feature.settings.components.SettingsScaffold
 import com.divinelink.feature.settings.resources.Res
-import com.divinelink.feature.settings.resources.check_connection
 import com.divinelink.feature.settings.resources.network
+import com.divinelink.feature.settings.resources.proxy_summary
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NetworkSettingsScreen(
   onNavigate: (Navigation) -> Unit,
@@ -31,6 +57,56 @@ fun NetworkSettingsScreen(
   viewModel: NetworkSettingsViewModel = koinViewModel(),
 ) {
   val state by viewModel.uiState.collectAsStateWithLifecycle()
+  var configureProxyModalVisible by rememberSaveable { mutableStateOf(false) }
+
+  SnackbarMessageHandler(
+    snackbarMessage = state.snackbarMessage,
+    onShowMessage = { configureProxyModalVisible = false },
+    onDismissSnackbar = { viewModel.action(NetworkSettingsAction.DismissSnackbar) },
+  )
+
+  ScenePeekBottomSheet(
+    isVisible = configureProxyModalVisible,
+    onDismissRequest = { configureProxyModalVisible = false },
+  ) {
+    LazyColumnWithBottomActions(
+      verticalArrangement = Arrangement.spacedBy(MaterialTheme.dimensions.keyline_8),
+      loading = state.loading,
+      content = {
+        configureProxyContent(
+          state = state,
+          action = viewModel::action,
+        )
+      },
+      actions = {
+        Row(
+          modifier = Modifier
+            .fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(MaterialTheme.dimensions.keyline_16),
+        ) {
+          TextButton(
+            modifier = Modifier.weight(1f),
+            enabled = state.canResetFields && !state.loading,
+            content = { Text(stringResource(UiString.reset)) },
+            onClick = { viewModel.action(NetworkSettingsAction.Reset) },
+          )
+
+          Button(
+            modifier = Modifier.weight(1f),
+            enabled = state.hasValidFields && !state.loading,
+            content = {
+              if (state.allowSave) {
+                Text(stringResource(UiString.core_ui_save))
+              } else {
+                Text(stringResource(UiString.test_connection))
+              }
+            },
+            onClick = { viewModel.action(NetworkSettingsAction.ValidateConnection) },
+          )
+        }
+      },
+    )
+  }
 
   SettingsScaffold(
     animatedVisibilityScope = animatedVisibilityScope,
@@ -42,99 +118,78 @@ fun NetworkSettingsScreen(
     ) {
       item {
         SettingsClickItem(
-          text = stringResource(Res.string.check_connection),
-          onClick = viewModel::checkConnection,
+          text = stringResource(UiString.proxy),
+          summary = stringResource(Res.string.proxy_summary),
+          onClick = { configureProxyModalVisible = true },
         )
-        SettingsDivider()
-      }
-
-      item {
-        SettingsPrimaryText(
-          text = "Connection",
-        )
-      }
-
-      item {
-        SettingsRadioPrefItem(
-          title = "Use proxy",
-          selectedOption = state.selectedProxy?.type ?: ProxyType.NONE,
-          displayText = { it.name },
-          listItems = ProxyType.entries,
-          summary = "Tunnels TMDB network traffic",
-          onSelected = viewModel::updateProxy,
-        )
-      }
-
-      when (state.selectedProxy?.type) {
-        ProxyType.NONE -> Unit
-        ProxyType.SOCKS5 -> item {
-          Socks5Content(
-            type = ProxyType.SOCKS5,
-            port = state.selectedProxy?.port,
-            host = state.selectedProxy?.host,
-            onSetPort = viewModel::updatePort,
-            onSetHost = viewModel::updateHost,
-          )
-        }
-        ProxyType.HTTPS -> item {
-          Socks5Content(
-            type = ProxyType.HTTPS,
-            port = state.selectedProxy?.port,
-            host = state.selectedProxy?.host,
-            onSetPort = viewModel::updatePort,
-            onSetHost = viewModel::updateHost,
-          )
-        }
-
-        null -> Unit
       }
     }
   }
 }
 
-@Composable
-fun SettingsPrimaryText(
-  text: String,
+fun LazyListScope.configureProxyContent(
+  state: NetworkSettingsUiState,
+  action: (NetworkSettingsAction) -> Unit,
 ) {
-  Text(
-    modifier = Modifier
-      .padding(
-        vertical = MaterialTheme.dimensions.keyline_8,
-        horizontal = MaterialTheme.dimensions.keyline_16,
-      ),
-    text = text,
-    style = MaterialTheme.typography.titleSmall,
-    color = MaterialTheme.colorScheme.primary,
-  )
-}
+  item {
+    DisplayMessage(
+      message = state.displayMessage,
+      onTimeout = { action(NetworkSettingsAction.ConsumeDisplayMessage) },
+    )
+  }
 
+  item {
+    Text(
+      modifier = Modifier.padding(horizontal = MaterialTheme.dimensions.keyline_16),
+      text = stringResource(UiString.proxy),
+      style = MaterialTheme.typography.titleLarge,
+    )
+    Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_16))
+  }
 
-@Composable
-private fun Socks5Content(
-  type: ProxyType,
-  port: Int?,
-  host: String?,
-  onSetPort: (String) -> Unit,
-  onSetHost: (String) -> Unit,
-) {
-  SettingsDivider()
+  item {
+    LceDropdownMenu(
+      modifier = Modifier.padding(horizontal = MaterialTheme.dimensions.keyline_16),
+      enabled = true,
+      options = ProxyType.entries,
+      currentInstance = LCEState.Content(state.config.type),
+      label = { Text(text = stringResource(UiString.type)) },
+      displayText = { stringResource(it.resource) },
+      onUpdate = { type -> action(NetworkSettingsAction.UpdateType(type)) },
+    )
+  }
 
-  SettingsPrimaryText(
-    text = stringResource(type.resource),
-  )
+  item {
+    AnimatedVisibility(state.config.type != ProxyType.NONE) {
+      ScenePeekOutlinedTextField(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = MaterialTheme.dimensions.keyline_16),
+        label = stringResource(UiString.host),
+        value = state.config.host,
+        onValueChange = { action(NetworkSettingsAction.UpdateHost(it)) },
+        singleLine = true,
+      )
+    }
+  }
 
-  SettingsInputTextItem(
-    title = "Host",
-    summary = "Hostname or IP address",
-    value = host,
-    onValueChange = onSetHost,
-  )
+  item {
+    AnimatedVisibility(state.config.type != ProxyType.NONE) {
+      ScenePeekOutlinedTextField(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = MaterialTheme.dimensions.keyline_16),
+        mode = TextFieldMode.NUMBERS_ONLY,
+        label = stringResource(UiString.port),
+        charLimit = 5,
+        value = state.config.port?.toString(),
+        onValueChange = { action(NetworkSettingsAction.UpdatePort(it)) },
+        singleLine = true,
+      )
+    }
+  }
 
-  SettingsInputTextItem(
-    title = "Port",
-    value = port?.toString() ?: "",
-    mode = TextFieldMode.NUMBERS_ONLY,
-    characterLimit = 5,
-    onValueChange = onSetPort,
-  )
+  item {
+    Spacer(modifier = Modifier.height(MaterialTheme.dimensions.keyline_16))
+  }
 }

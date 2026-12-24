@@ -19,7 +19,10 @@ fun ScenePeekBottomSheet(
   isVisible: Boolean,
   onDismissRequest: () -> Unit,
   modifier: Modifier = Modifier,
-  sheetState: SheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden),
+  sheetState: SheetState = rememberBottomSheetState(
+    initialValue = SheetValue.Hidden,
+    enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+  ),
   shape: Shape = BottomSheetDefaults.ExpandedShape,
   containerColor: Color = BottomSheetDefaults.ContainerColor,
   dragHandle: @Composable (() -> Unit)? = { BottomSheetDefaults.DragHandle() },
