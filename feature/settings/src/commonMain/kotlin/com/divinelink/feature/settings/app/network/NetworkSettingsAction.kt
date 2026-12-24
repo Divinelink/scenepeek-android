@@ -10,6 +10,8 @@ sealed interface NetworkSettingsAction {
 
   data object Reset : NetworkSettingsAction
   data object ValidateConnection : NetworkSettingsAction
+  data object TestConnection : NetworkSettingsAction
+  data object ConsumeConnectionStatus : NetworkSettingsAction
   data object ConsumeDisplayMessage : NetworkSettingsAction
   data object DismissSnackbar : NetworkSettingsAction
 }

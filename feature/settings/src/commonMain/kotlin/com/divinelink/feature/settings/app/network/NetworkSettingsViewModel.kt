@@ -36,7 +36,8 @@ class NetworkSettingsViewModel(
       .onEach { proxy ->
         _uiState.update { state ->
           state.copy(
-            config = proxy,
+            savedConfig = proxy,
+            currentConfig = proxy,
             allowSave = proxy.type == ProxyType.NONE,
           )
         }
@@ -51,10 +52,16 @@ class NetworkSettingsViewModel(
       is NetworkSettingsAction.UpdateHost -> handleUpdateHost(action.host)
       is NetworkSettingsAction.UpdatePort -> handleUpdatePort(action.port)
       is NetworkSettingsAction.Reset -> handleReset()
-      NetworkSettingsAction.ValidateConnection -> handleTestConnection()
+      NetworkSettingsAction.ValidateConnection -> handleValidateOrSaveConnection()
       NetworkSettingsAction.ConsumeDisplayMessage -> handleConsumeDisplayMessage()
       NetworkSettingsAction.DismissSnackbar -> handleDismissSnackbar()
+      NetworkSettingsAction.ConsumeConnectionStatus -> handleConsumeConnectionStatus()
+      NetworkSettingsAction.TestConnection -> handleTestConnection()
     }
+  }
+
+  private fun handleConsumeConnectionStatus() {
+    _uiState.update { it.copy(connectionStatus = null) }
   }
 
   private fun handleConsumeDisplayMessage() {
@@ -66,15 +73,47 @@ class NetworkSettingsViewModel(
   }
 
   private fun handleTestConnection() = launchScoped {
+    if (!_uiState.value.testingConnection) {
+      _uiState.update {
+        it.copy(
+          testingConnection = true,
+          connectionStatus = null,
+        )
+      }
+
+      networkRepository
+        .testConnection()
+        .fold(
+          onSuccess = {
+            _uiState.update {
+              it.copy(
+                connectionStatus = DisplayMessage.Success(UIText.StringText("Online")),
+                testingConnection = false,
+              )
+            }
+          },
+          onFailure = {
+            _uiState.update {
+              it.copy(
+                connectionStatus = DisplayMessage.Error(UIText.StringText("Connection failed")),
+                testingConnection = false,
+              )
+            }
+          },
+        )
+    }
+  }
+
+  private fun handleValidateOrSaveConnection() = launchScoped {
     val state = _uiState.value
 
     if (state.allowSave) {
-      handleSaveProxyConfig(state.config)
+      handleSaveProxyConfig(state.currentConfig)
     } else {
       _uiState.update { it.copy(loading = true) }
 
       networkRepository
-        .testConnection(config = _uiState.value.config)
+        .testProxyConfig(config = _uiState.value.currentConfig)
         .fold(
           onSuccess = {
             _uiState.update {
@@ -137,7 +176,7 @@ class NetworkSettingsViewModel(
   private fun handleReset() {
     _uiState.update { state ->
       state.copy(
-        config = state.config.copy(
+        currentConfig = state.currentConfig.copy(
           host = null,
           port = null,
           username = null,
@@ -150,7 +189,7 @@ class NetworkSettingsViewModel(
   private fun handleUpdateType(type: ProxyType) {
     _uiState.update { state ->
       state.copy(
-        config = state.config.copy(type = type),
+        currentConfig = state.currentConfig.copy(type = type),
         allowSave = type == ProxyType.NONE,
       )
     }
@@ -159,7 +198,7 @@ class NetworkSettingsViewModel(
   private fun handleUpdateHost(host: String) {
     _uiState.update { state ->
       state.copy(
-        config = state.config.copy(host = host),
+        currentConfig = state.currentConfig.copy(host = host),
         allowSave = false,
       )
     }
@@ -170,7 +209,7 @@ class NetworkSettingsViewModel(
 
     _uiState.update { state ->
       state.copy(
-        config = state.config.copy(port = port),
+        currentConfig = state.currentConfig.copy(port = port),
         allowSave = false,
       )
     }

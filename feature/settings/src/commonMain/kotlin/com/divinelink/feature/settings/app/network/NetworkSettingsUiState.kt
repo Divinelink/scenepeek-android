@@ -7,24 +7,34 @@ import com.divinelink.core.ui.snackbar.SnackbarMessage
 
 data class NetworkSettingsUiState(
   val loading: Boolean,
-  val config: ProxyConfig,
+  val testingConnection: Boolean,
+  val savedConfig: ProxyConfig,
+  val currentConfig: ProxyConfig,
   val allowSave: Boolean,
   val displayMessage: DisplayMessage?,
+  val connectionStatus: DisplayMessage?,
   val snackbarMessage: SnackbarMessage?,
+  val connectionSuccess: Boolean?,
 ) {
   companion object {
     val initial = NetworkSettingsUiState(
       loading = false,
-      config = ProxyConfig.initial,
+      testingConnection = false,
+      savedConfig = ProxyConfig.initial,
+      currentConfig = ProxyConfig.initial,
       allowSave = false,
+      connectionStatus = null,
       displayMessage = null,
       snackbarMessage = null,
+      connectionSuccess = null,
     )
   }
 
   val hasValidFields
-    get() = config.type == ProxyType.NONE || (config.port != null && !config.host.isNullOrBlank())
+    get() = (currentConfig.type == ProxyType.NONE ||
+      (currentConfig.port != null && !currentConfig.host.isNullOrBlank())) &&
+      currentConfig != savedConfig
 
   val canResetFields
-    get() = config.type != ProxyType.NONE
+    get() = currentConfig.type != ProxyType.NONE
 }
