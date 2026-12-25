@@ -101,6 +101,7 @@
     <string name="other">Other</string>
     <string name="none">None</string>
     <string name="proxy_socks5" translatable="false">SOCKS5</string>
+    <string name="proxy_http" translatable="false">HTTP</string>
     <string name="proxy_https" translatable="false">HTTPS</string>
     <!-- Language Names -->
   <string name="language_english">English</string>

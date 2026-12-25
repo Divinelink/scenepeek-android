@@ -35,7 +35,10 @@ fun ProxyConfig.setProxy(): io.ktor.client.engine.ProxyConfig? = when (type) {
       port = port,
     )
   }
-  ProxyType.HTTPS -> safeLet(host, port) { host, port ->
+  ProxyType.HTTP -> safeLet(host, port) { host, port ->
     ProxyBuilder.http("http://${host}:${port}")
+  }
+  ProxyType.HTTPS -> safeLet(host, port) { host, port ->
+    ProxyBuilder.http("https://${host}:${port}")
   }
 }
