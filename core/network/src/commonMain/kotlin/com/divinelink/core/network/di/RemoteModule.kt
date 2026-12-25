@@ -31,7 +31,10 @@ import com.divinelink.core.network.trakt.service.TraktService
 import io.ktor.client.HttpClient
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
+
+val proxyEngine = named("ktor.engine.proxy")
 
 val remoteModule = module {
 
@@ -41,9 +44,26 @@ val remoteModule = module {
       config = get(),
     )
   }
+  single<TMDbClient> {
+    TMDbClient(
+      engine = get(proxyEngine),
+      secret = get(),
+      config = get(),
+      scope = get(),
+      storage = get(),
+    )
+  }
+  single<AuthTMDbClient> {
+    AuthTMDbClient(
+      engine = get(proxyEngine),
+      encryptedStorage = get(),
+      secret = get(),
+      config = get(),
+      scope = get(),
+      storage = get(),
+    )
+  }
   singleOf(::RestClient) { bind<RestClient>() }
-  singleOf(::AuthTMDbClient) { bind<AuthTMDbClient>() }
-  singleOf(::TMDbClient) { bind<TMDbClient>() }
   singleOf(::SeerrClient) { bind<SeerrClient>() }
   singleOf(::OMDbClient) { bind<OMDbClient>() }
   singleOf(::TraktClient) { bind<TraktClient>() }

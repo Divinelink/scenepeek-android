@@ -1,14 +1,10 @@
 package com.divinelink.core.network.network
 
-import com.divinelink.core.commons.provider.BuildConfigProvider
-import com.divinelink.core.datastore.PreferenceStorage
 import com.divinelink.core.model.preferences.ProxyConfig
-import com.divinelink.core.network.client.ktorClient
+import com.divinelink.core.network.client.TMDbClient
 import com.divinelink.core.network.client.setProxy
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.request.get
-import kotlinx.coroutines.CoroutineScope
 
 interface NetworkService {
   suspend fun testConnection(): Result<Unit>
@@ -16,23 +12,13 @@ interface NetworkService {
 }
 
 class ProdNetworkService(
-  private val config: BuildConfigProvider,
-  private val engine: HttpClientEngine,
-  private val storage: PreferenceStorage,
-  private val scope: CoroutineScope,
+  private val tmdbClient: TMDbClient,
 ) : NetworkService {
   private fun testKtorClient(config: ProxyConfig) = HttpClient {
     engine {
       proxy = config.setProxy()
     }
   }
-
-  private val prodClient = ktorClient(
-    engine = engine,
-    config = config,
-    scope = scope,
-    storage = storage,
-  )
 
   override suspend fun testProxyConfig(
     config: ProxyConfig,
@@ -41,7 +27,7 @@ class ProdNetworkService(
   }
 
   override suspend fun testConnection(): Result<Unit> = runCatching {
-    prodClient.get(urlString = TEST_URL)
+    tmdbClient.client.get(urlString = TEST_URL)
   }
 
   companion object {
