@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.divinelink.core.model.filter.MediaRequestFilter
+import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.navigation.route.Navigation
 import com.divinelink.core.scaffold.PersistentNavigationBar
 import com.divinelink.core.scaffold.PersistentNavigationRail
@@ -50,7 +51,10 @@ fun AnimatedVisibilityScope.ProfileScreen(
             when (userInteraction) {
               ProfileAction.Login -> onNavigate(Navigation.TMDBAuthRoute)
               is ProfileAction.NavigateToUserData -> onNavigate(
-                Navigation.UserDataRoute(userInteraction.section),
+                Navigation.UserDataRoute(
+                  section = userInteraction.section,
+                  mediaType = MediaType.MOVIE,
+                ),
               )
               ProfileAction.NavigateToLists -> onNavigate(Navigation.ListsRoute)
               ProfileAction.NavigateToRequests -> onNavigate(

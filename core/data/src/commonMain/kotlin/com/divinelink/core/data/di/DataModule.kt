@@ -28,6 +28,7 @@ import com.divinelink.core.data.search.SearchRepository
 import com.divinelink.core.data.session.repository.ProdSessionRepository
 import com.divinelink.core.data.session.repository.RequestTokenManager
 import com.divinelink.core.data.session.repository.SessionRepository
+import com.divinelink.core.data.shared.UserDataRepository
 import com.divinelink.core.data.tabs.ProdTabsRepository
 import com.divinelink.core.data.tabs.TabsRepository
 import com.divinelink.core.data.track.ProdTrackRepository
@@ -55,4 +56,5 @@ val dataModule = module {
   singleOf(::ProdTrackRepository) { bind<TrackRepository>() }
   singleOf(::ProdTabsRepository) { bind<TabsRepository>() }
   singleOf(::FilterRepository)
+  singleOf(::UserDataRepository)
 }

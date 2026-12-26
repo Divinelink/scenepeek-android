@@ -38,7 +38,7 @@ fun LazyListState.EndlessScrollHandler(
 
       val hasScrolled = firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0
 
-      if (!hasScrolled) {
+      if (!hasScrolled && visibleItemsInfo.size != totalItems) {
         return@derivedStateOf false
       }
 
@@ -78,7 +78,7 @@ fun LazyGridState.EndlessScrollHandler(
 
       val hasScrolled = firstVisibleItemIndex > 0 || firstVisibleItemScrollOffset > 0
 
-      if (!hasScrolled) {
+      if (!hasScrolled && visibleItemsInfo.size != totalItems) {
         return@derivedStateOf false
       }
 

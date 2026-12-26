@@ -4,15 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.divinelink.core.commons.data
 import com.divinelink.core.data.preferences.PreferencesRepository
+import com.divinelink.core.data.shared.UserDataRepository
 import com.divinelink.core.domain.FetchUserDataUseCase
 import com.divinelink.core.domain.session.ObserveAccountUseCase
 import com.divinelink.core.model.account.TMDBAccount
 import com.divinelink.core.model.exception.AppException
 import com.divinelink.core.model.exception.SessionException
-import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.model.sort.SortContext
 import com.divinelink.core.model.sort.SortOption
-import com.divinelink.core.model.tab.MediaTab
 import com.divinelink.core.model.ui.SortableSection
 import com.divinelink.core.model.user.data.UserDataParameters
 import com.divinelink.core.model.user.data.UserDataResponse
@@ -32,30 +31,18 @@ class UserDataViewModel(
   private val route: UserDataRoute,
   private val observeAccountUseCase: ObserveAccountUseCase,
   private val fetchUserDataUseCase: FetchUserDataUseCase,
+  private val userDataRepository: UserDataRepository,
   preferencesRepository: PreferencesRepository,
 ) : ViewModel() {
 
   private val _uiState: MutableStateFlow<UserDataUiState> = MutableStateFlow(
     UserDataUiState(
-      section = UserDataSection.from(route.section),
-      selectedTabIndex = MediaTab.Movie.order,
-      tabs = mapOf(
-        MediaTab.Movie to null,
-        MediaTab.TV to null,
-      ),
-      pages = mapOf(
-        MediaType.MOVIE to 1,
-        MediaType.TV to 1,
-      ),
-      forms = mapOf(
-        MediaType.MOVIE to UserDataForm.Loading,
-        MediaType.TV to UserDataForm.Loading,
-      ),
-      canFetchMore = mapOf(
-        MediaType.MOVIE to true,
-        MediaType.TV to true,
-      ),
+      section = route.section,
+      page = 1,
+      form = UserDataForm.Loading,
+      canFetchMore = true,
       sortOption = SortOption.default(SortContext.UserData),
+      mediaType = route.mediaType,
     ),
   )
   val uiState: StateFlow<UserDataUiState> = _uiState
@@ -65,14 +52,8 @@ class UserDataViewModel(
       observeAccountUseCase.invoke(Unit).collect { result ->
         result.onSuccess {
           when (result.data) {
-            TMDBAccount.Anonymous -> {
-              updateUiOnFailure(MediaType.TV, SessionException.Unauthenticated())
-              updateUiOnFailure(MediaType.MOVIE, SessionException.Unauthenticated())
-            }
-            TMDBAccount.Loading -> {
-              setLoading(MediaType.MOVIE)
-              setLoading(MediaType.TV)
-            }
+            TMDBAccount.Anonymous -> updateUiOnFailure(SessionException.Unauthenticated())
+            TMDBAccount.Loading -> setLoading()
             is TMDBAccount.LoggedIn ->
               preferencesRepository
                 .uiPreferences
@@ -82,21 +63,14 @@ class UserDataViewModel(
                   _uiState.update { uiState -> uiState.copy(sortOption = sortOption) }
                   resetPages()
                   fetchUserData(
-                    section = UserDataSection.from(route.section),
+                    section = route.section,
                     refresh = true,
-                    mediaType = MediaType.TV,
-                  )
-                  fetchUserData(
-                    section = UserDataSection.from(route.section),
-                    refresh = true,
-                    mediaType = MediaType.MOVIE,
                   )
                 }
                 .launchIn(viewModelScope)
           }
         }.onFailure { throwable ->
-          updateUiOnFailure(MediaType.TV, throwable)
-          updateUiOnFailure(MediaType.MOVIE, throwable)
+          updateUiOnFailure(throwable)
           resetPages()
         }
       }
@@ -105,55 +79,42 @@ class UserDataViewModel(
 
   fun onLoadMore() {
     val uiState = _uiState.value
-    val mediaType = uiState.mediaType
     val section = uiState.section
-    val canFetchMore = uiState.canFetchMore[mediaType] ?: false
 
-    if (canFetchMore) {
+    if (uiState.canFetchMore) {
       fetchUserData(
         section = section,
         refresh = false,
-        mediaType = mediaType,
       )
     }
   }
 
-  fun onTabSelected(tab: Int) {
-    _uiState.update { uiState ->
-      uiState.copy(selectedTabIndex = tab)
-    }
-  }
-
   fun onRefresh() {
-    val mediaType = _uiState.value.mediaType
-
-    setLoading(mediaType)
+    setLoading()
 
     fetchUserData(
       section = uiState.value.section,
       refresh = false,
-      mediaType = mediaType,
     )
   }
 
-  private fun setLoading(mediaType: MediaType) {
+  private fun setLoading() {
     _uiState.update { uiState ->
-      uiState.copy(forms = uiState.forms + (mediaType to UserDataForm.Loading))
+      uiState.copy(form = UserDataForm.Loading)
     }
   }
 
   private fun fetchUserData(
     refresh: Boolean,
     section: UserDataSection,
-    mediaType: MediaType,
   ) {
     viewModelScope.launch {
       fetchUserDataUseCase.invoke(
         UserDataParameters(
-          page = uiState.value.pages[mediaType] ?: 1,
+          page = uiState.value.page,
           sortOption = uiState.value.sortOption,
           section = section,
-          mediaType = mediaType,
+          mediaType = uiState.value.mediaType,
         ),
       ).distinctUntilChanged()
         .collect { result ->
@@ -166,7 +127,6 @@ class UserDataViewModel(
             }
             .onFailure { throwable ->
               updateUiOnFailure(
-                mediaType = mediaType,
                 throwable = throwable,
               )
             }
@@ -180,29 +140,27 @@ class UserDataViewModel(
   private fun resetPages() {
     _uiState.update { uiState ->
       uiState.copy(
-        pages = uiState.pages.mapValues { (_, _) -> 1 },
+        page = 1,
       )
     }
   }
 
-  private fun updateUiOnFailure(
-    mediaType: MediaType,
-    throwable: Throwable,
-  ) {
+  private fun updateUiOnFailure(throwable: Throwable) {
     when (throwable) {
       is AppException.Offline -> _uiState.update {
         it.copy(
-          forms = it.forms + (mediaType to UserDataForm.Error.Network),
+          form = UserDataForm.Error.Network,
         )
       }
-      is SessionException.Unauthenticated -> _uiState.update {
-        it.copy(
-          forms = it.forms + (mediaType to UserDataForm.Error.Unauthenticated),
-        )
+      is SessionException.Unauthenticated -> {
+        userDataRepository.setAuthError(true)
+        _uiState.update {
+          it.copy(form = UserDataForm.Error.Unauthenticated)
+        }
       }
       else -> _uiState.update {
         it.copy(
-          forms = it.forms + (mediaType to UserDataForm.Error.Unknown),
+          form = UserDataForm.Error.Unknown,
         )
       }
     }
@@ -213,28 +171,24 @@ class UserDataViewModel(
     response: UserDataResponse,
   ) {
     _uiState.update { uiState ->
-      val data = (uiState.forms[response.type] as? UserDataForm.Data)?.paginationData
+      val data = (uiState.form as? UserDataForm.Data)?.paginationData
 
       uiState.copy(
-        forms = uiState.forms + (
-          response.type to UserDataForm.Data(
-            mediaType = response.type,
-            paginationData = if (refresh) {
-              mapOf(1 to response.data)
-            } else {
-              data?.plus((response.page to response.data)) ?: mapOf(1 to response.data)
-            },
-            totalResults = response.totalResults,
-          )
-          ),
-        pages = uiState.pages + (response.type to response.page + 1),
-        canFetchMore = uiState.canFetchMore + (response.type to response.canFetchMore),
-        tabs = uiState.tabs + if (response.type == MediaType.MOVIE) {
-          MediaTab.Movie to response.totalResults
-        } else {
-          MediaTab.TV to response.totalResults
-        },
+        form = UserDataForm.Data(
+          mediaType = response.type,
+          paginationData = if (refresh) {
+            mapOf(1 to response.data)
+          } else {
+            data?.plus((response.page to response.data)) ?: mapOf(1 to response.data)
+          },
+          totalResults = response.totalResults,
+        ),
+        page = response.page + 1,
+        canFetchMore = response.canFetchMore,
       ).run {
+        userDataRepository.setMediaSize(route.section, mediaType, response.totalResults)
+        userDataRepository.setAuthError(false)
+
         Napier.d("Updating Ui for ${response.type} with data ${response.data}")
         Napier.d("Can fetch more for ${response.type} is ${response.canFetchMore}")
         this

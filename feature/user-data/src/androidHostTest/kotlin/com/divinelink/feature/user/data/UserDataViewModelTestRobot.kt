@@ -1,6 +1,8 @@
 package com.divinelink.feature.user.data
 
+import com.divinelink.core.data.shared.UserDataRepository
 import com.divinelink.core.fixtures.data.preferences.TestPreferencesRepository
+import com.divinelink.core.model.media.MediaType
 import com.divinelink.core.model.ui.SortableSection
 import com.divinelink.core.model.user.data.UserDataSection
 import com.divinelink.core.navigation.route.Navigation.UserDataRoute
@@ -18,8 +20,14 @@ class UserDataViewModelTestRobot : ViewModelTestRobot<UserDataUiState>() {
   private val fetchUserDataUseCase = TestFetchUserDataUseCase()
   private val preferencesRepository = TestPreferencesRepository()
 
-  fun withSection(section: UserDataSection) = apply {
-    this.navArgs = UserDataRoute(section)
+  fun withNavArg(
+    section: UserDataSection,
+    mediaType: MediaType,
+  ) = apply {
+    this.navArgs = UserDataRoute(
+      section = section,
+      mediaType = mediaType,
+    )
   }
 
   override fun buildViewModel() = apply {
@@ -28,6 +36,7 @@ class UserDataViewModelTestRobot : ViewModelTestRobot<UserDataUiState>() {
       preferencesRepository = preferencesRepository,
       observeAccountUseCase = observeAccountUseCase.mock,
       fetchUserDataUseCase = fetchUserDataUseCase.mock,
+      userDataRepository = UserDataRepository(),
     )
   }
 
@@ -44,10 +53,6 @@ class UserDataViewModelTestRobot : ViewModelTestRobot<UserDataUiState>() {
 
   fun onLoadMore() = apply {
     viewModel.onLoadMore()
-  }
-
-  fun selectTab(tabIndex: Int) = apply {
-    viewModel.onTabSelected(tabIndex)
   }
 
   fun onRefresh() = apply {

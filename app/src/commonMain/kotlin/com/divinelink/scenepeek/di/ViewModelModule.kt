@@ -45,6 +45,7 @@ import com.divinelink.feature.settings.permission.localnetwork.LocalNetworkAcces
 import com.divinelink.feature.tmdb.auth.TMDBAuthViewModel
 import com.divinelink.feature.updater.UpdaterViewModel
 import com.divinelink.feature.user.data.UserDataViewModel
+import com.divinelink.feature.user.data.section.UserDataSectionViewModel
 import com.divinelink.scenepeek.MainViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
@@ -93,6 +94,7 @@ val appViewModelModule = module {
   viewModelOf(::WatchHistoryViewModel)
   viewModelOf(::LocalNetworkAccessViewModel)
   viewModelOf(::CreateIssueViewModel)
+  viewModelOf(::UserDataSectionViewModel)
 
   // Components
   viewModelOf(::SwitchViewButtonViewModel)

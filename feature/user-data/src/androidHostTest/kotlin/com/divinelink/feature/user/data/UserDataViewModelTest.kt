@@ -3,6 +3,7 @@ package com.divinelink.feature.user.data
 import com.divinelink.core.fixtures.model.account.AccountDetailsFactory
 import com.divinelink.core.fixtures.model.media.MediaItemFactory
 import com.divinelink.core.model.account.TMDBAccount
+import com.divinelink.core.model.exception.AppException
 import com.divinelink.core.model.exception.SessionException
 import com.divinelink.core.model.media.MediaItem
 import com.divinelink.core.model.media.MediaType
@@ -10,7 +11,6 @@ import com.divinelink.core.model.sort.SortBy
 import com.divinelink.core.model.sort.SortContext
 import com.divinelink.core.model.sort.SortDirection
 import com.divinelink.core.model.sort.SortOption
-import com.divinelink.core.model.tab.MediaTab
 import com.divinelink.core.model.user.data.UserDataSection
 import com.divinelink.core.testing.MainDispatcherRule
 import com.divinelink.core.testing.assertUiState
@@ -35,18 +35,39 @@ class UserDataViewModelTest {
         .mockObserveAccount {
           mockResponse(Result.failure(SessionException.Unauthenticated()))
         }
-        .withSection(UserDataSection.Watchlist)
+        .withNavArg(
+          section = UserDataSection.Watchlist,
+          mediaType = MediaType.MOVIE,
+        )
         .buildViewModel()
         .assertUiState(
           expectedUiState = createUiState(
+            mediaType = MediaType.MOVIE,
             section = UserDataSection.Watchlist,
-            forms = mapOf(
-              MediaType.MOVIE to UserDataForm.Error.Unauthenticated,
-              MediaType.TV to UserDataForm.Error.Unauthenticated,
-            ),
+            form = UserDataForm.Error.Unauthenticated,
           ),
         )
     }
+
+  @Test
+  fun `test fetch user data with network error`() = runTest {
+    testRobot
+      .mockObserveAccount {
+        mockResponse(Result.failure(AppException.Offline()))
+      }
+      .withNavArg(
+        section = UserDataSection.Favorites,
+        mediaType = MediaType.TV,
+      )
+      .buildViewModel()
+      .assertUiState(
+        expectedUiState = createUiState(
+          mediaType = MediaType.TV,
+          section = UserDataSection.Favorites,
+          form = UserDataForm.Error.Network,
+        ),
+      )
+  }
 
   @Test
   fun `given generic error when view model is created then show generic error`() = runTest {
@@ -54,15 +75,16 @@ class UserDataViewModelTest {
       .mockObserveAccount {
         mockResponse(Result.failure(Exception()))
       }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Error.Unknown,
-            MediaType.TV to UserDataForm.Error.Unknown,
-          ),
+          form = UserDataForm.Error.Unknown,
         ),
       )
   }
@@ -77,45 +99,32 @@ class UserDataViewModelTest {
         mockSuccess(
           flowOf(
             Result.success(UserDataResponseFactory.movies()),
-            Result.success(UserDataResponseFactory.tv()),
           ),
         )
       }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Data(
-              mediaType = MediaType.MOVIE,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.movies().data,
-              ),
-              totalResults = UserDataResponseFactory.movies().totalResults,
+          form = UserDataForm.Data(
+            mediaType = MediaType.MOVIE,
+            paginationData = mapOf(
+              1 to UserDataResponseFactory.movies().data,
             ),
-            MediaType.TV to UserDataForm.Data(
-              mediaType = MediaType.TV,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.tv().data,
-              ),
-              totalResults = UserDataResponseFactory.tv().totalResults,
-            ),
+            totalResults = UserDataResponseFactory.movies().totalResults,
           ),
-          pages = mapOf(
-            MediaType.MOVIE to 2,
-            MediaType.TV to 2,
-          ),
-          tabs = mapOf(
-            MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-            MediaTab.TV to UserDataResponseFactory.tv().totalResults,
-          ),
+          page = 2,
         ),
       )
   }
 
   @Test
-  fun `test fetch rated movies with success`() = runTest {
+  fun `test fetch rated tv with success`() = runTest {
     testRobot
       .mockObserveAccount {
         mockResponse(Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman())))
@@ -123,129 +132,28 @@ class UserDataViewModelTest {
       .mockFetchUserData {
         mockSuccess(
           flowOf(
-            Result.success(UserDataResponseFactory.movies()),
             Result.success(UserDataResponseFactory.tv()),
           ),
         )
       }
-      .withSection(UserDataSection.Ratings)
+      .withNavArg(
+        section = UserDataSection.Ratings,
+        mediaType = MediaType.TV,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.TV,
           section = UserDataSection.Ratings,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Data(
-              mediaType = MediaType.MOVIE,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.movies().data,
-              ),
-              totalResults = UserDataResponseFactory.movies().totalResults,
+          form = UserDataForm.Data(
+            mediaType = MediaType.TV,
+            paginationData = mapOf(
+              1 to UserDataResponseFactory.tv().data,
             ),
-            MediaType.TV to UserDataForm.Data(
-              mediaType = MediaType.TV,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.tv().data,
-              ),
-              totalResults = UserDataResponseFactory.tv().totalResults,
-            ),
+            totalResults = UserDataResponseFactory.tv().totalResults,
           ),
-          pages = mapOf(
-            MediaType.MOVIE to 2,
-            MediaType.TV to 2,
-          ),
-          tabs = mapOf(
-            MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-            MediaTab.TV to UserDataResponseFactory.tv().totalResults,
-          ),
+          page = 2,
         ),
-      )
-  }
-
-  @Test
-  fun `test onSelectTab along with load more`() = runTest {
-    val dataState = createUiState(
-      section = UserDataSection.Watchlist,
-      forms = mapOf(
-        MediaType.MOVIE to UserDataForm.Data(
-          mediaType = MediaType.MOVIE,
-          paginationData = mapOf(
-            1 to UserDataResponseFactory.movies().data,
-          ),
-          totalResults = UserDataResponseFactory.movies().totalResults,
-        ),
-        MediaType.TV to UserDataForm.Data(
-          mediaType = MediaType.TV,
-          paginationData = mapOf(
-            1 to UserDataResponseFactory.tv().data,
-          ),
-          totalResults = UserDataResponseFactory.tv().totalResults,
-        ),
-      ),
-      pages = mapOf(
-        MediaType.MOVIE to 2,
-        MediaType.TV to 2,
-      ),
-      tabs = mapOf(
-        MediaTab.Movie to 30,
-        MediaTab.TV to 30,
-      ),
-    )
-
-    val updatedIndexState = dataState.copy(selectedTabIndex = 1)
-
-    val updatedTvPageState = updatedIndexState.copy(
-      forms = mapOf(
-        MediaType.MOVIE to UserDataForm.Data(
-          mediaType = MediaType.MOVIE,
-          paginationData = mapOf(
-            1 to UserDataResponseFactory.movies().data,
-          ),
-          totalResults = UserDataResponseFactory.movies().totalResults,
-        ),
-        MediaType.TV to UserDataForm.Data(
-          mediaType = MediaType.TV,
-          paginationData = mapOf(
-            1 to UserDataResponseFactory.tv().data,
-            2 to UserDataResponseFactory.tv(2).data,
-          ),
-          totalResults = UserDataResponseFactory.tv().totalResults,
-        ),
-      ),
-      pages = mapOf(
-        MediaType.MOVIE to 2,
-        MediaType.TV to 3,
-      ),
-    )
-
-    val expectedUiStates = listOf(
-      dataState,
-      updatedIndexState,
-      updatedTvPageState,
-    )
-
-    testRobot
-      .mockObserveAccount {
-        mockResponse(Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman())))
-      }
-      .mockFetchUserData {
-        mockSuccess(
-          flowOf(
-            Result.success(UserDataResponseFactory.movies()),
-            Result.success(UserDataResponseFactory.tv()),
-          ),
-        )
-      }
-      .withSection(UserDataSection.Watchlist)
-      .buildViewModel()
-      .expectUiStates(
-        action = {
-          selectTab(1)
-          mockFetchUserData {
-            mockSuccess(Result.success(UserDataResponseFactory.tv(2)))
-          }
-          onLoadMore()
-        },
-        uiStates = expectedUiStates,
       )
   }
 
@@ -255,15 +163,16 @@ class UserDataViewModelTest {
       .mockObserveAccount {
         mockResponse(Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman())))
       }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Error.Unknown,
-            MediaType.TV to UserDataForm.Error.Unknown,
-          ),
+          form = UserDataForm.Error.Unknown,
         ),
       )
   }
@@ -275,7 +184,10 @@ class UserDataViewModelTest {
         mockResponse(Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman())))
       }
       .mockFetchUserData { mockSuccess(Result.success(UserDataResponseFactory.movies())) }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .expectUiStates(
         action = {
@@ -293,51 +205,30 @@ class UserDataViewModelTest {
         },
         uiStates = listOf(
           createUiState(
+            mediaType = MediaType.MOVIE,
             section = UserDataSection.Watchlist,
-            forms = mapOf(
-              MediaType.MOVIE to UserDataForm.Data(
-                mediaType = MediaType.MOVIE,
-                paginationData = mapOf(
-                  1 to UserDataResponseFactory.movies().data,
-                ),
-                totalResults = UserDataResponseFactory.movies().totalResults,
+            form = UserDataForm.Data(
+              mediaType = MediaType.MOVIE,
+              paginationData = mapOf(
+                1 to UserDataResponseFactory.movies().data,
               ),
-              MediaType.TV to UserDataForm.Loading,
+              totalResults = UserDataResponseFactory.movies().totalResults,
             ),
-            pages = mapOf(
-              MediaType.MOVIE to 2,
-              MediaType.TV to 1,
-            ),
-            tabs = mapOf(
-              MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-              MediaTab.TV to null,
-            ),
+            page = 2,
           ),
           createUiState(
+            mediaType = MediaType.MOVIE,
             section = UserDataSection.Watchlist,
-            forms = mapOf(
-              MediaType.MOVIE to UserDataForm.Data(
-                mediaType = MediaType.MOVIE,
-                paginationData = mapOf(
-                  1 to UserDataResponseFactory.movies().data,
-                  2 to UserDataResponseFactory.movies(2).data,
-                ),
-                totalResults = UserDataResponseFactory.movies().totalResults,
+            form = UserDataForm.Data(
+              mediaType = MediaType.MOVIE,
+              paginationData = mapOf(
+                1 to UserDataResponseFactory.movies().data,
+                2 to UserDataResponseFactory.movies(2).data,
               ),
-              MediaType.TV to UserDataForm.Loading,
+              totalResults = UserDataResponseFactory.movies().totalResults,
             ),
-            pages = mapOf(
-              MediaType.MOVIE to 3,
-              MediaType.TV to 1,
-            ),
-            canFetchMore = mapOf(
-              MediaType.MOVIE to false,
-              MediaType.TV to true,
-            ),
-            tabs = mapOf(
-              MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-              MediaTab.TV to null,
-            ),
+            page = 3,
+            canFetchMore = false,
           ),
         ),
       )
@@ -349,15 +240,16 @@ class UserDataViewModelTest {
       .mockObserveAccount {
         mockResponse(Result.failure(Exception()))
       }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Error.Unknown,
-            MediaType.TV to UserDataForm.Error.Unknown,
-          ),
+          form = UserDataForm.Error.Unknown,
         ),
       )
       .mockFetchUserData {
@@ -368,25 +260,16 @@ class UserDataViewModelTest {
       .onRefresh()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Data(
-              mediaType = MediaType.MOVIE,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.movies().data,
-              ),
-              totalResults = UserDataResponseFactory.movies().totalResults,
+          form = UserDataForm.Data(
+            mediaType = MediaType.MOVIE,
+            paginationData = mapOf(
+              1 to UserDataResponseFactory.movies().data,
             ),
-            MediaType.TV to UserDataForm.Error.Unknown,
+            totalResults = UserDataResponseFactory.movies().totalResults,
           ),
-          pages = mapOf(
-            MediaType.MOVIE to 2,
-            MediaType.TV to 1,
-          ),
-          tabs = mapOf(
-            MediaTab.Movie to 30,
-            MediaTab.TV to null,
-          ),
+          page = 2,
         ),
       )
   }
@@ -397,18 +280,18 @@ class UserDataViewModelTest {
       .mockObserveAccount {
         mockResponse(Result.failure(Exception()))
       }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Error.Unknown,
-            MediaType.TV to UserDataForm.Error.Unknown,
-          ),
+          form = UserDataForm.Error.Unknown,
         ),
       )
-      .selectTab(1)
       .mockFetchUserData {
         mockSuccess(
           flowOf(Result.success(UserDataResponseFactory.tv())),
@@ -417,26 +300,16 @@ class UserDataViewModelTest {
       .onRefresh()
       .assertUiState(
         expectedUiState = createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Error.Unknown,
-            MediaType.TV to UserDataForm.Data(
-              mediaType = MediaType.TV,
-              paginationData = mapOf(
-                1 to UserDataResponseFactory.tv().data,
-              ),
-              totalResults = UserDataResponseFactory.tv().totalResults,
+          form = UserDataForm.Data(
+            mediaType = MediaType.TV,
+            paginationData = mapOf(
+              1 to UserDataResponseFactory.tv().data,
             ),
+            totalResults = UserDataResponseFactory.tv().totalResults,
           ),
-          selectedTabIndex = 1,
-          pages = mapOf(
-            MediaType.MOVIE to 1,
-            MediaType.TV to 2,
-          ),
-          tabs = mapOf(
-            MediaTab.Movie to null,
-            MediaTab.TV to UserDataResponseFactory.tv().totalResults,
-          ),
+          page = 2,
         ),
       )
   }
@@ -448,7 +321,10 @@ class UserDataViewModelTest {
         mockResponse(Result.success(TMDBAccount.LoggedIn(AccountDetailsFactory.Pinkman())))
       }
       .mockFetchUserData { mockSuccess(Result.success(UserDataResponseFactory.movies())) }
-      .withSection(UserDataSection.Watchlist)
+      .withNavArg(
+        section = UserDataSection.Watchlist,
+        mediaType = MediaType.MOVIE,
+      )
       .buildViewModel()
       .expectUiStates(
         action = {
@@ -466,51 +342,30 @@ class UserDataViewModelTest {
         },
         uiStates = listOf(
           createUiState(
+            mediaType = MediaType.MOVIE,
             section = UserDataSection.Watchlist,
-            forms = mapOf(
-              MediaType.MOVIE to UserDataForm.Data(
-                mediaType = MediaType.MOVIE,
-                paginationData = mapOf(
-                  1 to UserDataResponseFactory.movies().data,
-                ),
-                totalResults = UserDataResponseFactory.movies().totalResults,
+            form = UserDataForm.Data(
+              mediaType = MediaType.MOVIE,
+              paginationData = mapOf(
+                1 to UserDataResponseFactory.movies().data,
               ),
-              MediaType.TV to UserDataForm.Loading,
+              totalResults = UserDataResponseFactory.movies().totalResults,
             ),
-            pages = mapOf(
-              MediaType.MOVIE to 2,
-              MediaType.TV to 1,
-            ),
-            tabs = mapOf(
-              MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-              MediaTab.TV to null,
-            ),
+            page = 2,
           ),
           createUiState(
+            mediaType = MediaType.MOVIE,
             section = UserDataSection.Watchlist,
-            forms = mapOf(
-              MediaType.MOVIE to UserDataForm.Data(
-                mediaType = MediaType.MOVIE,
-                paginationData = mapOf(
-                  1 to UserDataResponseFactory.movies().data,
-                  2 to UserDataResponseFactory.movies(2).data,
-                ),
-                totalResults = UserDataResponseFactory.movies().totalResults,
+            form = UserDataForm.Data(
+              mediaType = MediaType.MOVIE,
+              paginationData = mapOf(
+                1 to UserDataResponseFactory.movies().data,
+                2 to UserDataResponseFactory.movies(2).data,
               ),
-              MediaType.TV to UserDataForm.Loading,
+              totalResults = UserDataResponseFactory.movies().totalResults,
             ),
-            pages = mapOf(
-              MediaType.MOVIE to 3,
-              MediaType.TV to 1,
-            ),
-            canFetchMore = mapOf(
-              MediaType.MOVIE to false,
-              MediaType.TV to true,
-            ),
-            tabs = mapOf(
-              MediaTab.Movie to UserDataResponseFactory.movies().totalResults,
-              MediaTab.TV to null,
-            ),
+            page = 3,
+            canFetchMore = false,
           ),
         ),
       )
@@ -530,29 +385,17 @@ class UserDataViewModelTest {
       .switchSortDirection()
       .assertUiState(
         createUiState(
+          mediaType = MediaType.MOVIE,
           section = UserDataSection.Watchlist,
-          forms = mapOf(
-            MediaType.MOVIE to UserDataForm.Data(
-              mediaType = MediaType.MOVIE,
-              paginationData = mapOf(
-                1 to MediaItemFactory.movies(),
-              ),
-              totalResults = MediaItemFactory.movies().size,
+          form = UserDataForm.Data(
+            mediaType = MediaType.MOVIE,
+            paginationData = mapOf(
+              1 to MediaItemFactory.movies(),
             ),
-            MediaType.TV to UserDataForm.Loading,
+            totalResults = MediaItemFactory.movies().size,
           ),
-          pages = mapOf(
-            MediaType.MOVIE to 2,
-            MediaType.TV to 1,
-          ),
-          canFetchMore = mapOf(
-            MediaType.MOVIE to true,
-            MediaType.TV to true,
-          ),
-          tabs = mapOf(
-            MediaTab.Movie to MediaItemFactory.movies().size,
-            MediaTab.TV to null,
-          ),
+          page = 2,
+          canFetchMore = true,
           sortOption = SortOption(
             sortBy = SortBy.CreatedAt,
             direction = SortDirection.ASC,
@@ -562,30 +405,16 @@ class UserDataViewModelTest {
   }
 
   private fun createUiState(
-    selectedTabIndex: Int = 0,
-    tabs: Map<MediaTab, Int?> = mapOf(
-      MediaTab.Movie to null,
-      MediaTab.TV to null,
-    ),
-    pages: Map<MediaType, Int> = mapOf(
-      MediaType.MOVIE to 1,
-      MediaType.TV to 1,
-    ),
-    forms: Map<MediaType, UserDataForm<MediaItem.Media>> = mapOf(
-      MediaType.MOVIE to UserDataForm.Loading,
-      MediaType.TV to UserDataForm.Loading,
-    ),
-    canFetchMore: Map<MediaType, Boolean> = mapOf(
-      MediaType.MOVIE to true,
-      MediaType.TV to true,
-    ),
+    mediaType: MediaType,
+    page: Int = 1,
+    form: UserDataForm<MediaItem.Media> = UserDataForm.Loading,
+    canFetchMore: Boolean = true,
     section: UserDataSection,
     sortOption: SortOption = SortOption.default(SortContext.UserData),
   ): UserDataUiState = UserDataUiState(
-    selectedTabIndex = selectedTabIndex,
-    tabs = tabs,
-    pages = pages,
-    forms = forms,
+    mediaType = mediaType,
+    page = page,
+    form = form,
     canFetchMore = canFetchMore,
     section = section,
     sortOption = sortOption,
