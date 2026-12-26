@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.DisplaySettings
 import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material.icons.outlined.Groups2
@@ -51,6 +52,7 @@ import com.divinelink.feature.settings.resources.feature_settings_rate_the_appli
 import com.divinelink.feature.settings.resources.feature_settings_send_feedback_summary
 import com.divinelink.feature.settings.resources.feature_settings_send_feedback_title
 import com.divinelink.feature.settings.resources.matrix_url
+import com.divinelink.feature.settings.resources.network
 import com.divinelink.feature.settings.resources.preferences__account
 import com.divinelink.feature.settings.resources.preferences__appearance
 import com.divinelink.feature.settings.resources.settings
@@ -140,6 +142,14 @@ fun SettingsScreen(
           icon = IconWrapper.Vector(Icons.Outlined.Backup),
           text = stringResource(Res.string.backup_and_restore),
           onClick = { onNavigate(Navigation.BackupAndRestoreSettingsRoute) },
+        )
+      }
+
+      item {
+        SettingsClickItem(
+          icon = IconWrapper.Vector(Icons.Outlined.Cloud),
+          text = stringResource(Res.string.network),
+          onClick = { onNavigate(Navigation.Settings.NetworkRoute) },
         )
       }
 

@@ -1,6 +1,8 @@
 package com.divinelink.core.datastore
 
 import androidx.compose.ui.graphics.Color
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import app.cash.turbine.test
 import com.divinelink.core.designsystem.theme.model.ColorSystem
 import com.divinelink.core.designsystem.theme.model.Theme
@@ -8,6 +10,7 @@ import com.divinelink.core.designsystem.theme.seedLong
 import com.divinelink.core.model.details.rating.RatingSource
 import com.divinelink.core.testing.RoboTest
 import com.divinelink.core.testing.datastore.TestDatastoreFactory
+import com.divinelink.core.testing.factories.datastore.crypto.TestDataEncryptor
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import kotlinx.coroutines.flow.first
@@ -22,6 +25,13 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   private val fakeDataStore = TestDatastoreFactory.create()
 
+  private fun initDataStore(
+    datastore: DataStore<Preferences> = fakeDataStore,
+  ): DataStorePreferenceStorage = DataStorePreferenceStorage(
+    dataStore = datastore,
+    dataEncryptor = TestDataEncryptor(),
+  )
+
   @AfterTest
   fun tearDown() {
     stopKoin()
@@ -29,7 +39,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test selectTheme sets selectedTheme`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.selectTheme("test_theme")
 
@@ -38,7 +48,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test default selectedTheme is System`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.selectedTheme.first() shouldBe Theme.SYSTEM.storageKey
     storage.selectedTheme.first() shouldNotBe Theme.DARK.storageKey
@@ -47,7 +57,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test color system updates`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.colorSystem.test {
       awaitItem() shouldBe ColorSystem.Dynamic
@@ -59,7 +69,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test default custom color and updates`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.customColor.test {
       awaitItem() shouldBe seedLong
@@ -72,7 +82,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test setBlackBackgrounds sets isBlackBackgroundsEnabled`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.setBlackBackgrounds(true)
 
@@ -85,7 +95,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test spoilersObfuscation value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.spoilersObfuscation.test {
       awaitItem() shouldBe false
@@ -98,7 +108,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test spoilersObfuscation does not trigger new emissions with the same value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.spoilersObfuscation.test {
       awaitItem() shouldBe false
@@ -112,7 +122,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test MovieRatingSource default value is TMDB`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.movieRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -121,7 +131,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test MovieRatingSource value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.movieRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -136,7 +146,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test MovieRatingSource does not trigger new emissions with the same value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.movieRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -150,7 +160,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test TVRatingSource default value is TMDB`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.tvRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -159,7 +169,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test TVRatingSource value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.tvRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -174,7 +184,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test TVRatingSource does not trigger new emissions with the same value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.tvRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -188,7 +198,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test EpisodesRatingSource default value is TMDB`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.episodesRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -197,7 +207,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test EpisodesRatingSource value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.episodesRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -212,7 +222,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test EpisodesRatingSource does not trigger new emissions with the same value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.episodesRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -226,7 +236,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test SeasonsRatingSource default value is TMDB`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.seasonsRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -235,7 +245,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test SeasonsRatingSource value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.seasonsRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB
@@ -250,7 +260,7 @@ class DataStorePreferenceStorageTest : RoboTest() {
 
   @Test
   fun `test SeasonsRatingSource does not trigger new emissions with the same value`() = runTest {
-    storage = DataStorePreferenceStorage(fakeDataStore)
+    storage = initDataStore()
 
     storage.seasonsRatingSource.test {
       awaitItem() shouldBe RatingSource.TMDB

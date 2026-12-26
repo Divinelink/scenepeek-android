@@ -6,4 +6,5 @@ import org.koin.dsl.module
 
 actual val ktorEngineModule = module {
   single<HttpClientEngine> { Darwin.create() }
+  single<HttpClientEngine>(proxyEngine) { Darwin.create() }
 }

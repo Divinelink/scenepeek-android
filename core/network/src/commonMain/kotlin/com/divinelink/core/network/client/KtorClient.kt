@@ -4,6 +4,7 @@ package com.divinelink.core.network.client
 
 import com.divinelink.core.commons.Constants
 import com.divinelink.core.commons.provider.BuildConfigProvider
+import com.divinelink.core.datastore.PreferenceStorage
 import com.divinelink.core.model.exception.AppException
 import com.divinelink.core.network.client.error.ClientErrorResponse
 import com.divinelink.core.network.client.error.extractErrorMessage
@@ -32,6 +33,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -50,7 +52,12 @@ private const val TIMEOUT_MILLIS = 30_000L
 fun ktorClient(
   engine: HttpClientEngine,
   config: BuildConfigProvider,
-): HttpClient = HttpClient(engine) {
+  storage: PreferenceStorage? = null,
+  scope: CoroutineScope? = null,
+): HttpClient = HttpClient(
+  engine = engine
+    .configureProxy(scope = scope, storage = storage),
+) {
   install(Logging) {
     logger = HttpLogger()
     level = if (config.isDebug) LogLevel.ALL else LogLevel.NONE

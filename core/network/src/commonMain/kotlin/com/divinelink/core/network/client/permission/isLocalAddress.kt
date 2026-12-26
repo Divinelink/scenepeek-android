@@ -10,7 +10,7 @@ fun Url.isLocalAddress(): Boolean {
     return true
   }
 
-  if (host.endsWith(".local")) {
+  if (host.endsWith(".local") || host.endsWith(".home")) {
     return true
   }
 

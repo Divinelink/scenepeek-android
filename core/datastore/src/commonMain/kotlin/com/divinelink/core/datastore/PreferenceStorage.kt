@@ -1,9 +1,12 @@
+@file:Suppress("TooManyFunctions")
+
 package com.divinelink.core.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
@@ -23,8 +26,15 @@ import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_STREAMING_SERVICES_VISIBLE
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_TV_RATING_SOURCE
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_UPDATER_OPT_IN
+import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_HOST
+import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_PASSWORD
+import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_PORT
+import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_TYPE
+import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_USERNAME
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.homeSectionDisplayOrderKey
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.homeSectionHiddenKey
+import com.divinelink.core.datastore.crypto.DataEncryptor
+import com.divinelink.core.datastore.crypto.EncryptionSecretKey
 import com.divinelink.core.designsystem.theme.model.ColorSystem
 import com.divinelink.core.designsystem.theme.model.Theme
 import com.divinelink.core.designsystem.theme.seedLong
@@ -34,7 +44,9 @@ import com.divinelink.core.model.home.MediaListSection
 import com.divinelink.core.model.locale.AppLanguage
 import com.divinelink.core.model.locale.Country
 import com.divinelink.core.model.locale.Language
+import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
+import com.divinelink.core.model.preferences.ProxyConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -82,10 +94,17 @@ interface PreferenceStorage {
   val homeSections: Flow<HomeSectionsConfig>
 
   val appSettings: Flow<AppSettings>
+
+  val proxyConfig: Flow<ProxyConfig>
+  suspend fun setProxyHost(host: String)
+  suspend fun setProxyPort(port: Int)
+  suspend fun setProxyType(type: ProxyType)
 }
 
-class DataStorePreferenceStorage(private val dataStore: DataStore<Preferences>) :
-  PreferenceStorage {
+class DataStorePreferenceStorage(
+  private val dataStore: DataStore<Preferences>,
+  private val dataEncryptor: DataEncryptor,
+) : PreferenceStorage {
 
   companion object {
     const val PREFS_NAME = "application_preferences"
@@ -117,6 +136,12 @@ class DataStorePreferenceStorage(private val dataStore: DataStore<Preferences>) 
 
     val AUTOMATIC_BACKUPS = booleanPreferencesKey("automatic_backups")
     val BACKUP_PATH = stringPreferencesKey("backup_path")
+
+    val PROXY_HOST = stringPreferencesKey("proxy_host")
+    val PROXY_PORT = intPreferencesKey("proxy_port")
+    val PROXY_USERNAME = stringPreferencesKey("proxy_username")
+    val PROXY_PASSWORD = stringPreferencesKey("proxy_password")
+    val PROXY_TYPE = stringPreferencesKey("proxy_type")
   }
 
   override val appSettings: Flow<AppSettings> = dataStore.data.map { preferences ->
@@ -131,6 +156,26 @@ class DataStorePreferenceStorage(private val dataStore: DataStore<Preferences>) 
       region = preferences[PREF_REGION_CODE]
         ?.let { code -> Country.fromCode(code) }
         ?: Country.UNITED_STATES,
+    )
+  }.distinctUntilChanged()
+
+  override val proxyConfig: Flow<ProxyConfig> = dataStore.data.map { preferences ->
+    ProxyConfig(
+      host = preferences[PROXY_HOST],
+      port = preferences[PROXY_PORT],
+      username = preferences[PROXY_USERNAME]?.let { cipherUsername ->
+        dataEncryptor.decrypt(
+          secret = EncryptionSecretKey.PROXY_USERNAME,
+          ciphertext = cipherUsername,
+        )
+      },
+      password = preferences[PROXY_PASSWORD]?.let { cipherPassword ->
+        dataEncryptor.decrypt(
+          secret = EncryptionSecretKey.PROXY_PASSWORD,
+          ciphertext = cipherPassword,
+        )
+      },
+      type = ProxyType.from(preferences[PROXY_TYPE]),
     )
   }.distinctUntilChanged()
 
@@ -279,7 +324,8 @@ class DataStorePreferenceStorage(private val dataStore: DataStore<Preferences>) 
 
   override suspend fun updateHomeSectionsOrder(sections: List<MediaListSection.Home>) {
     dataStore.edit { preferences ->
-      preferences[homeSectionDisplayOrderKey] = sections.joinToString(separator = ",") { it.key }
+      preferences[homeSectionDisplayOrderKey] =
+        sections.joinToString(separator = ",") { it.key }
     }
   }
 
@@ -289,5 +335,17 @@ class DataStorePreferenceStorage(private val dataStore: DataStore<Preferences>) 
 
   override suspend fun setAutomaticBackups(enabled: Boolean) {
     dataStore.edit { it[AUTOMATIC_BACKUPS] = enabled }
+  }
+
+  override suspend fun setProxyHost(host: String) {
+    dataStore.edit { it[PROXY_HOST] = host }
+  }
+
+  override suspend fun setProxyPort(port: Int) {
+    dataStore.edit { it[PROXY_PORT] = port }
+  }
+
+  override suspend fun setProxyType(type: ProxyType) {
+    dataStore.edit { it[PROXY_TYPE] = type.value }
   }
 }

@@ -65,6 +65,13 @@ class ScenePeekAppState internal constructor(
     getCurrentTopLevelDestination(backStack)
   }
 
+  val proxyConfig = preferencesRepository.proxyConfig
+    .stateIn(
+      scope = scope,
+      started = SharingStarted.WhileSubscribed(SUBSCRIPTION_TIMEOUT),
+      initialValue = null,
+    )
+
   val isOffline = networkMonitor.isOnline
     .map(Boolean::not)
     .stateIn(

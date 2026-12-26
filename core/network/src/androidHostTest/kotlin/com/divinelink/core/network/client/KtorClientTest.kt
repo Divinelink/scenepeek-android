@@ -1,11 +1,17 @@
 package com.divinelink.core.network.client
 
 import com.divinelink.core.fixtures.core.commons.PreviewBuildConfigProvider
+import com.divinelink.core.fixtures.model.preferences.ProxyConfigFactory
 import com.divinelink.core.model.exception.AppException
+import com.divinelink.core.testing.storage.FakePreferenceStorage
+import com.divinelink.core.testing.testScope
 import io.kotest.matchers.shouldBe
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.ProxyBuilder
+import io.ktor.client.engine.http
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.respondOk
 import io.ktor.client.plugins.ConnectTimeoutException
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
@@ -281,5 +287,95 @@ class KtorClientTest {
     }.apply {
       assert(this.message == customMessage)
     }
+  }
+
+  @Test
+  fun `test multiple ktor engines with different proxy options`() = runTest {
+    val socksProxy = ProxyConfigFactory.socks
+
+    val defaultEngine = MockEngine {
+      respondOk()
+    }
+
+    val proxyEngine = MockEngine {
+      respondOk()
+    }
+
+    defaultEngine.config.proxy shouldBe null
+    proxyEngine.config.proxy shouldBe null
+
+    val defaultClient = ktorClient(
+      engine = defaultEngine,
+      config = config,
+    )
+
+    val proxyClient = ktorClient(
+      engine = proxyEngine,
+      config = config,
+      scope = testScope,
+      storage = FakePreferenceStorage(
+        proxyConfig = ProxyConfigFactory.socks,
+      ),
+    )
+
+    defaultEngine.config.proxy shouldBe null
+    defaultClient.engineConfig.proxy shouldBe null
+
+    proxyClient.engineConfig.proxy shouldBe ProxyBuilder.socks(
+      host = socksProxy.host!!,
+      port = socksProxy.port!!,
+    )
+    proxyEngine.config.proxy shouldBe ProxyBuilder.socks(
+      host = socksProxy.host!!,
+      port = socksProxy.port!!,
+    )
+  }
+
+  @Test
+  fun `test updating proxy option for an engine only changes this engine`() = runTest {
+    val storage = FakePreferenceStorage(
+      proxyConfig = ProxyConfigFactory.initial,
+    )
+    val httpsProxy = ProxyConfigFactory.https
+
+    val defaultEngine = MockEngine {
+      respondOk()
+    }
+
+    val proxyEngine = MockEngine {
+      respondOk()
+    }
+
+    defaultEngine.config.proxy shouldBe null
+    proxyEngine.config.proxy shouldBe null
+
+    val defaultClient = ktorClient(
+      engine = defaultEngine,
+      config = config,
+    )
+
+    val proxyClient = ktorClient(
+      engine = proxyEngine,
+      config = config,
+      scope = testScope,
+      storage = storage,
+    )
+
+    defaultEngine.config.proxy shouldBe null
+    defaultClient.engineConfig.proxy shouldBe null
+
+    storage.setProxyType(httpsProxy.type)
+    storage.setProxyHost(httpsProxy.host!!)
+    storage.setProxyPort(httpsProxy.port!!)
+
+    proxyClient.engineConfig.proxy shouldBe ProxyBuilder.http(
+      "https://${httpsProxy.host}:${httpsProxy.port}",
+    )
+    proxyEngine.config.proxy shouldBe ProxyBuilder.http(
+      "https://${httpsProxy.host}:${httpsProxy.port}",
+    )
+
+    defaultEngine.config.proxy shouldBe null
+    defaultClient.engineConfig.proxy shouldBe null
   }
 }

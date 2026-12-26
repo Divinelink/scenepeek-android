@@ -17,6 +17,8 @@ import com.divinelink.core.data.list.ListRepository
 import com.divinelink.core.data.list.ProdListRepository
 import com.divinelink.core.data.media.repository.MediaRepository
 import com.divinelink.core.data.media.repository.ProdMediaRepository
+import com.divinelink.core.data.network.NetworkRepository
+import com.divinelink.core.data.network.ProdNetworkRepository
 import com.divinelink.core.data.opendata.OpenDataRepository
 import com.divinelink.core.data.opendata.ProdOpenDataRepository
 import com.divinelink.core.data.person.repository.PersonRepository
@@ -55,6 +57,7 @@ val dataModule = module {
   singleOf(::ProdOpenDataRepository) { bind<OpenDataRepository>() }
   singleOf(::ProdTrackRepository) { bind<TrackRepository>() }
   singleOf(::ProdTabsRepository) { bind<TabsRepository>() }
+  singleOf(::ProdNetworkRepository) { bind<NetworkRepository>() }
   singleOf(::FilterRepository)
   singleOf(::UserDataRepository)
 }

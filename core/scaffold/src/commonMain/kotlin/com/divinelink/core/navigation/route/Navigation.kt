@@ -42,6 +42,12 @@ sealed interface Navigation : NavKey {
   data object BackupAndRestoreSettingsRoute : Navigation
 
   @Serializable
+  sealed interface Settings : Navigation {
+    @Serializable
+    data object NetworkRoute : Navigation
+  }
+
+  @Serializable
   data class JellyseerrSettingsRoute(val withNavigationBar: Boolean) : Navigation
 
   @Serializable

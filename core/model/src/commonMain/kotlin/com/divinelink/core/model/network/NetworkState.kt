@@ -6,6 +6,8 @@ sealed interface NetworkState {
     data object Persistent : Online
   }
 
+  data object ProxyActive : NetworkState
+
   sealed interface Offline : NetworkState {
     data object Initial : Offline
     data object Persistent : Offline

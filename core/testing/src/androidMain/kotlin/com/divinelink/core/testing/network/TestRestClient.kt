@@ -5,6 +5,7 @@ import com.divinelink.core.fixtures.core.commons.PreviewBuildConfigProvider
 import com.divinelink.core.network.client.TMDbClient
 import com.divinelink.core.testing.commons.provider.TestSecretProvider
 import com.divinelink.core.testing.storage.FakePreferenceStorage
+import com.divinelink.core.testing.testScope
 
 class TestRestClient {
 
@@ -28,6 +29,7 @@ class TestRestClient {
       config = PreviewBuildConfigProvider(),
       secret = TestSecretProvider(),
       storage = FakePreferenceStorage(),
+      scope = testScope,
     )
 
     restClient.get<T>(url = url)
@@ -42,6 +44,7 @@ class TestRestClient {
       config = PreviewBuildConfigProvider(),
       secret = TestSecretProvider(),
       storage = FakePreferenceStorage(),
+      scope = testScope,
     )
 
     restClient.get<T>(url = url)
@@ -56,6 +59,7 @@ class TestRestClient {
       config = PreviewBuildConfigProvider(),
       secret = TestSecretProvider(),
       storage = FakePreferenceStorage(),
+      scope = testScope,
     )
 
     restClient.delete<T>(url = url)
@@ -71,6 +75,7 @@ class TestRestClient {
       config = PreviewBuildConfigProvider(),
       secret = TestSecretProvider(),
       storage = FakePreferenceStorage(),
+      scope = testScope,
     )
 
     return restClient.post(url = url, body = body)

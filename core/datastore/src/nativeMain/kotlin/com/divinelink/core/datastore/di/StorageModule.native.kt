@@ -49,6 +49,7 @@ actual val storageModule = module {
   single<PreferenceStorage> {
     DataStorePreferenceStorage(
       dataStore = createDataStore(DataStorePreferenceStorage.PREFS_NAME),
+      dataEncryptor = get(),
     )
   }
 

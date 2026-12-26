@@ -40,6 +40,7 @@ import com.divinelink.feature.settings.app.account.jellyseerr.JellyseerrSettings
 import com.divinelink.feature.settings.app.appearance.AppearanceSettingsViewModel
 import com.divinelink.feature.settings.app.backup.BackupViewModel
 import com.divinelink.feature.settings.app.details.DetailsPreferencesViewModel
+import com.divinelink.feature.settings.app.network.NetworkSettingsViewModel
 import com.divinelink.feature.settings.app.updates.AppUpdatesViewModel
 import com.divinelink.feature.settings.permission.localnetwork.LocalNetworkAccessViewModel
 import com.divinelink.feature.tmdb.auth.TMDBAuthViewModel
@@ -95,6 +96,7 @@ val appViewModelModule = module {
   viewModelOf(::LocalNetworkAccessViewModel)
   viewModelOf(::CreateIssueViewModel)
   viewModelOf(::UserDataSectionViewModel)
+  viewModelOf(::NetworkSettingsViewModel)
 
   // Components
   viewModelOf(::SwitchViewButtonViewModel)

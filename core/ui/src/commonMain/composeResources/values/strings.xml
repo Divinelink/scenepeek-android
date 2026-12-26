@@ -243,4 +243,16 @@
   <string name="all_seasons">All seasons</string>
   <string name="all_episodes">All episodes</string>
   <string name="episode_number">Episode %1$s</string>
+  <string name="test_failed">Test failed</string>
+  <string name="test_successful">Test successful</string>
+  <string name="saved_proxy_settings">Saved proxy settings</string>
+  <string name="reset">Reset</string>
+  <string name="test_connection">Test connection</string>
+  <string name="proxy" translatable="false">Proxy</string>
+  <string name="type">Type</string>
+  <string name="port">Port</string>
+  <string name="host">Host</string>
+  <string name="enabled_proxy">Proxy is active</string>
+  <string name="online">Online</string>
+  <string name="connection_failed">Connection failed</string>
 </resources>

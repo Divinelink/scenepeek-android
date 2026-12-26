@@ -35,9 +35,9 @@ datastore = '1.2.1'
 kotlinx-coroutines = '1.11.0'
 
 # Network & Serialization
-ktor = "3.4.3"
-kotlinx-serialization = "1.11.0"
-kotlinx-io = "0.9.1"
+ktor = "3.6.3"
+kotlinx-serialization = "1.13.0"
+kotlinx-io = "0.9.3"
 
 # Depedency Injection
 koin = "4.2.2"

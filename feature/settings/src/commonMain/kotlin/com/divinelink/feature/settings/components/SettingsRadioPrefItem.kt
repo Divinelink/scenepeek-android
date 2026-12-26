@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -29,6 +30,7 @@ fun <T> SettingsRadioPrefItem(
   listItems: List<T>,
   selectedOption: T,
   displayText: @Composable (T) -> String,
+  summary: String? = null,
   onSelected: (T) -> Unit,
 ) {
   var showDialog by remember { mutableStateOf(false) }
@@ -72,9 +74,18 @@ fun <T> SettingsRadioPrefItem(
         style = MaterialTheme.typography.bodyLarge,
       )
       Text(
-        text = displayText(selectedOption),
+        text = summary ?: displayText(selectedOption),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.secondary,
+      )
+    }
+
+    if (summary != null) {
+      Spacer(modifier = Modifier.weight(1f))
+      Text(
+        text = displayText(selectedOption),
+        color = MaterialTheme.colorScheme.primary,
+        style = MaterialTheme.typography.bodyMedium,
       )
     }
   }
