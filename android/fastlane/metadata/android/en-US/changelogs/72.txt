@@ -1,0 +1,6 @@
+🎉 Update v0.43.0
+
+- Added proxy configuration option in Settings > Network
+- Improved TMDB authentication process. Resolved an issue preventing some users from logging in on their first attempt
+
+We're constantly working on improvements and new features. Stay tuned for more updates!

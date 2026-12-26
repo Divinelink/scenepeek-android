@@ -1,6 +1,6 @@
 [versions]
-version-name = "0.42.0"
-version-code = "69"
+version-name = "0.43.0"
+version-code = "72"
 
 compile-sdk = "37"
 target-sdk = "37"

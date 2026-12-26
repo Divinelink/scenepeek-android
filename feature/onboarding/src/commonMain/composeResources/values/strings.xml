@@ -134,4 +134,7 @@
   <string name="v69_nearby_devices_permission">- Added Nearby Devices permission to access local networks. This is required for Seerr to work on local networks for Android 17+</string>
   <string name="v69_seerr_report_issues">- Added the ability to report issues on available media for Seerr users</string>
   <string name="v69_spanish_translations">- Added Spanish translations</string>
+
+  <string name="v72_network_proxy_setting">- Added proxy configuration option in Settings > Network</string>
+  <string name="v72_improve_auth">- Improved TMDB authentication process. Resolved an issue preventing some users from logging in on their first attempt.</string>
 </resources>

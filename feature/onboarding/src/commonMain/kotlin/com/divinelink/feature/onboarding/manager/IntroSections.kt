@@ -106,6 +106,8 @@ import com.divinelink.feature.onboarding.resources.v69_next_up_sorting_options
 import com.divinelink.feature.onboarding.resources.v69_rate_with_half_steps
 import com.divinelink.feature.onboarding.resources.v69_seerr_report_issues
 import com.divinelink.feature.onboarding.resources.v69_spanish_translations
+import com.divinelink.feature.onboarding.resources.v72_improve_auth
+import com.divinelink.feature.onboarding.resources.v72_network_proxy_setting
 import com.divinelink.feature.onboarding.resources.Res as R
 
 object IntroSections {
@@ -437,6 +439,15 @@ object IntroSections {
     IntroSection.Text(UIText.ResourceText(R.string.v69_spanish_translations)),
   )
 
+  val v72 = listOf(
+    IntroSection.Header(UIText.ResourceText(UiString.changelog)),
+    IntroSection.WhatsNew("v0.43.0"),
+    IntroSection.SecondaryHeader.Added,
+    IntroSection.Text(UIText.ResourceText(R.string.v72_network_proxy_setting)),
+    IntroSection.SecondaryHeader.Fixed,
+    IntroSection.Text(UIText.ResourceText(R.string.v72_improve_auth)),
+  )
+
   /**
    * A map of changelog sections keyed by version code.
    */
@@ -470,5 +481,6 @@ object IntroSections {
     64 to v64,
     67 to v67,
     69 to v69,
+    72 to v72,
   )
 }
