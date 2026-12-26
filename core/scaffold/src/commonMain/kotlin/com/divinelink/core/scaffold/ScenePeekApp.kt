@@ -17,6 +17,7 @@ import com.divinelink.core.designsystem.theme.AppTheme
 import com.divinelink.core.model.UIText
 import com.divinelink.core.model.config.ConfigMessage
 import com.divinelink.core.model.network.NetworkState
+import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.navigation.route.Navigation
 import com.divinelink.core.ui.MainUiEvent
 import com.divinelink.core.ui.MainUiState
@@ -30,7 +31,6 @@ import com.divinelink.core.ui.network.AnnouncementPopup
 import com.divinelink.core.ui.network.NetworkStatusIndicator
 import com.divinelink.core.ui.resources.core_ui_okay
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val NETWORK_STATUS_ANIMATION_DURATION = 4000L
@@ -48,29 +48,39 @@ fun ScenePeekApp(
   val isFirstLaunch by state.isInitialOnboarding.collectAsStateWithLifecycle()
   val theme by state.themePreferences.collectAsStateWithLifecycle()
   val announcement by state.announcement.collectAsStateWithLifecycle()
+  val proxy by state.proxyConfig.collectAsStateWithLifecycle()
   val urlHandler = rememberUrlHandler()
 
   var networkState by remember { mutableStateOf<NetworkState>(NetworkState.Online.Persistent) }
   var announcementMessage by remember { mutableStateOf<ConfigMessage?>(null) }
 
-  LaunchedEffect(isOffline) {
-    state.scope.launch {
-      when {
-        isOffline -> {
-          networkState = NetworkState.Offline.Initial
-          delay(NETWORK_STATUS_ANIMATION_DURATION.milliseconds)
-          if (networkState is NetworkState.Offline.Initial) {
-            networkState = NetworkState.Offline.Persistent
-          }
+  LaunchedEffect(proxy, isOffline) {
+    when {
+      isOffline -> {
+        networkState = NetworkState.Offline.Initial
+        delay(NETWORK_STATUS_ANIMATION_DURATION.milliseconds)
+        if (isOffline && networkState is NetworkState.Offline.Initial) {
+          networkState = NetworkState.Offline.Persistent
         }
-        else -> {
-          if (networkState is NetworkState.Offline) {
-            networkState = NetworkState.Online.Initial
-            delay(NETWORK_STATUS_ANIMATION_DURATION.milliseconds)
-            if (networkState is NetworkState.Online.Initial) {
-              networkState = NetworkState.Online.Persistent
-            }
+      }
+      proxy?.type != ProxyType.NONE && networkState !is NetworkState.Offline -> {
+        networkState = NetworkState.ProxyActive
+        delay(NETWORK_STATUS_ANIMATION_DURATION.milliseconds)
+        networkState = if (isOffline) {
+          NetworkState.Offline.Persistent
+        } else {
+          NetworkState.Online.Persistent
+        }
+      }
+      else -> {
+        if (networkState is NetworkState.Offline) {
+          networkState = NetworkState.Online.Initial
+          delay(NETWORK_STATUS_ANIMATION_DURATION.milliseconds)
+          if (!isOffline && networkState is NetworkState.Online.Initial) {
+            networkState = NetworkState.Online.Persistent
           }
+        } else {
+          networkState = NetworkState.Online.Persistent
         }
       }
     }

@@ -25,23 +25,31 @@ import com.divinelink.core.ui.UiString
 import com.divinelink.core.ui.provider.NetworkStateParameterProvider
 import com.divinelink.core.ui.resources.core_ui_connected
 import com.divinelink.core.ui.resources.core_ui_not_connected
+import com.divinelink.core.ui.resources.enabled_proxy
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun NetworkStatusIndicator(networkState: NetworkState) {
   val text = when (networkState) {
     is NetworkState.Offline -> stringResource(UiString.core_ui_not_connected)
-    else -> stringResource(UiString.core_ui_connected)
+    NetworkState.Online.Initial -> stringResource(UiString.core_ui_connected)
+    NetworkState.Online.Persistent -> ""
+    NetworkState.ProxyActive -> stringResource(UiString.enabled_proxy)
   }
 
   AnimatedVisibility(
-    visible = networkState is NetworkState.Offline || networkState is NetworkState.Online.Initial,
+    modifier = Modifier.fillMaxWidth(),
+    visible = networkState is NetworkState.Offline ||
+      networkState is NetworkState.Online.Initial ||
+      networkState is NetworkState.ProxyActive,
   ) {
     val color by animateColorAsState(
       targetValue = when (networkState) {
         is NetworkState.Offline.Initial -> MaterialTheme.colorScheme.primary
         is NetworkState.Online.Initial -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.surface
+        NetworkState.ProxyActive -> MaterialTheme.colorScheme.surface
+        NetworkState.Offline.Persistent -> MaterialTheme.colorScheme.surface
+        NetworkState.Online.Persistent -> MaterialTheme.colorScheme.surface
       },
       label = "NetworkStatusIndicatorColor",
     )
