@@ -18,7 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 enum class TextFieldMode {
   DEFAULT,
   NUMBERS_ONLY,
-  PASSWORD
+  PASSWORD,
 }
 
 @Composable

@@ -38,7 +38,6 @@ fun AlertDialogInputText(
           Text(stringResource(UiString.core_ui_cancel))
         },
       )
-
     },
     confirmButton = {
       TextButton(

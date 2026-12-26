@@ -9,6 +9,8 @@ import com.divinelink.core.model.UIText
 import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.ProxyConfig
 import com.divinelink.core.ui.UiString
+import com.divinelink.core.ui.resources.connection_failed
+import com.divinelink.core.ui.resources.online
 import com.divinelink.core.ui.resources.saved_proxy_settings
 import com.divinelink.core.ui.resources.test_failed
 import com.divinelink.core.ui.resources.test_successful
@@ -87,7 +89,7 @@ class NetworkSettingsViewModel(
           onSuccess = {
             _uiState.update {
               it.copy(
-                connectionStatus = DisplayMessage.Success(UIText.StringText("Online")),
+                connectionStatus = DisplayMessage.Success(UIText.ResourceText(UiString.online)),
                 testingConnection = false,
               )
             }
@@ -95,7 +97,9 @@ class NetworkSettingsViewModel(
           onFailure = {
             _uiState.update {
               it.copy(
-                connectionStatus = DisplayMessage.Error(UIText.StringText("Connection failed")),
+                connectionStatus = DisplayMessage.Error(
+                  UIText.ResourceText(UiString.connection_failed),
+                ),
                 testingConnection = false,
               )
             }

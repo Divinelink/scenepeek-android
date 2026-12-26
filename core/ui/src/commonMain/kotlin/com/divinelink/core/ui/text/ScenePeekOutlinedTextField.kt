@@ -29,28 +29,28 @@ fun ScenePeekOutlinedTextField(
     TextFieldMode.DEFAULT,
     TextFieldMode.NUMBERS_ONLY,
       -> OutlinedTextField(
-      modifier = modifier,
-      label = { label?.let { Text(label) } },
-      value = value ?: "",
-      keyboardOptions = KeyboardOptions.Default.copy(
-        keyboardType = keyboardType,
-      ),
-      onValueChange = { newValue ->
-        if (newValue.length > charLimit) return@OutlinedTextField
+        modifier = modifier,
+        label = { label?.let { Text(label) } },
+        value = value ?: "",
+        keyboardOptions = KeyboardOptions.Default.copy(
+          keyboardType = keyboardType,
+        ),
+        onValueChange = { newValue ->
+          if (newValue.length > charLimit) return@OutlinedTextField
 
-        when (mode) {
-          TextFieldMode.DEFAULT -> onValueChange(newValue)
-          TextFieldMode.NUMBERS_ONLY -> {
-            if (newValue.all { char -> char.isDigit() }) {
-              onValueChange(newValue)
+          when (mode) {
+            TextFieldMode.DEFAULT -> onValueChange(newValue)
+            TextFieldMode.NUMBERS_ONLY -> {
+              if (newValue.all { char -> char.isDigit() }) {
+                onValueChange(newValue)
+              }
             }
           }
-        }
-      },
-      singleLine = true,
-      maxLines = maxLines,
-      minLines = minLines,
-    )
+        },
+        singleLine = true,
+        maxLines = maxLines,
+        minLines = minLines,
+      )
 
     TextFieldMode.PASSWORD -> Unit
 //      OutlinedSecureTextField(

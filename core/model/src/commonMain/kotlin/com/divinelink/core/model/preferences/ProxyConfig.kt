@@ -8,7 +8,6 @@ data class ProxyConfig(
   val username: String?,
   val password: String?,
   val type: ProxyType,
-  val enabled: Boolean,
 ) {
   companion object {
     val initial = ProxyConfig(
@@ -17,7 +16,6 @@ data class ProxyConfig(
       username = null,
       password = null,
       type = ProxyType.NONE,
-      enabled = false,
     )
   }
 }

@@ -49,8 +49,8 @@ class TestPreferencesRepository(
   private val _appSettings = MutableStateFlow(appSettings)
   override val appSettings: Flow<AppSettings> = _appSettings
 
-  private val _proxySettings = MutableStateFlow(proxyConfig)
-  override val proxyConfig: Flow<ProxyConfig> = _proxySettings
+  private val _proxyConfig = MutableStateFlow(proxyConfig)
+  override val proxyConfig: Flow<ProxyConfig> = _proxyConfig
 
   override suspend fun switchViewMode(section: ViewableSection) {
     val currentViewMode = _uiPreferences.value.viewModes[section]
@@ -217,26 +217,20 @@ class TestPreferencesRepository(
     }
 
   override suspend fun setProxyType(proxyType: ProxyType) {
-    _proxySettings.value = _proxySettings.value.copy(
+    _proxyConfig.value = _proxyConfig.value.copy(
       type = proxyType,
     )
   }
 
   override suspend fun setProxyHost(host: String) {
-    _proxySettings.value = _proxySettings.value.copy(
+    _proxyConfig.value = _proxyConfig.value.copy(
       host = host,
     )
   }
 
   override suspend fun setProxyPort(port: Int) {
-    _proxySettings.value = _proxySettings.value.copy(
+    _proxyConfig.value = _proxyConfig.value.copy(
       port = port,
-    )
-  }
-
-  override suspend fun setProxyEnabled(enabled: Boolean) {
-    _proxySettings.value = _proxySettings.value.copy(
-      enabled = enabled,
     )
   }
 }

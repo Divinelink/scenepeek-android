@@ -27,9 +27,7 @@ class ProdNetworkService(
     }
   }
 
-  override suspend fun testProxyConfig(
-    config: ProxyConfig,
-  ): Result<Unit> = runCatching {
+  override suspend fun testProxyConfig(config: ProxyConfig): Result<Unit> = runCatching {
     testKtorClient(config).get(urlString = TEST_URL)
   }
 

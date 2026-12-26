@@ -253,4 +253,6 @@
   <string name="port">Port</string>
   <string name="host">Host</string>
   <string name="enabled_proxy">Proxy is active</string>
+  <string name="online">Online</string>
+  <string name="connection_failed">Connection failed</string>
 </resources>

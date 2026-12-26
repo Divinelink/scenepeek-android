@@ -3,8 +3,10 @@ package com.divinelink.core.testing
 import com.divinelink.core.commons.domain.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
+val testScope = TestScope(UnconfinedTestDispatcher())
 private val testScheduler = UnconfinedTestDispatcher(TestCoroutineScheduler())
 
 class TestDispatcherProvider : DispatcherProvider {

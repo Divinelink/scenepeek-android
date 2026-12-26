@@ -9,7 +9,9 @@ import com.divinelink.core.model.home.MediaListSection
 import com.divinelink.core.model.locale.AppLanguage
 import com.divinelink.core.model.locale.Country
 import com.divinelink.core.model.locale.Language
+import com.divinelink.core.model.network.ProxyType
 import com.divinelink.core.model.preferences.AppSettings
+import com.divinelink.core.model.preferences.ProxyConfig
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -26,6 +28,7 @@ class FakePreferenceStorage(
   appLanguage: AppLanguage = AppLanguage.DEFAULT,
   homeSections: HomeSectionsConfig = HomeSectionsConfig.initial,
   appSettings: AppSettings = AppSettings.initial,
+  proxyConfig: ProxyConfig = ProxyConfig.initial,
 ) : PreferenceStorage {
 
   private val _selectedTheme = MutableStateFlow(selectedTheme)
@@ -63,6 +66,9 @@ class FakePreferenceStorage(
 
   private val _homeSections = MutableStateFlow(homeSections)
   override val homeSections: Flow<HomeSectionsConfig> = _homeSections
+
+  private val _proxyConfig = MutableStateFlow(proxyConfig)
+  override val proxyConfig: Flow<ProxyConfig> = _proxyConfig
 
   override suspend fun selectTheme(theme: String) {
     _selectedTheme.value = theme
@@ -147,6 +153,24 @@ class FakePreferenceStorage(
   override suspend fun setBackupPath(path: String) {
     _appSettings.value = _appSettings.value.copy(
       backupPath = path,
+    )
+  }
+
+  override suspend fun setProxyHost(host: String) {
+    _proxyConfig.value = _proxyConfig.value.copy(
+      host = host,
+    )
+  }
+
+  override suspend fun setProxyPort(port: Int) {
+    _proxyConfig.value = _proxyConfig.value.copy(
+      port = port,
+    )
+  }
+
+  override suspend fun setProxyType(type: ProxyType) {
+    _proxyConfig.value = _proxyConfig.value.copy(
+      type = type,
     )
   }
 }

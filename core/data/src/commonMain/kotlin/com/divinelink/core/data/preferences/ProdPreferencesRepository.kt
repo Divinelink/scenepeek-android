@@ -166,8 +166,4 @@ class ProdPreferencesRepository(
   override suspend fun setProxyPort(port: Int) {
     preferenceStorage.setProxyPort(port)
   }
-
-  override suspend fun setProxyEnabled(enabled: Boolean) {
-    preferenceStorage.setProxyEnabled(enabled)
-  }
 }

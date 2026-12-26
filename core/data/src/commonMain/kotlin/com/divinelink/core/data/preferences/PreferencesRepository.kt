@@ -72,5 +72,4 @@ interface PreferencesRepository {
   suspend fun setProxyType(proxyType: ProxyType)
   suspend fun setProxyHost(host: String)
   suspend fun setProxyPort(port: Int)
-  suspend fun setProxyEnabled(enabled: Boolean)
 }

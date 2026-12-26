@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package com.divinelink.core.datastore
 
 import androidx.datastore.core.DataStore
@@ -24,7 +26,6 @@ import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_STREAMING_SERVICES_VISIBLE
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_TV_RATING_SOURCE
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PREF_UPDATER_OPT_IN
-import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_ENABLED
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_HOST
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_PASSWORD
 import com.divinelink.core.datastore.DataStorePreferenceStorage.PreferencesKeys.PROXY_PORT
@@ -98,14 +99,12 @@ interface PreferenceStorage {
   suspend fun setProxyHost(host: String)
   suspend fun setProxyPort(port: Int)
   suspend fun setProxyType(type: ProxyType)
-  suspend fun setProxyEnabled(enabled: Boolean)
 }
 
 class DataStorePreferenceStorage(
   private val dataStore: DataStore<Preferences>,
   private val dataEncryptor: DataEncryptor,
-) :
-  PreferenceStorage {
+) : PreferenceStorage {
 
   companion object {
     const val PREFS_NAME = "application_preferences"
@@ -143,7 +142,6 @@ class DataStorePreferenceStorage(
     val PROXY_USERNAME = stringPreferencesKey("proxy_username")
     val PROXY_PASSWORD = stringPreferencesKey("proxy_password")
     val PROXY_TYPE = stringPreferencesKey("proxy_type")
-    val PROXY_ENABLED = booleanPreferencesKey("proxy_enabled")
   }
 
   override val appSettings: Flow<AppSettings> = dataStore.data.map { preferences ->
@@ -178,7 +176,6 @@ class DataStorePreferenceStorage(
         )
       },
       type = ProxyType.from(preferences[PROXY_TYPE]),
-      enabled = preferences[PROXY_ENABLED] ?: false,
     )
   }.distinctUntilChanged()
 
@@ -350,9 +347,5 @@ class DataStorePreferenceStorage(
 
   override suspend fun setProxyType(type: ProxyType) {
     dataStore.edit { it[PROXY_TYPE] = type.value }
-  }
-
-  override suspend fun setProxyEnabled(enabled: Boolean) {
-    dataStore.edit { it[PROXY_ENABLED] = enabled }
   }
 }

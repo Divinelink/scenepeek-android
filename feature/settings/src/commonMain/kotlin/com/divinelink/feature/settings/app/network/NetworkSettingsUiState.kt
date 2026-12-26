@@ -31,8 +31,10 @@ data class NetworkSettingsUiState(
   }
 
   val hasValidFields
-    get() = (currentConfig.type == ProxyType.NONE ||
-      (currentConfig.port != null && !currentConfig.host.isNullOrBlank())) &&
+    get() = (
+      currentConfig.type == ProxyType.NONE ||
+        (currentConfig.port != null && !currentConfig.host.isNullOrBlank())
+      ) &&
       currentConfig != savedConfig
 
   val canResetFields
