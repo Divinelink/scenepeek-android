@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,7 +21,9 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.AnnotatedString
@@ -41,7 +44,7 @@ fun DisplayMessageSection(
   duration: DisplayMessageDuration = DisplayMessageDuration.SHORT,
   onTimeout: () -> Unit,
 ) {
-  var progress by remember { mutableFloatStateOf(1f) }
+  var progress by rememberSaveable { mutableFloatStateOf(1f) }
   val currentJob = remember { mutableStateOf<Job?>(null) }
   val scope = rememberCoroutineScope()
 
@@ -76,14 +79,20 @@ fun DisplayMessageSection(
   )
 
   LaunchedEffect(message) {
-    progress = 1f
-    currentJob.value?.cancel()
-    if (duration != DisplayMessageDuration.INDEFINITE) {
-      currentJob.value = scope.launch {
-        animate(1f, 0f, animationSpec = tween(duration.value)) { value, _ ->
-          progress = value
+    if (message == null) {
+      currentJob.value?.cancel()
+      progress = 0f
+      onTimeout()
+    } else {
+      progress = 1f
+      currentJob.value?.cancel()
+      if (duration != DisplayMessageDuration.INDEFINITE) {
+        currentJob.value = scope.launch {
+          animate(1f, 0f, animationSpec = tween(duration.value)) { value, _ ->
+            progress = value
+          }
+          onTimeout()
         }
-        onTimeout()
       }
     }
   }
@@ -94,20 +103,28 @@ fun DisplayMessageSection(
     }
   }
 
-  Column(
-    modifier = modifier.fillMaxWidth().padding(MaterialTheme.dimensions.keyline_8)
-      .clip(MaterialTheme.shapes.medium).clickable { onTimeout() }.background(containerColor),
+  Box(
+    modifier = modifier
+      .fillMaxWidth()
+      .padding(MaterialTheme.dimensions.keyline_8)
+      .clip(MaterialTheme.shapes.medium)
+      .clickable { onTimeout() }
+      .background(containerColor),
   ) {
     Text(
       text = message?.message?.getString()?.fromHtml() ?: AnnotatedString(""),
-      modifier = Modifier.padding(MaterialTheme.dimensions.keyline_16),
+      modifier = Modifier
+        .align(Alignment.CenterStart)
+        .padding(MaterialTheme.dimensions.keyline_16),
       color = color,
       style = MaterialTheme.typography.bodySmall,
     )
     if (duration != DisplayMessageDuration.INDEFINITE) {
       LinearProgressIndicator(
         progress = { progress },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+          .fillMaxWidth()
+          .align(Alignment.BottomCenter),
         color = primary,
         trackColor = containerColor,
       )
